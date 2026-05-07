@@ -30,6 +30,20 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Dot grid background — applied globally */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #d4d4d0 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure all content sits above the grid */
+body > * { position: relative; z-index: 1; }
+
 body {
   background: var(--bg);
   color: var(--text-primary);
