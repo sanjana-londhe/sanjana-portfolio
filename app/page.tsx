@@ -148,25 +148,20 @@ export default function HomePage() {
           {/* Headline + subtitle + CTAs — flex: 1 fills remaining height */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 48px', textAlign: 'center', position: 'relative' }}>
 
-            {/* ── Corner decorations ── */}
-            <div style={{ position: 'absolute', top: 24,    left: 24,  transform: 'rotate(-8deg)', width: 80, height: 80 }} dangerouslySetInnerHTML={{ __html: friesNormal }}      />
-            <div style={{ position: 'absolute', top: 20,    right: 20, transform: 'rotate(7deg)',  width: 80, height: 80 }} dangerouslySetInnerHTML={{ __html: beachNormal }}      />
-            <div style={{ position: 'absolute', bottom: 20, left: 24,  transform: 'rotate(5deg)',  width: 80, height: 80 }} dangerouslySetInnerHTML={{ __html: notebookNormal }}   />
-            <div style={{ position: 'absolute', bottom: 16, right: 20, transform: 'rotate(-6deg)', width: 80, height: 80 }} dangerouslySetInnerHTML={{ __html: cheesecakeNormal }} />
             <h1 style={{
               fontSize: 'clamp(48px, 5vw, 60px)',
               fontWeight: 600,
-              lineHeight: 1.08,
+              lineHeight: 1.25,
               letterSpacing: '-0.04em',
               color: 'var(--text-primary)',
               margin: '0 auto 32px',
               maxWidth: 820,
             }}>
               <span style={{
-                background: '#e8f04a',
+                background: '#bfdbfe',
                 WebkitBoxDecorationBreak: 'clone',
                 boxDecorationBreak: 'clone',
-                padding: '4px 6px',
+                padding: '2px 6px',
               }}>
                 Product Designer crafting<br />experiences that make sense.
               </span>
