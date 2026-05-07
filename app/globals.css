@@ -46,3 +46,69 @@ body {
 
 /* Scroll margin for sticky nav offset */
 [id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
+
+/* ── Accessibility ───────────────────────────────── */
+
+/* Focus styles — visible on keyboard, hidden on mouse */
+:focus-visible {
+  outline:        2px solid var(--black);
+  outline-offset: 3px;
+  border-radius:  3px;
+}
+
+:focus:not(:focus-visible) { outline: none; }
+
+/* Reduced motion — disable all transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:   0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:  0.01ms !important;
+    scroll-behavior:      auto !important;
+  }
+}
+
+/* ── Responsive ──────────────────────────────────── */
+
+/* Nav: show hamburger, hide desktop links on mobile */
+@media (max-width: 768px) {
+  .nav-desktop    { display: none !important; }
+  .nav-mobile-btn { display: flex !important; }
+}
+
+/* Sections: reduce horizontal padding on mobile */
+@media (max-width: 640px) {
+  section, header { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+/* Hero: reduce top padding on mobile */
+@media (max-width: 640px) {
+  #hero-section { padding-top: 80px !important; }
+}
+
+/* Companies: allow wrapping on small screens */
+@media (max-width: 640px) {
+  .companies-logos { flex-direction: column !important; align-items: flex-start !important; }
+  .companies-logos span { border-right: none !important; border-bottom: 1px solid var(--border); padding: 8px 0 !important; }
+}
+
+/* Footer: stack on mobile */
+@media (max-width: 640px) {
+  footer { flex-direction: column !important; align-items: flex-start !important; gap: 20px !important; }
+}
+
+/* Prose pages: full-width on mobile */
+@media (max-width: 640px) {
+  article { padding: 32px 20px 80px !important; }
+}
+
+/* Timeline grid: single column on mobile */
+@media (max-width: 640px) {
+  .timeline-row { grid-template-columns: 1fr !important; }
+  .skills-row   { grid-template-columns: 1fr !important; }
+}
+
+/* Photo grids: 2 cols on mobile */
+@media (max-width: 640px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}

@@ -13,6 +13,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://sanjanalondhe.com'),
   title:       'Sanjana Londhe — Product Designer',
   description: 'Product designer crafting clear, intentional experiences. Five years of shipping at scale across SaaS, mobile, and design systems.',
   openGraph: {
