@@ -2,20 +2,21 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/layout/Nav'
+import Sidebar from '@/components/layout/Sidebar'
 import Footer from '@/components/layout/Footer'
 import CustomCursor from '@/components/cursor/CustomCursor'
 
 const inter = Inter({
   subsets:  ['latin'],
-  weight:   ['300', '400', '500', '600'],
+  weight:   ['300', '400', '500', '600', '700', '800'],
   variable: '--font-inter',
   display:  'swap',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sanjanalondhe.com'),
-  title:       'Sanjana Londhe — Product Designer',
-  description: 'Product designer crafting clear, intentional experiences. Five years of shipping at scale across SaaS, mobile, and design systems.',
+  title:        'Sanjana Londhe — Product Designer',
+  description:  'Product designer crafting clear, intentional experiences. Five years of shipping at scale across SaaS, mobile, and design systems.',
   openGraph: {
     title:       'Sanjana Londhe — Product Designer',
     description: 'Product designer crafting clear, intentional experiences.',
@@ -29,8 +30,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CustomCursor />
         <Nav />
-        <main id="main-content">{children}</main>
-        <Footer />
+        {/* Docs-style layout: sidebar + scrollable main */}
+        <div style={{ display: 'flex', minHeight: 'calc(100vh - var(--nav-h))' }}>
+          <Sidebar />
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+            <main id="main-content" style={{ flex: 1 }}>
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   )

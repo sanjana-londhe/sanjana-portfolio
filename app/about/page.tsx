@@ -4,13 +4,13 @@ import { timeline } from '@/content/timeline'
 
 export const metadata: Metadata = {
   title:       'About — Sanjana Londhe',
-  description: 'Product designer with five years of experience shipping at scale. Background, skills, and career path.',
+  description: 'Product designer with 3+ years of experience across AI, fintech, creator economy, and D2C. Currently Product Designer II at FutureAGI.',
 }
 
 const skills = {
-  Tools:    ['Figma', 'Framer', 'Notion', 'Loom', 'Linear'],
-  Methods:  ['User research', 'Systems design', 'Prototyping', 'Design critique', 'A/B testing'],
-  Domains:  ['SaaS', 'Mobile', 'E-commerce', 'Design systems'],
+  Tools:    ['Figma', 'Framer', 'Notion', 'Maze', 'Loom'],
+  Methods:  ['User research', 'Design systems', 'Prototyping', 'Gamification', 'Cross-functional collaboration'],
+  Domains:  ['AI products', 'Fintech', 'Creator economy', 'D2C / beauty tech', 'SaaS'],
 }
 
 const tag: React.CSSProperties = {
@@ -36,13 +36,16 @@ export default function AboutPage() {
       <header style={{ marginBottom: 48, paddingBottom: 48, borderBottom: '1px solid var(--border)' }}>
         <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 14 }}>About Me</p>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.15, marginBottom: 20 }}>
-          The person behind the work.
+          Sanjana Londhe
         </h1>
         <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: 14 }}>
-          I&rsquo;m a product designer based in Mumbai with five years of experience shipping across SaaS, mobile, and design systems. I care about craft — but I care more about whether the thing I&rsquo;m building actually works for the person using it.
+          I&rsquo;m a product designer currently working as Product Designer II at <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>FutureAGI</strong> in Bengaluru. I&rsquo;ve spent the last few years designing across AI, fintech, creator economy, and D2C — always chasing the same thing: experiences that are clear, useful, and human.
+        </p>
+        <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: 14 }}>
+          Before FutureAGI, I was at <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>FlyFin AI</strong> where I led research-driven feature strategy and launched a membership model that drove 17% growth. At <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Rigi</strong> I built live engagement tools and established their design system from scratch. And at <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>The Good Glamm Group</strong> I shipped product across a multi-brand D2C ecosystem.
         </p>
         <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.75 }}>
-          Before design, I studied visual communication. I came to product design through a fascination with how people make decisions — and a mild obsession with interfaces that get out of the way.
+          I also spent nearly two years as a Designer in Residence at <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>10kdesigners</strong>, mentoring early-career designers and contributing to one of India&rsquo;s most active design communities.
         </p>
       </header>
 
@@ -64,7 +67,7 @@ export default function AboutPage() {
       {/* Career Timeline */}
       <section style={{ padding: '32px 0', borderBottom: '1px solid var(--border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em' }}>Career Path</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em' }}>Experience</h2>
           <a
             href="/resume.pdf"
             target="_blank"
@@ -77,9 +80,11 @@ export default function AboutPage() {
         {timeline.map((entry, i) => (
           <div
             key={i}
-            style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '0 24px', padding: '20px 0', borderTop: '1px solid var(--border)' }}
+            style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '0 24px', padding: '20px 0', borderTop: '1px solid var(--border)' }}
           >
-            <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5, paddingTop: 2 }}>{entry.dateRange}</p>
+            <div>
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 }}>{entry.dateRange}</p>
+            </div>
             <div>
               <p style={{ fontSize: 14, fontWeight: 500, marginBottom: 2 }}>{entry.role}</p>
               <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>{entry.company}</p>

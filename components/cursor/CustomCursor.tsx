@@ -77,7 +77,7 @@ export default function CustomCursor() {
           whiteSpace:      'nowrap',
         }}
       >
-        View Study
+        View Case Study
       </div>
     </>
   )

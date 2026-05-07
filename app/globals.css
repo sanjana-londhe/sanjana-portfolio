@@ -48,11 +48,15 @@ body {
   background: var(--bg);
   color: var(--text-primary);
   font-size: 14px;
-  cursor: none;
 }
 
-/* Hide native cursor globally — CustomCursor replaces it */
-* { cursor: none !important; }
+/* Anchor link hover reveal */
+h2:hover .anchor { opacity: 1 !important; }
+
+/* Hide native cursor on work cards so custom cursor shows */
+.work-card { cursor: none !important; }
+.work-card * { cursor: none !important; }
+
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 4px; }
