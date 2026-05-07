@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --nav-h: 56px;
+  --sidebar-w: 256px;
+
+  --black:          #111111;
+  --text-primary:   #111111;
+  --text-secondary: #555555;
+  --text-muted:     #888888;
+  --border:         #e4e4e0;
+  --bg:             #ffffff;
+  --bg-secondary:   #f9f9f7;
+  --active-bg:      #f2f2ef;
+}
+
+@theme inline {
+  --color-black:          var(--black);
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-border:         var(--border);
+  --color-bg:             var(--bg);
+  --color-bg-secondary:   var(--bg-secondary);
+  --color-active-bg:      var(--active-bg);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: none;
+}
+
+/* Hide native cursor globally — CustomCursor replaces it */
+* { cursor: none !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* Scroll margin for sticky nav offset */
+[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
