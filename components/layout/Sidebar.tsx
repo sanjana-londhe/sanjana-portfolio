@@ -29,16 +29,15 @@ function useActiveSection() {
   return active
 }
 
-type ItemProps = { href: string; label: string; icon?: string; active?: boolean }
+type ItemProps = { href: string; label: string; active?: boolean }
 
-function Item({ href, label, icon, active }: ItemProps) {
+function Item({ href, label, active }: ItemProps) {
   return (
     <Link
       href={href}
       style={{
         display:    'flex',
         alignItems: 'center',
-        gap:        10,
         padding:    '6px 20px',
         fontSize:   13,
         textDecoration: 'none',
@@ -48,7 +47,6 @@ function Item({ href, label, icon, active }: ItemProps) {
         transition: 'background 0.12s, color 0.12s',
       }}
     >
-      {icon && <span aria-hidden style={{ fontSize: 14, lineHeight: 1, width: 16, display: 'inline-flex', justifyContent: 'center' }}>{icon}</span>}
       {label}
     </Link>
   )
@@ -87,16 +85,16 @@ export default function Sidebar() {
     }}>
 
       <GroupLabel label="Home Page" />
-      <Item href="/#hero"         label="Intro"        icon="🖌️" active={isSection('hero')} />
-      <Item href="/#work"         label="Work"         icon="💼" active={isSection('work')} />
-      <Item href="/#philosophy"   label="Philosophy"   icon="⭐" active={isSection('philosophy')} />
-      <Item href="/#testimonials" label="Testimonials" icon="🌻" active={isSection('testimonials')} />
+      <Item href="/#hero"         label="Intro"        active={isSection('hero')} />
+      <Item href="/#work"         label="Work"         active={isSection('work')} />
+      <Item href="/#philosophy"   label="Philosophy"   active={isSection('philosophy')} />
+      <Item href="/#testimonials" label="Testimonials" active={isSection('testimonials')} />
 
       <Divider />
 
       <GroupLabel label="Pages" />
-      <Item href="/about"     label="About Me"  icon="👧" active={isPage('/about')} />
-      <Item href="/interests" label="Interests" icon="🦆" active={isPage('/interests')} />
+      <Item href="/about"     label="About Me"  active={isPage('/about')} />
+      <Item href="/interests" label="Interests" active={isPage('/interests')} />
 
     </aside>
   )
