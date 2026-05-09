@@ -129,6 +129,16 @@ export default function HomePage() {
         <div style={{ position: 'relative', border: '1px solid var(--border)', flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           <BoxCorners />
 
+          {/* Top-left ice-cream icon */}
+          <img
+            src="/icons/ice-cream.svg"
+            alt=""
+            aria-hidden
+            width={48}
+            height={48}
+            style={{ position: 'absolute', top: 16, left: 16, zIndex: 2, pointerEvents: 'none' }}
+          />
+
           {/* Stats bar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '14px 32px', flexWrap: 'wrap' }}>
             {stats.map((s, i) => (
