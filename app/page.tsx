@@ -134,9 +134,7 @@ export default function HomePage() {
             src="/icons/ice-cream.svg"
             alt=""
             aria-hidden
-            width={48}
-            height={48}
-            style={{ position: 'absolute', top: 16, left: 16, zIndex: 2, pointerEvents: 'none' }}
+            style={{ position: 'absolute', top: 16, left: 16, width: '15vw', height: 'auto', zIndex: 2, pointerEvents: 'none' }}
           />
 
           {/* Stats bar */}
