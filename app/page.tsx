@@ -173,6 +173,18 @@ export default function HomePage() {
                 boxDecorationBreak: 'clone',
                 padding: '2px 6px',
               }}>
+                <img
+                  src="/icons/ice-cream.svg"
+                  alt=""
+                  aria-hidden
+                  style={{
+                    display: 'inline-block',
+                    verticalAlign: '-0.18em',
+                    height: '0.95em',
+                    width: 'auto',
+                    marginRight: '0.18em',
+                  }}
+                />
                 Product Designer crafting<br />experiences that make sense.
               </span>
             </h1>
