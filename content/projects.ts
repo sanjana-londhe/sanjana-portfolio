@@ -48,7 +48,7 @@ export const projects: Project[] = [
   {
     slug: 'prompt-management',
     wip: true,
-    title: 'Designing a Prompt Management System for AI Workflows',
+    title: 'An AI Workbench for Production Teams',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
     impact: 'Adopted by ML engineering',
     thumbnail: '/images/projects/prompt-workbench.png',
