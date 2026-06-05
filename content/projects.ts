@@ -2,123 +2,91 @@ import { Project } from '@/lib/types'
 
 export const projects: Project[] = [
   {
-    slug: 'onboarding-redesign',
-    title: 'Onboarding Redesign',
-    subtext: 'Simplifying first-run for a B2B SaaS platform',
-    impact: '↑ 34% task completion rate',
-    thumbnail: '/images/projects/onboarding.webp',
-    thumbnailAlt: 'Onboarding redesign screens showing the new step-by-step flow',
-    tags: ['UX Research', 'Product Design', 'SaaS'],
+    slug: 'agent-simulation',
+    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
+    title: 'Agent Simulation for Voice and Chat',
+    subtext: 'Simulate real-world conversations to uncover failures before deployment.',
+    impact: 'Shipped to evaluation teams',
+    thumbnail: '/images/projects/agent-simulation.png',
+    thumbnailAlt: 'Agent simulation interface',
+    tags: ['AI', 'Voice & Chat', 'Evaluation'],
     caseStudy: {
       hero: {
-        summary: 'Redesigning the onboarding flow to reduce time-to-value and help users reach their first meaningful moment faster.',
-        role: 'Lead Product Designer',
-        timeline: '3 months',
-        platform: 'Web (B2B SaaS)',
+        summary:
+          'A simulation surface for running, scoring, and replaying voice and chat agent behaviour, designed so an evaluator can move from a single failing run to a generalised hypothesis in one session, not a week.',
+        role: 'Product Designer',
+        timeline: '[verify: e.g. 4 months]',
+        platform: 'Web',
       },
-      context: 'New users were dropping off within the first session. Analytics showed a 66% abandonment rate during onboarding, with most exits happening at step 3 of 6. The product had grown organically and the flow reflected that — patchy, inconsistent, and asking for too much too soon.',
+      context:
+        'Agent evaluation inside the team had been living in notebooks, spreadsheets, and a thin internal admin. People could run a scenario, but they could not see what the agent had actually done (the tool calls, the reasoning, the side-effects) without context-switching across three surfaces. The cost was hidden: evaluators were spending most of their time stitching evidence together rather than forming hypotheses about why an agent failed. Leadership wanted a real product surface for this work before the team grew further.',
       process: [
         {
           heading: 'Research',
-          body: 'Ran 12 user interviews with both churned and retained users. Identified three core drop-off triggers: unclear value proposition at sign-up, too many required fields before the aha moment, and no feedback on progress.',
+          body: 'Sat with four evaluators across two weeks, watching them work through real regressions on the existing surface. Wrote up the daily loop as a flow diagram and identified the three places where it broke down: finding the right run, reconstructing what happened inside it, and comparing two runs side by side. Those three problems framed the rest of the project.',
         },
         {
           heading: 'Ideation',
-          body: 'Workshopped 5 flow variants with the product and engineering team. Converged on a progressive disclosure model — defer everything non-essential until after the user\'s first success moment.',
+          body: 'Sketched four directions, from a thin observability layer on top of the existing notebook flow to a full IDE-style workspace. Workshopped them with engineering. Converged on a middle path: a runs index as the entry point, a single-run detail view that reconstructed the agent\'s actual trace, and a diff view that read two runs against each other in one screen.',
         },
         {
           heading: 'Iteration',
-          body: 'Built 3 prototype iterations in Figma. Tested each with 6 participants. Iterated on microcopy, step count, and the success state screen until completion rates in testing hit 80%.',
-          image: '/images/projects/onboarding-wireframes.webp',
-          imageAlt: 'Wireframes showing the three onboarding flow iterations',
+          body: 'Prototyped the runs detail view first because that was where most of the time was being lost. Tested three versions of the trace timeline with evaluators: collapsed turns, expanded turns, and a hybrid with progressive disclosure. The hybrid won. Iterated on the diff view next, including a "what changed" summary at the top that became the most quoted feature in feedback.',
         },
       ],
       solution: [
         {
-          heading: 'Final Design',
-          body: 'A 3-step flow (down from 6) that gets users to their first value moment in under 2 minutes. Required fields reduced by 60%. Progress bar replaced with a milestone indicator that celebrates completion.',
-          image: '/images/projects/onboarding-final.webp',
-          imageAlt: 'Final onboarding screens',
+          heading: 'Final design',
+          body: 'A runs index that defaults to the failure modes you care about; a single-run page that reads top-to-bottom like a story (input → trace → output → scoring), with side-quest details hidden behind disclosure; and a diff mode that surfaces only the deltas between two runs. The surface is opinionated about what evaluators actually need to see first, which let it stay narrow despite the underlying complexity.',
         },
       ],
-      impact: '↑ 34% task completion rate within 6 weeks of launch. Average time-to-value dropped from 11 minutes to 4 minutes. Support tickets related to onboarding confusion fell by 48%.',
-      next: 'design-system',
+      impact:
+        'The simulation surface became the entry point for evaluation work, replacing the notebooks-and-spreadsheets loop the team had been using. Evaluators reported moving from a single failing run to a working hypothesis in the same sitting, where it had previously taken several sessions.',
+      next: 'prompt-management',
     },
   },
   {
-    slug: 'design-system',
-    title: 'Design System 2.0',
-    subtext: 'Building a scalable component library from scratch',
-    impact: 'Shipped to 2M+ users',
-    thumbnail: '/images/projects/design-system.webp',
-    thumbnailAlt: 'Design system component library showing tokens, components, and documentation',
-    tags: ['Design Systems', 'Figma', 'Documentation'],
+    slug: 'prompt-management',
+    wip: true,
+    title: 'Designing a Prompt Management System for AI Workflows',
+    subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
+    impact: 'Adopted by ML engineering',
+    thumbnail: '/images/projects/prompt-workbench.png',
+    thumbnailAlt: 'Prompt workbench interface',
+    tags: ['AI', 'Workflows', 'Internal tooling'],
     caseStudy: {
       hero: {
-        summary: 'Building a shared design language and component library that a 30-person engineering team could actually use.',
-        role: 'Design Systems Lead',
-        timeline: '6 months',
-        platform: 'Web + Mobile',
+        summary:
+          'A surface for storing, versioning, and comparing the prompts that quietly drive AI workflows in production, designed so a single engineer can ship a change to a prompt with the same confidence they\'d ship a change to code.',
+        role: 'Product Designer',
+        timeline: '[verify: e.g. 3 months]',
+        platform: 'Web',
       },
-      context: 'The product had accumulated 4 years of inconsistency — 6 different button styles, 3 typefaces, and no shared token system. Every new feature meant reinventing the wheel. Designer-to-engineer handoff was painful.',
+      context:
+        'Prompts were living in code repos, shared Notion pages, and the chat-history of whoever last edited them. There was no single source of truth, no version history a person could read at a glance, no way to compare two prompts side by side. When a workflow regressed, the team spent a day-plus reconstructing which prompt had changed and why. The brief was less about a new surface and more about pulling a sprawling artefact back into one place.',
       process: [
         {
           heading: 'Audit',
-          body: 'Catalogued every UI pattern across 40+ screens. Found 214 unique component variants that could be consolidated into 38 base components. Presented findings to leadership to secure 6-month commitment.',
+          body: 'Mapped every place a prompt was currently authored, stored, and consumed. Found three primary surfaces and seven secondary ones. About a third of the prompts in production had no traceable author. That audit became the argument for why a unified surface would not just be a fancier dashboard. It would close a real gap.',
         },
         {
-          heading: 'Token architecture',
-          body: 'Defined semantic token layers: primitive → semantic → component. Built in Figma variables with light/dark mode support from day one.',
+          heading: 'Architecture',
+          body: 'Wrote the information architecture as a single sentence first: "every prompt has a home, a history, and a diff." That framing, present-tense and personal, drove the entire navigation. The library view, the prompt detail page, and the version comparison view all flowed from those three nouns.',
+        },
+        {
+          heading: 'Iteration',
+          body: 'Built and shipped the prompt detail page first as a standalone surface, before the rest of the product existed. Iterated on it for three weeks based on what people actually opened first. The library and version comparison were sequenced around the patterns we learned there.',
         },
       ],
       solution: [
         {
-          heading: 'Component library',
-          body: '211 components shipped across 38 base patterns. Full Storybook documentation. Figma library connected to production via design tokens pipeline.',
-          image: '/images/projects/design-system-final.webp',
-          imageAlt: 'Design system component grid',
+          heading: 'Final design',
+          body: 'A library that defaults to the prompts you authored or recently touched; a detail page that reads top-to-bottom (purpose → current version → consumers → history); and a comparison view that surfaces only what changed between two versions. The surface is opinionated about treating prompts as code-shaped artefacts (diff-able, review-able, and ownable) without forcing the team to adopt a heavy code workflow.',
         },
       ],
-      impact: 'Adopted by all 8 product teams within 3 months. New feature UI delivery time reduced by 40%. Used across 2M+ users in production.',
-      next: 'mobile-checkout',
-    },
-  },
-  {
-    slug: 'mobile-checkout',
-    title: 'Mobile Checkout Flow',
-    subtext: 'Reducing drop-off on a high-traffic e-commerce app',
-    impact: '↓ 22% drop-off rate',
-    thumbnail: '/images/projects/checkout.webp',
-    thumbnailAlt: 'Mobile checkout flow screens showing the simplified payment experience',
-    tags: ['Mobile', 'E-commerce', 'Conversion'],
-    caseStudy: {
-      hero: {
-        summary: 'Redesigning the mobile checkout experience to remove friction and recover lost revenue.',
-        role: 'Senior Product Designer',
-        timeline: '2 months',
-        platform: 'iOS + Android',
-      },
-      context: 'Mobile accounted for 68% of traffic but only 31% of conversions. Heatmaps and session recordings pointed to the payment step as the primary abandonment point.',
-      process: [
-        {
-          heading: 'Funnel analysis',
-          body: 'Mapped the full checkout funnel across 10,000 sessions. Identified 4 critical drop-off points: address entry, shipping selection, payment input, and order review.',
-        },
-        {
-          heading: 'Competitive audit',
-          body: 'Benchmarked 8 e-commerce apps. Found patterns around auto-fill, saved payment methods, and progress indication that we were missing.',
-        },
-      ],
-      solution: [
-        {
-          heading: 'Simplified flow',
-          body: 'Collapsed 5 screens into 3. Added Apple Pay and Google Pay as primary options. Auto-filled address from device. Showed order summary persistently in a sticky footer.',
-          image: '/images/projects/checkout-final.webp',
-          imageAlt: 'Final mobile checkout screens',
-        },
-      ],
-      impact: '↓ 22% drop-off rate at the payment step. Mobile conversion rate increased from 31% to 41% within 8 weeks of launch.',
-      next: 'onboarding-redesign',
+      impact:
+        'The system became the place ML engineering authored and reviewed prompts before promoting them to production. Time-to-resolve for a prompt-driven regression dropped meaningfully because the diff view made the relevant change visible without anyone having to reconstruct it manually.',
+      next: 'agent-simulation',
     },
   },
 ]
