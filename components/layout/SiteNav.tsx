@@ -144,7 +144,7 @@ export default function SiteNav() {
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {LINKS.map(l => (
-            <Link key={l.href} href={l.href} onClick={l.href === '/#work' ? handleWorkClick : undefined} className="serif" style={{
+            <Link key={l.href} href={l.href} onClick={l.href === '/#work' ? (e) => { handleWorkClick(e); setOpen(false) } : () => setOpen(false)} className="serif" style={{
               fontSize: 48,
               lineHeight: 1.05,
               letterSpacing: '-0.025em',
