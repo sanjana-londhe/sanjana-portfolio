@@ -19,6 +19,7 @@ export const oldWork: OldWorkItem[] = [
     subtext: 'Helping freelancers in their financial journey by providing premium services. Nov 2023 – Jan 2024.',
     thumbnail: '/images/projects/flyfin-membership.png',
     thumbnailAlt: 'FlyFin membership program app screen',
+    externalLink: 'https://www.figma.com/proto/bFiWN5BgMZjCX35EGmYvcV/FlyFin-Casestudy?node-id=3-83&t=U7qUFLvJXMs30Cin-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A83',
   },
   {
     title: 'SW Premier League',
