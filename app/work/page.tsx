@@ -56,10 +56,8 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <WeekendBuilds heading="Other" highlight="work." subtext="Smaller builds and experiments." />
-
       <section style={{
-        padding: '0 32px 80px',
+        padding: '40px 32px 80px',
         maxWidth: 1180, margin: '0 auto',
       }}>
         <div style={{
@@ -105,6 +103,8 @@ export default function WorkPage() {
           ))}
         </div>
       </section>
+
+      <WeekendBuilds heading="Experimenting with" highlight="AI." subtext="Smaller builds and experiments." />
 
       <style>{`
         .proj-card-wrap { height: 100%; }
