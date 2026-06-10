@@ -26,5 +26,6 @@ export const oldWork: OldWorkItem[] = [
     subtext: 'A cricket prediction game for ScoopWhoop, letting fans predict IPL match outcomes, climb a live leaderboard, and win prizes through the season.',
     thumbnail: '/images/projects/sw-premier-league.png',
     thumbnailAlt: 'SW Premier League prediction game screens',
+    externalLink: 'https://app.notion.com/p/sanjanaa/ScoopWhoop-Live-on-31st-March-3f5e5fd8f6d945859abfd10da7178d81?source=copy_link',
   },
 ]
