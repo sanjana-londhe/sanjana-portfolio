@@ -37,7 +37,7 @@ export default function OldWorkCard({ item }: { item: OldWorkItem }) {
       </div>
 
       <style>{`
-        .old-work-thumb { width: 38%; aspect-ratio: 16 / 10; }
+        .old-work-thumb { width: 38%; aspect-ratio: 16 / 9; }
         @media (max-width: 720px) {
           .old-work-row { flex-direction: column; }
           .old-work-thumb { width: 100%; }
