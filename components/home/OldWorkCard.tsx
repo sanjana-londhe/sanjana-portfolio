@@ -18,7 +18,7 @@ export default function OldWorkCard({ item }: { item: OldWorkItem }) {
             src={item.thumbnail}
             alt={item.thumbnailAlt ?? item.title}
             fill
-            style={{ objectFit: 'cover' }}
+            style={{ objectFit: 'cover', objectPosition: 'top' }}
             sizes="(max-width: 880px) 100vw, 50vw"
           />
         ) : (
