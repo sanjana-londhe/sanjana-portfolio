@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sanjana Londhe — Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:    #EFE9DC;
+    --ink:      #14140F;
+    --ink-2:    #2A2A22;
+    --mute:     #5C5C50;
+    --mute-2:   #8E8E80;
+    --line:     rgba(20,20,15,.12);
+    --line-2:   rgba(20,20,15,.22);
+
+    /* canvas */
+    --canvas:   #F9F6EE;
+    --canvas-2: #F2EDDF;
+
+    /* sticky note pastels */
+    --note-y:   #F3E6A1;
+    --note-p:   #F1D0CB;
+    --note-b:   #C9D7DE;
+
+    /* paint palette colors */
+    --paint-r:  #B23A2A;
+    --paint-b:  #3A4E78;
+    --paint-g:  #6C7A3F;
+    --porcelain:#F7F4EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.08  0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:320px 320px;
+    background-attachment:fixed;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .mono {font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);
+  }
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--mute)}
+
+  /* ── NAV ───────────────────────────────────── */
+  nav.top{
+    position:sticky;top:0;z-index:40;
+    background:rgba(239,233,220,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .inner{
+    max-width:1180px;margin:0 auto;
+    padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;
+  }
+  nav.top .brand{
+    display:flex;align-items:baseline;gap:8px;
+    font-family:'Instrument Serif',serif;
+    font-size:20px;letter-spacing:-.01em;
+  }
+  nav.top .brand .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--paint-r);
+    display:inline-block;
+    transform:translateY(-2px);
+  }
+  nav.top .brand span:last-child{color:var(--mute)}
+  nav.top .links{display:flex;gap:32px}
+  nav.top .links a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;font-weight:500;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--mute);
+    padding:6px 0;
+    border-bottom:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  nav.top .links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  nav.top .cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;font-weight:500;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);
+    padding:8px 14px;
+    border:1px solid var(--ink);
+    transition:background .15s ease, color .15s ease;
+  }
+  nav.top .cta:hover{background:var(--ink);color:var(--paper)}
+
+  /* ── HERO / WHITEBOARD ─────────────────────── */
+  .hero{
+    padding:90px 32px 80px;
+    max-width:1180px;margin:0 auto;
+  }
+  .hero-top{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    margin-bottom:36px;gap:24px;flex-wrap:wrap;
+  }
+  .hero-top .meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute-2);
+    text-align:right;
+  }
+  .hero-top .meta span{display:block}
+
+  /* minimal canvas — no frame, one red dot, one corner mark */
+  .canvas{
+    position:relative;
+    background:linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 100%);
+    border:1px solid var(--line-2);
+    border-radius:2px;
+    padding:80px 88px 90px;
+    min-height:520px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.7) inset,
+      0 0 0 1px rgba(255,255,255,.5) inset,
+      0 20px 50px -28px rgba(20,20,15,.18);
+  }
+  .canvas::before{
+    /* single red mounting dot */
+    content:"";
+    position:absolute;
+    top:22px;left:22px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--paint-r);
+    box-shadow:0 1px 2px rgba(0,0,0,.2);
+  }
+  .canvas::after{
+    /* corner registration mark */
+    content:"";
+    position:absolute;
+    bottom:18px;right:18px;
+    width:10px;height:10px;
+    border-right:1px solid var(--mute-2);
+    border-bottom:1px solid var(--mute-2);
+  }
+  .canvas-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:80px;
+    align-items:start;
+  }
+
+  /* refined line portrait */
+  .portrait{width:200px;margin-top:6px;position:relative}
+  .portrait svg{width:100%;height:auto;display:block}
+  .portrait::after{
+    content:"S.L.";
+    position:absolute;left:0;bottom:-26px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.18em;
+    color:var(--mute-2);
+  }
+
+  .hero-text .eyebrow{margin-bottom:22px}
+  .hero-text h1{
+    font-family:'Instrument Serif',serif;
+    font-weight:400;
+    font-size:clamp(54px, 7vw, 92px);
+    line-height:.98;letter-spacing:-.025em;
+    color:var(--ink);
+    max-width:14ch;
+  }
+  .hero-text h1 em{font-style:italic;color:var(--paint-r)}
+  .hero-text .role{
+    margin-top:14px;
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-size:clamp(20px, 2.2vw, 26px);
+    line-height:1.3;letter-spacing:-.01em;
+    color:var(--mute);
+    max-width:30ch;
+  }
+  .hero-text .bio{
+    margin-top:32px;
+    font-family:'Inter',sans-serif;
+    font-size:15.5px;line-height:1.65;
+    color:var(--ink-2);
+    max-width:52ch;
+  }
+  .hero-text .bio b{color:var(--ink);font-weight:500}
+  .hero-text .cta-row{
+    margin-top:36px;
+    display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .hero-text .cta-row .primary{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);
+    padding:11px 18px;
+    border:1px solid var(--ink);
+    transition:background .2s ease, color .2s ease;
+  }
+  .hero-text .cta-row .primary:hover{background:var(--ink);color:var(--paper)}
+  .hero-text .cta-row .secondary{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);
+  }
+
+  /* ── STICKY NOTES — refined post-its ──────── */
+  .stickies{
+    margin:64px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .sticky{
+    position:relative;
+    padding:38px 28px 32px;
+    border-radius:1px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.4) inset,
+      0 12px 22px -14px rgba(0,0,0,.22),
+      0 2px 4px rgba(0,0,0,.04);
+    transition:transform .3s ease, box-shadow .3s ease;
+    overflow:hidden;
+  }
+  .sticky::before{
+    /* the adhesive strip — subtle gradient at top */
+    content:"";
+    position:absolute;left:0;right:0;top:0;
+    height:24px;
+    background:linear-gradient(180deg, rgba(0,0,0,.07) 0%, rgba(0,0,0,0) 100%);
+    pointer-events:none;
+  }
+  .sticky::after{
+    /* peeling corner shadow at bottom-right */
+    content:"";
+    position:absolute;bottom:0;right:0;
+    width:24px;height:24px;
+    background:linear-gradient(135deg, transparent 50%, rgba(0,0,0,.08) 50%);
+  }
+  .sticky:hover{transform:translateY(-3px);box-shadow:0 18px 28px -16px rgba(0,0,0,.28)}
+  .sticky:nth-child(1){background:var(--note-y);transform:rotate(-.6deg)}
+  .sticky:nth-child(2){background:var(--note-p);transform:rotate(.5deg)}
+  .sticky:nth-child(3){background:var(--note-b);transform:rotate(-.4deg)}
+  .sticky:nth-child(1):hover{transform:translateY(-3px) rotate(-.6deg)}
+  .sticky:nth-child(2):hover{transform:translateY(-3px) rotate(.5deg)}
+  .sticky:nth-child(3):hover{transform:translateY(-3px) rotate(-.4deg)}
+  .sticky .h{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(0,0,0,.55);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sticky .h::before{
+    content:"";width:6px;height:6px;background:rgba(0,0,0,.5);border-radius:50%;
+  }
+  .sticky p{
+    font-family:'Instrument Serif',serif;
+    font-size:21px;line-height:1.3;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+
+  /* ── WORK ─────────────────────────────────── */
+  .work{
+    padding:140px 32px 100px;
+    max-width:1180px;margin:0 auto;
+  }
+  .section-h{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:32px;margin-bottom:32px;flex-wrap:wrap;
+  }
+  .section-h .col-l{max-width:32ch}
+  .section-h .eyebrow{margin-bottom:14px}
+  .section-h h2{
+    font-family:'Instrument Serif',serif;
+    font-weight:400;
+    font-size:clamp(40px,5vw,68px);
+    line-height:1.02;letter-spacing:-.025em;
+  }
+  .section-h h2 em{font-style:italic;color:var(--paint-b)}
+  .section-h .meta{
+    font-family:'Inter',sans-serif;
+    font-size:14px;line-height:1.55;
+    color:var(--mute);
+    max-width:32ch;text-align:right;
+  }
+  .testimonials .section-h h2 em{color:var(--paint-r)}
+
+  /* slim divider */
+  .divider{
+    margin:40px 0 36px;
+    height:1px;
+    background:var(--line-2);
+    position:relative;
+  }
+  .divider::before, .divider::after{
+    content:"";position:absolute;top:-3px;
+    width:1px;height:7px;background:var(--mute-2);
+  }
+  .divider::before{left:0}
+  .divider::after{right:0}
+
+  /* cases */
+  .cases{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  }
+  .case{
+    position:relative;display:block;
+    background:#F9F6EE;
+    border:1px solid var(--line-2);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .case:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(20,20,15,.25)}
+  .case .thumb{
+    aspect-ratio:16/10;
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line-2);
+    display:grid;place-items:center;
+  }
+  .case:nth-child(1) .thumb{background:linear-gradient(135deg, #D4DCE2 0%, #B7C3CC 100%)}
+  .case:nth-child(2) .thumb{background:linear-gradient(135deg, #E2D9C2 0%, #C9BFA1 100%)}
+  .case .thumb .glyph{
+    font-family:'Instrument Serif',serif;
+    font-size:120px;line-height:1;
+    color:rgba(20,20,15,.65);
+    font-style:italic;
+  }
+  .case .thumb .num{
+    position:absolute;top:18px;left:18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(20,20,15,.7);
+  }
+  .case .body{padding:30px 28px 32px}
+  .case h3{
+    font-family:'Instrument Serif',serif;
+    font-weight:400;
+    font-size:30px;line-height:1.1;
+    letter-spacing:-.02em;
+    margin-bottom:12px;
+    color:var(--ink);
+  }
+  .case .sub{
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;line-height:1.6;
+    color:var(--mute);
+    margin-bottom:24px;
+    max-width:42ch;
+  }
+  .case .row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .case .impact{color:var(--paint-g);font-weight:500}
+  .case .read-more{
+    color:var(--ink);font-weight:500;
+    display:inline-flex;align-items:center;gap:6px;
+    transition:gap .2s ease;
+  }
+  .case:hover .read-more{gap:10px}
+
+  /* ── TESTIMONIALS — PORCELAIN PAINT PALETTE ── */
+  .testimonials{
+    padding:40px 32px 140px;
+    max-width:1180px;margin:0 auto;
+    position:relative;
+  }
+  .palette{
+    position:relative;
+    margin-top:48px;
+    background:linear-gradient(180deg, var(--porcelain) 0%, #EFE9DC 100%);
+    border:1px solid var(--line-2);
+    border-radius:6px;
+    padding:60px 60px 48px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.9) inset,
+      0 -1px 0 rgba(20,20,15,.06) inset,
+      0 18px 40px -28px rgba(20,20,15,.22);
+  }
+  .palette::before{
+    /* a faint ring scratch on the porcelain */
+    content:"";
+    position:absolute;
+    bottom:18px;left:50%;
+    width:280px;height:6px;
+    background:radial-gradient(ellipse, rgba(20,20,15,.06), transparent 70%);
+    transform:translateX(-50%);
+    pointer-events:none;
+  }
+  .wells{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:48px;
+  }
+  .well-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  /* the paint well — recessed porcelain circle with paint pool inside */
+  .well{
+    width:130px;height:130px;
+    border-radius:50%;
+    position:relative;
+    /* well = porcelain dish */
+    background:radial-gradient(circle at 38% 35%, #FFFFFF, #E8E1D0 75%, #C7BEA5 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(20,20,15,.1),
+      inset 4px 6px 14px rgba(20,20,15,.18),
+      inset -4px -4px 10px rgba(255,255,255,.6),
+      0 1px 2px rgba(255,255,255,.4);
+    display:grid;place-items:center;
+    margin-bottom:24px;
+  }
+  /* the actual paint puddle */
+  .well .paint{
+    width:74%;height:74%;
+    border-radius:50%;
+    position:relative;
+    box-shadow:
+      inset 0 -3px 8px rgba(0,0,0,.25),
+      inset 0 3px 6px rgba(255,255,255,.18),
+      0 1px 3px rgba(0,0,0,.15);
+  }
+  .well .paint::before{
+    /* glossy highlight */
+    content:"";
+    position:absolute;
+    top:8%;left:18%;width:36%;height:18%;
+    border-radius:50%;
+    background:radial-gradient(ellipse, rgba(255,255,255,.42), transparent 70%);
+  }
+  .well .paint.r{background:radial-gradient(circle at 40% 38%, #D75A4A, var(--paint-r) 65%, #781E14 100%)}
+  .well .paint.b{background:radial-gradient(circle at 40% 38%, #5C75AC, var(--paint-b) 65%, #1B2745 100%)}
+  .well .paint.g{background:radial-gradient(circle at 40% 38%, #97A867, var(--paint-g) 65%, #3D4720 100%)}
+
+  /* a slight paint smear coming out from each well */
+  .well-col .smear{
+    width:24px;height:8px;
+    border-radius:50%;
+    margin-top:-12px;margin-bottom:18px;
+    opacity:.65;
+    filter:blur(.4px);
+  }
+  .well-col.r .smear{background:var(--paint-r);transform:translateX(46px) rotate(-12deg)}
+  .well-col.b .smear{background:var(--paint-b);transform:translateX(-44px) rotate(8deg)}
+  .well-col.g .smear{background:var(--paint-g);transform:translateX(38px) rotate(14deg)}
+
+  .well-col .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);
+    margin-bottom:14px;
+  }
+  .well-col .q{
+    font-family:'Instrument Serif',serif;
+    font-style:italic;
+    font-size:19px;line-height:1.35;
+    letter-spacing:-.005em;
+    color:var(--ink);
+    max-width:24ch;
+    margin-bottom:16px;
+  }
+  .well-col .by{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--mute);
+  }
+  .well-col .by strong{color:var(--ink);font-weight:500}
+
+  /* the brush rests at the right edge of the palette */
+  .brush{
+    position:absolute;
+    top:-44px;right:36px;
+    width:46px;height:280px;
+    transform:rotate(14deg);
+    transform-origin:bottom right;
+    pointer-events:none;
+    filter:drop-shadow(0 14px 16px rgba(20,20,15,.18));
+  }
+  .brush svg{width:100%;height:100%;display:block}
+
+  /* ── FOOTER — CLEAN SLATE ─────────────────── */
+  footer.mat{
+    background:#1A1A14;
+    color:#E8E2D0;
+    padding:120px 32px 36px;
+    margin-top:60px;
+    position:relative;
+  }
+  .mat-wrap{
+    max-width:1180px;margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .mat-wrap .eyebrow{color:rgba(255,255,255,.5)}
+  .mat-wrap .eyebrow::before{background:rgba(255,255,255,.4)}
+  .mat-wrap h3{
+    font-family:'Instrument Serif',serif;
+    font-weight:400;
+    font-size:clamp(40px,5vw,64px);
+    line-height:1.02;letter-spacing:-.025em;
+    color:#F4EDDB;
+    margin-top:16px;margin-bottom:22px;
+    max-width:18ch;
+  }
+  .mat-wrap h3 em{font-style:italic;color:var(--paint-r)}
+  .mat-wrap p{
+    font-family:'Inter',sans-serif;
+    font-size:15px;line-height:1.65;
+    color:rgba(255,255,255,.65);
+    max-width:42ch;
+  }
+  .mat-cta{
+    margin-top:28px;
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#F4EDDB;
+    padding:11px 18px;
+    border:1px solid rgba(255,255,255,.35);
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .mat-cta:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.7)}
+  .mat-col h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(255,255,255,.45);
+    margin-bottom:18px;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .mat-col a{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;color:rgba(255,255,255,.78);
+    padding:8px 0;
+    transition:color .15s ease, padding .15s ease;
+  }
+  .mat-col a:hover{color:#F4EDDB;padding-left:4px}
+  .mat-col a span:last-child{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.1em;
+    color:rgba(255,255,255,.35);
+  }
+  .mat-bottom{
+    margin-top:80px;padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.1);
+    max-width:1180px;margin-left:auto;margin-right:auto;
+    display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.35);
+  }
+
+  /* responsive */
+  @media (max-width:960px){
+    nav.top .links{display:none}
+    .canvas{padding:56px 36px 70px}
+    .canvas-grid{grid-template-columns:1fr;gap:40px}
+    .portrait{width:140px;margin:0 auto}
+    .stickies{grid-template-columns:1fr}
+    .cases{grid-template-columns:1fr}
+    .palette{padding:48px 32px 36px}
+    .wells{grid-template-columns:1fr;gap:48px}
+    .brush{display:none}
+    .mat-wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="top">
+  <div class="inner">
+    <a href="#" class="brand">
+      <span class="dot"></span>
+      <span>Sanjana Londhe</span>
+      <span>— studio</span>
+    </a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#testimonials">Words</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- ── HERO / WHITEBOARD ── -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="eyebrow">Portfolio · MMXXVI</div>
+    <div class="meta">
+      <span>Available — May 2026 →</span>
+      <span>Bombay · San Francisco</span>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <div class="canvas-grid">
+
+        <!-- refined line portrait -->
+        <div class="portrait" aria-label="Line portrait of Sanjana">
+          <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M52 92
+                 Q 44 38, 100 32
+                 Q 156 38, 148 92
+                 Q 158 122, 144 148
+                 L 144 152
+                 L 124 152
+                 Q 124 168, 110 172
+                 L 90 172
+                 Q 76 168, 76 152
+                 L 56 152
+                 L 56 148
+                 Q 42 122, 52 92 Z"
+              stroke="#14140F" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+            <path d="M70 102 H 130" stroke="#14140F" stroke-width="1.2"/>
+            <rect x="76" y="98" width="20" height="14" rx="7" stroke="#14140F" stroke-width="1.2" fill="none"/>
+            <rect x="104" y="98" width="20" height="14" rx="7" stroke="#14140F" stroke-width="1.2" fill="none"/>
+            <circle cx="86" cy="105" r="1" fill="#14140F"/>
+            <circle cx="114" cy="105" r="1" fill="#14140F"/>
+            <path d="M92 132 Q 100 137, 108 132" stroke="#14140F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M40 220 Q 60 188, 90 184 L 110 184 Q 140 188, 160 220"
+                  stroke="#14140F" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+            <path d="M72 60 Q 100 50, 128 60" stroke="#B23A2A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </div>
+
+        <!-- text -->
+        <div class="hero-text">
+          <span class="eyebrow">A studio of one</span>
+          <h1>The product design practice of <em>Sanjana L.</em></h1>
+          <p class="role">Working at the seam between research and product. Bombay → San Francisco.</p>
+          <p class="bio">
+            Five years of shipping at SaaS, fintech, and AI startups — most recently
+            <b>FutureAGI</b>, previously FlyFin AI, Rigi, and The Good Glamm Group.
+            I write the brief before opening Figma, and stay through the rollout.
+          </p>
+          <div class="cta-row">
+            <a href="#work" class="primary">See the work →</a>
+            <a href="#contact" class="secondary">↘ or say hello</a>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- sticky cards -->
+  <div class="stickies">
+    <div class="sticky">
+      <div class="h">Worked at</div>
+      <p>FutureAGI · FlyFin AI · Rigi · The Good Glamm Group · 10kdesigners.</p>
+    </div>
+    <div class="sticky">
+      <div class="h">Currently into</div>
+      <p>Agent evaluation surfaces, internal tooling, the IA that lets a surface stay narrow.</p>
+    </div>
+    <div class="sticky">
+      <div class="h">Outside work</div>
+      <p>Christopher Alexander, travel photos, and two perfect cats.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORK ── -->
+<section class="work" id="work">
+  <div class="section-h">
+    <div class="col-l">
+      <div class="eyebrow">◆ /work</div>
+      <h2 style="margin-top:14px">Selected <em>case studies.</em></h2>
+    </div>
+    <div class="meta">
+      Two pieces measured properly. More on request — case studies usually arrive in a
+      follow-up email after the first conversation.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cases">
+    <a href="#" class="case">
+      <div class="thumb">
+        <span class="num">01 — AI · Evaluation</span>
+        <span class="glyph">A</span>
+      </div>
+      <div class="body">
+        <h3>Agent Simulation</h3>
+        <p class="sub">A workbench for evaluating agent behaviour at scale — from one failing run to a generalised hypothesis in a single sitting.</p>
+        <div class="row">
+          <span class="impact">↑ Shipped to eval teams</span>
+          <span class="read-more">Read <span>→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="case">
+      <div class="thumb">
+        <span class="num">02 — Daily surface</span>
+        <span class="glyph">W</span>
+      </div>
+      <div class="body">
+        <h3>Workbench</h3>
+        <p class="sub">A unified surface where an AI team plans, runs, and reviews their work — replacing six disconnected tools with one.</p>
+        <div class="row">
+          <span class="impact">↑ Team&rsquo;s daily first-open</span>
+          <span class="read-more">Read <span>→</span></span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS — PORCELAIN PAINT PALETTE ── -->
+<section class="testimonials" id="testimonials">
+  <div class="section-h">
+    <div class="col-l">
+      <div class="eyebrow">◆ /palette</div>
+      <h2 style="margin-top:14px">Three colours of <em>kind words.</em></h2>
+    </div>
+    <div class="meta">From people who shipped alongside me — engineering, product, and founders.</div>
+  </div>
+
+  <div class="palette">
+
+    <div class="wells">
+      <div class="well-col r">
+        <div class="well"><span class="paint r"></span></div>
+        <span class="smear"></span>
+        <div class="label">01 — Terracotta</div>
+        <p class="q">She asks the right questions before touching Figma. Saved us months of rework.</p>
+        <div class="by"><strong>Rahul Nair</strong> · Eng Lead, Kindred</div>
+      </div>
+
+      <div class="well-col b">
+        <div class="well"><span class="paint b"></span></div>
+        <span class="smear"></span>
+        <div class="label">02 — Indigo</div>
+        <p class="q">Thorough, well-documented, always grounded in real user insight.</p>
+        <div class="by"><strong>Priya Mehta</strong> · Head of Product, Verve</div>
+      </div>
+
+      <div class="well-col g">
+        <div class="well"><span class="paint g"></span></div>
+        <span class="smear"></span>
+        <div class="label">03 — Olive</div>
+        <p class="q">Brought clarity to a brief we&rsquo;d been struggling to articulate for weeks.</p>
+        <div class="by"><strong>Aisha Thomas</strong> · CEO, Locus</div>
+      </div>
+    </div>
+
+    <!-- refined brush resting against the right edge of the palette -->
+    <div class="brush" aria-hidden>
+      <svg viewBox="0 0 46 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bristles: tapered tip with subtle texture -->
+        <path d="M14 0 L 32 0 L 35 44 Q 28 56, 23 56 Q 18 56, 11 44 Z"
+              fill="#14140F"/>
+        <path d="M16 4 L 18 50" stroke="#3A3A30" stroke-width=".6" opacity=".7"/>
+        <path d="M20 4 L 21 52" stroke="#3A3A30" stroke-width=".6" opacity=".7"/>
+        <path d="M23 4 L 23 54" stroke="#3A3A30" stroke-width=".6" opacity=".7"/>
+        <path d="M26 4 L 25 52" stroke="#3A3A30" stroke-width=".6" opacity=".7"/>
+        <path d="M30 4 L 28 50" stroke="#3A3A30" stroke-width=".6" opacity=".7"/>
+        <!-- ferrule: brushed silver -->
+        <rect x="13" y="55" width="20" height="38"
+              fill="url(#fer)" stroke="#1A1A14" stroke-width=".9"/>
+        <rect x="13" y="62" width="20" height=".8" fill="#14140F" opacity=".35"/>
+        <rect x="13" y="86" width="20" height=".8" fill="#14140F" opacity=".35"/>
+        <!-- crimp ring -->
+        <rect x="13" y="72" width="20" height="3" fill="#14140F" opacity=".15"/>
+        <!-- handle: warm matte wood, tapered -->
+        <path d="M 14 93 L 32 93 L 30 272 L 16 272 Z" fill="url(#hdl)" stroke="#1A1A14" stroke-width=".9"/>
+        <!-- handle highlight -->
+        <path d="M 16 95 L 19 95 L 18 268 L 16 268 Z" fill="#FFFFFF" opacity=".14"/>
+        <!-- tip cap -->
+        <rect x="16" y="270" width="14" height="5" fill="#14140F" rx="1"/>
+        <defs>
+          <linearGradient id="fer" x1="13" y1="55" x2="33" y2="55" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D8D6CE"/>
+            <stop offset=".5" stop-color="#9D9B92"/>
+            <stop offset="1" stop-color="#5C5A52"/>
+          </linearGradient>
+          <linearGradient id="hdl" x1="14" y1="93" x2="32" y2="93" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6B4B33"/>
+            <stop offset=".5" stop-color="#8B5E3C"/>
+            <stop offset="1" stop-color="#52341E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="mat" id="contact">
+  <div class="mat-wrap">
+    <div>
+      <div class="eyebrow">◆ /contact</div>
+      <h3>Let&rsquo;s build <em>something</em> useful.</h3>
+      <p>
+        Send me a paragraph — what you&rsquo;re building, who it&rsquo;s for, what
+        you&rsquo;re stuck on. I reply within 48 hours.
+      </p>
+      <a href="mailto:sanjanalondhe81@gmail.com" class="mat-cta">sanjanalondhe81@gmail.com →</a>
+    </div>
+
+    <div class="mat-col">
+      <h4>Elsewhere</h4>
+      <a href="#"><span>LinkedIn</span><span>↗</span></a>
+      <a href="#"><span>Read.cv</span><span>↗</span></a>
+      <a href="#"><span>Are.na</span><span>↗</span></a>
+      <a href="#"><span>Twitter / X</span><span>↗</span></a>
+    </div>
+
+    <div class="mat-col">
+      <h4>The bits</h4>
+      <a href="#work"><span>Work</span><span>↘</span></a>
+      <a href="#testimonials"><span>Words</span><span>↘</span></a>
+      <a href="#"><span>Résumé.pdf</span><span>↓</span></a>
+      <a href="#"><span>Now</span><span>↘</span></a>
+    </div>
+  </div>
+
+  <div class="mat-bottom">
+    <div>© MMXXVI Sanjana Londhe</div>
+    <div>Exploration / 10 — Studio</div>
+  </div>
+</footer>
+
+</body>
+</html>

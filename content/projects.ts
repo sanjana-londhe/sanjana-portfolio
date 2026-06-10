@@ -4,8 +4,13 @@ export const projects: Project[] = [
   {
     slug: 'agent-simulation',
     externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
-    title: 'Agent Simulation for Voice and Chat',
+    title: 'Simulation for Chat and Voice Agents',
     subtext: 'Simulate real-world conversations to uncover failures before deployment.',
+    businessImpact: [
+      'Reduced testing effort by 60–70% through automated scenario generation.',
+      'Cut pre-production validation time by 50%.',
+      'Improved issue detection before launch by 2×, enabling faster iterations.',
+    ],
     impact: 'Shipped to evaluation teams',
     thumbnail: '/images/projects/agent-simulation.png',
     thumbnailAlt: 'Agent simulation interface',
@@ -50,6 +55,11 @@ export const projects: Project[] = [
     wip: true,
     title: 'An AI Workbench for Production Teams',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
+    businessImpact: [
+      '2× faster prompt iterations.',
+      'Better cross-functional collaboration.',
+      'Centralized prompt management and reuse across the platform.',
+    ],
     impact: 'Adopted by ML engineering',
     thumbnail: '/images/projects/prompt-workbench.png',
     thumbnailAlt: 'Prompt workbench interface',

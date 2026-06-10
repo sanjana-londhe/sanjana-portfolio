@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sanjana Londhe — The new way to ship design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:      #EEEFE9;
+    --cream-2:    #E5E7DC;
+    --paper:      #FFFFFF;
+    --ink:        #151515;
+    --ink-2:      #2C2C2C;
+    --mute:       #5A5A5A;
+    --line:       #151515;
+    --yellow:     #F9BD2B;
+    --orange:     #EF5C2C;
+    --coral:      #FF6B5C;
+    --mint:       #15F5BA;
+    --sky:        #B0E1FF;
+    --pink:       #FFB7E0;
+    --purple:     #C4B5FD;
+    --red:        #DC2626;
+    --green:      #16A34A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--yellow);color:var(--ink)}
+
+  /* ── type ─────────────────────────────────── */
+  .display{
+    font-family:'Space Grotesk','Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:-.025em;
+    line-height:1;
+  }
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em}
+  .hand{font-family:'Caveat',cursive;font-weight:700}
+
+  /* ── borders/shapes ──────────────────────── */
+  .b{border:2px solid var(--line)}
+  .b-3{border:3px solid var(--line)}
+  .shadow{box-shadow:6px 6px 0 var(--line)}
+  .shadow-sm{box-shadow:4px 4px 0 var(--line)}
+  .shadow-lg{box-shadow:8px 8px 0 var(--line)}
+  .r{border-radius:8px}
+  .r-sm{border-radius:4px}
+  .pill{border:2px solid var(--line);border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;font-weight:600;background:var(--paper)}
+
+  /* ── layout ──────────────────────────────── */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
+
+  /* ── nav ─────────────────────────────────── */
+  .nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:2px solid var(--line)}
+  .nav .row{display:flex;align-items:center;gap:24px;padding:14px 24px;max-width:1240px;margin:0 auto}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .brand .mark{
+    width:32px;height:32px;
+    background:var(--orange);
+    border:2px solid var(--line);
+    border-radius:50%;
+    display:grid;place-items:center;
+    color:var(--ink);
+    font-size:18px;font-weight:700;
+    box-shadow:2px 2px 0 var(--line);
+  }
+  .nav ul{list-style:none;display:flex;gap:6px;margin-left:8px}
+  .nav ul a{padding:8px 12px;border-radius:6px;font-size:14px;font-weight:500;color:var(--ink-2)}
+  .nav ul a:hover{background:var(--cream-2);color:var(--ink)}
+  .nav .sp{flex:1}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:10px 18px;
+    border:2px solid var(--line);
+    border-radius:8px;
+    font-weight:600;font-size:14px;
+    background:var(--paper);
+    color:var(--ink);
+    box-shadow:3px 3px 0 var(--line);
+    transition:transform .1s ease, box-shadow .1s ease;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--line)}
+  .btn.primary{background:var(--orange);color:var(--ink)}
+  .btn.yellow{background:var(--yellow)}
+  .btn.dark{background:var(--ink);color:var(--paper)}
+
+  /* ── hero ────────────────────────────────── */
+  .hero{padding:64px 0 48px;position:relative;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .pill-new{
+    display:inline-flex;align-items:center;gap:0;
+    border:2px solid var(--line);border-radius:999px;
+    padding:4px 14px 4px 4px;
+    font-size:13px;font-weight:600;
+    background:var(--paper);
+    box-shadow:3px 3px 0 var(--line);
+  }
+  .pill-new .tag{
+    background:var(--orange);color:var(--ink);
+    padding:4px 12px;border-radius:999px;
+    margin-right:10px;font-weight:700;
+  }
+  .pill-new .arrow{margin-left:8px}
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(48px,7vw,96px);
+    line-height:.95;
+    letter-spacing:-.035em;
+    margin:18px 0 24px;
+  }
+  .hero h1 .hl{
+    background:var(--yellow);
+    padding:0 8px;
+    box-shadow:0 -2px 0 var(--yellow), 0 2px 0 var(--yellow);
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .hero h1 .scribble{
+    position:relative;display:inline-block;
+  }
+  .hero h1 .scribble::after{
+    content:'';position:absolute;left:-4%;right:-4%;bottom:-2px;height:14px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'><path d='M2 6 C 40 2, 60 10, 100 5 S 180 8, 198 4' stroke='%23EF5C2C' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") center/100% 100% no-repeat;
+  }
+  .hero .lead{font-size:18px;color:var(--ink-2);max-width:48ch;line-height:1.55}
+  .hero .ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .small{margin-top:14px;font-size:13px;color:var(--mute)}
+  .hero .small strong{color:var(--ink)}
+
+  /* ─ mascot ─ */
+  .mascot-wrap{position:relative;display:grid;place-items:center}
+  .mascot{
+    width:100%;
+    max-width:380px;
+    aspect-ratio:1;
+    background:var(--orange);
+    border:3px solid var(--line);
+    border-radius:50%;
+    box-shadow:8px 8px 0 var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .mascot::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), transparent 50%);
+  }
+  /* simple SVG cat face */
+  .mascot svg{position:absolute;inset:0;width:100%;height:100%}
+  .mascot .stamp{
+    position:absolute;
+    background:var(--ink);color:var(--paper);
+    padding:6px 12px;font-size:12px;font-weight:600;
+    border-radius:4px;
+    bottom:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    white-space:nowrap;
+  }
+  .sticker{
+    position:absolute;
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:6px;
+    padding:6px 12px;
+    font-family:'Caveat',cursive;font-weight:700;
+    font-size:18px;
+    box-shadow:3px 3px 0 var(--line);
+    white-space:nowrap;
+  }
+  .sticker.s1{top:-10px;right:0;transform:rotate(8deg);background:var(--yellow)}
+  .sticker.s2{bottom:30px;left:-30px;transform:rotate(-6deg);background:var(--mint)}
+  .sticker.s3{top:80px;left:-40px;transform:rotate(-4deg);background:var(--pink)}
+
+  /* ── strip ───────────────────────────────── */
+  .strip{
+    background:var(--ink);color:var(--paper);
+    border-top:2px solid var(--line);border-bottom:2px solid var(--line);
+    padding:18px 0;
+    overflow:hidden;
+  }
+  .strip .row{
+    display:flex;gap:48px;align-items:center;
+    white-space:nowrap;
+    animation:scroll 30s linear infinite;
+  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .strip b{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+  .strip .dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+
+  /* ── section title ───────────────────────── */
+  .sec{padding:96px 0;border-bottom:2px solid var(--line)}
+  .sec-head{margin-bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  .sec-head h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:clamp(34px,4.4vw,56px);
+    line-height:1.02;letter-spacing:-.03em;
+    max-width:18ch;
+  }
+  .sec-head h2 .hl{
+    background:var(--mint);
+    padding:0 6px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .sec-head h2 .ul{
+    border-bottom:4px solid var(--orange);
+    padding-bottom:2px;
+  }
+  .sec-head .desc{color:var(--ink-2);max-width:48ch;font-size:16px;line-height:1.6}
+  .label{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:500;
+    color:var(--ink);
+    background:var(--paper);
+    border:2px solid var(--line);
+    padding:4px 10px;border-radius:999px;
+    margin-bottom:14px;
+    letter-spacing:.02em;
+  }
+
+  /* ── pillars (4-col) ─────────────────────── */
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border:2px solid var(--line);
+    background:var(--paper);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .pillar{padding:28px 24px;border-right:2px solid var(--line);position:relative}
+  .pillar:last-child{border-right:none}
+  .pillar .ico{
+    width:56px;height:56px;border-radius:12px;
+    border:2px solid var(--line);
+    display:grid;place-items:center;
+    margin-bottom:18px;
+    font-size:26px;
+    box-shadow:3px 3px 0 var(--line);
+  }
+  .pillar .ico.y{background:var(--yellow)}
+  .pillar .ico.o{background:var(--orange)}
+  .pillar .ico.m{background:var(--mint)}
+  .pillar .ico.p{background:var(--pink)}
+  .pillar h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.015em;margin-bottom:8px}
+  .pillar p{color:var(--ink-2);font-size:14.5px;line-height:1.55}
+
+  /* ── product cards ───────────────────────── */
+  .products{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .product{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:6px 6px 0 var(--line);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .product:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--line)}
+  .product .top{
+    padding:24px 24px 0;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  }
+  .product .meta{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--yellow);
+    border:2px solid var(--line);
+    border-radius:999px;
+    padding:4px 12px;font-size:12px;font-weight:600;
+  }
+  .product .meta.green{background:var(--mint)}
+  .product .meta.pink{background:var(--pink)}
+  .product .price{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:26px;
+    letter-spacing:-.02em;
+    margin-top:4px;
+  }
+  .product .price small{font-size:13px;color:var(--mute);font-weight:500}
+  .product .body{padding:18px 24px 0}
+  .product h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.025em;margin-bottom:8px}
+  .product .blurb{font-size:15px;color:var(--ink-2);line-height:1.55}
+  .product .features{
+    margin-top:18px;
+    padding:18px 24px;
+    background:var(--cream);
+    border-top:2px solid var(--line);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .product .features li{
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+    font-size:14px;color:var(--ink-2);
+  }
+  .product .features li::before{
+    content:'✓';color:var(--green);font-weight:700;
+  }
+  .product .foot{
+    padding:16px 24px;border-top:2px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--paper);
+  }
+  .product .foot .meta-mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)}
+  .product .foot a{font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+  .product .foot a:hover{color:var(--orange)}
+
+  /* ── testimonials ────────────────────────── */
+  .testi{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .quote{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:12px;
+    padding:24px;
+    box-shadow:4px 4px 0 var(--line);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .quote:nth-child(3n+1){background:var(--yellow)}
+  .quote:nth-child(3n+2){background:var(--mint)}
+  .quote:nth-child(3n+3){background:var(--pink)}
+  .quote p{font-size:15px;line-height:1.55;color:var(--ink)}
+  .quote .who{
+    margin-top:auto;
+    display:flex;align-items:center;gap:10px;
+    padding-top:14px;
+    border-top:1px dashed var(--line);
+  }
+  .quote .who .av{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--line);
+    display:grid;place-items:center;font-weight:700;font-size:13px;
+  }
+  .quote .who b{font-size:13px;font-weight:700;display:block}
+  .quote .who span{font-size:12px;color:var(--ink-2)}
+
+  /* ── pricing menu (joke) ─────────────────── */
+  .pricing{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .tier{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:28px 24px;
+    display:flex;flex-direction:column;gap:14px;
+    box-shadow:6px 6px 0 var(--line);
+    position:relative;
+  }
+  .tier.featured{background:var(--ink);color:var(--paper)}
+  .tier.featured h3{color:var(--paper)}
+  .tier.featured .price{color:var(--paper)}
+  .tier.featured .price small{color:var(--cream-2)}
+  .tier.featured ul li{color:var(--cream)}
+  .tier.featured ul li::before{color:var(--mint)}
+  .tier .ribbon{
+    position:absolute;top:-14px;left:24px;
+    background:var(--orange);
+    color:var(--ink);
+    border:2px solid var(--line);
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;font-weight:700;
+    transform:rotate(-3deg);
+    box-shadow:3px 3px 0 var(--line);
+  }
+  .tier h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.015em}
+  .tier .desc{font-size:13.5px;color:var(--mute)}
+  .tier .price{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:42px;letter-spacing:-.03em;
+  }
+  .tier .price small{font-size:14px;color:var(--mute);font-weight:500}
+  .tier ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .tier ul li{display:flex;gap:8px;font-size:14px;color:var(--ink-2)}
+  .tier ul li::before{content:'✓';color:var(--green);font-weight:700}
+  .tier ul li.x::before{content:'✗';color:var(--red)}
+
+  /* ── compare table ───────────────────────── */
+  .compare{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .compare table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .compare th,.compare td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  .compare th{
+    background:var(--cream);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:15px;
+    border-bottom:2px solid var(--line);
+  }
+  .compare th:nth-child(2),.compare td:nth-child(2){background:rgba(249,189,43,.18)}
+  .compare tr:last-child td{border-bottom:none}
+  .compare .y{color:var(--green);font-weight:700;font-size:18px}
+  .compare .n{color:var(--red);font-weight:700;font-size:18px}
+  .compare .mid{font-size:13px;color:var(--mute)}
+
+  /* ── reading section ─────────────────────── */
+  .reading{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .book{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:18px;
+    display:flex;flex-direction:column;gap:10px;
+    box-shadow:4px 4px 0 var(--line);
+  }
+  .book .cover{
+    aspect-ratio:3/4;
+    border-radius:6px;
+    background:linear-gradient(160deg,var(--purple),var(--ink));
+    border:2px solid var(--line);
+    position:relative;
+    display:grid;place-items:flex-end;
+    padding:14px;
+    color:var(--paper);
+  }
+  .book:nth-child(2) .cover{background:linear-gradient(160deg,var(--orange),#7B2D00)}
+  .book:nth-child(3) .cover{background:linear-gradient(160deg,var(--mint),#0A6B5B)}
+  .book:nth-child(4) .cover{background:linear-gradient(160deg,var(--pink),#9B2C72)}
+  .book .cover .title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;line-height:1.15;letter-spacing:-.01em}
+  .book b{font-size:14px;font-weight:700}
+  .book p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+
+  /* ── final cta ───────────────────────────── */
+  .final{
+    background:var(--ink);
+    color:var(--paper);
+    padding:96px 0;
+    text-align:center;
+    border-bottom:2px solid var(--line);
+  }
+  .final .pkg{
+    display:inline-block;
+    position:relative;
+    margin-bottom:24px;
+    transform:rotate(-2deg);
+  }
+  .final .pkg .box{
+    background:var(--orange);
+    color:var(--ink);
+    border:3px solid var(--paper);
+    border-radius:16px;
+    padding:24px 36px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:-.02em;
+    box-shadow:8px 8px 0 var(--paper);
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .final .pkg .price-tag{
+    position:absolute;top:-18px;right:-22px;
+    background:var(--yellow);
+    color:var(--ink);
+    border:3px solid var(--ink);
+    border-radius:50%;
+    width:88px;height:88px;
+    display:grid;place-items:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
+    text-align:center;line-height:1.05;
+    transform:rotate(12deg);
+    box-shadow:3px 3px 0 var(--paper);
+  }
+  .final h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(40px,5vw,72px);
+    line-height:1;
+    letter-spacing:-.035em;
+    max-width:18ch;
+    margin:0 auto 18px;
+  }
+  .final h2 .hl{background:var(--yellow);color:var(--ink);padding:0 8px}
+  .final p{font-size:17px;color:var(--cream-2);max-width:50ch;margin:0 auto 28px;line-height:1.55}
+  .final .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .final .btn.primary{background:var(--orange);color:var(--ink);border-color:var(--paper);box-shadow:3px 3px 0 var(--paper)}
+  .final .btn{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:3px 3px 0 var(--paper)}
+  .final .small{margin-top:24px;font-size:12px;color:#A89889;font-family:'JetBrains Mono',monospace}
+  .final .small span{color:var(--orange)}
+
+  /* ── footer ──────────────────────────────── */
+  footer{
+    background:var(--cream);
+    padding:48px 0;
+    color:var(--ink-2);
+    font-size:13.5px;
+  }
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:0 24px;max-width:1240px;margin:0 auto}
+  footer ul{list-style:none;display:flex;gap:18px}
+  footer a:hover{color:var(--orange)}
+
+  /* ── responsive ──────────────────────────── */
+  @media (max-width:880px){
+    .hero .grid{grid-template-columns:1fr;gap:32px}
+    .pillars{grid-template-columns:1fr 1fr;border-radius:12px}
+    .pillar{border-right:none;border-bottom:2px solid var(--line)}
+    .pillar:nth-child(2n){border-right:none}
+    .pillar:nth-child(odd){border-right:2px solid var(--line)}
+    .pillar:nth-last-child(-n+2){border-bottom:none}
+    .products{grid-template-columns:1fr}
+    .testi{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .reading{grid-template-columns:1fr 1fr}
+    .nav ul{display:none}
+    .sec{padding:64px 0}
+    .compare th,.compare td{padding:10px 12px;font-size:13px}
+  }
+  @media (max-width:520px){
+    .pillars{grid-template-columns:1fr}
+    .pillar{border-right:none !important;border-bottom:2px solid var(--line)}
+    .pillar:last-child{border-bottom:none}
+    .reading{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="row">
+    <a class="brand" href="#"><span class="mark">S</span> sanjana.londhe</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reading">Reading</a></li>
+    </ul>
+    <div class="sp"></div>
+    <a class="btn" href="/resume.pdf">Resume</a>
+    <a class="btn primary" href="#contact">Hire me →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="pill-new">
+          <span class="tag">New</span>
+          <span>Now designing at FutureAGI</span>
+          <span class="arrow">→</span>
+        </span>
+
+        <h1 class="display">
+          The new way to ship <span class="hl">design</span> that <span class="scribble">moves the metric</span>.
+        </h1>
+
+        <p class="lead">
+          Hi — I&rsquo;m Sanjana, a senior product designer. I take ambiguous briefs, write the bet
+          in plain English, ship the smallest thing that can be measured, and stick around to read
+          the numbers.
+        </p>
+
+        <div class="ctas">
+          <a class="btn primary" href="#contact">Get in touch →</a>
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn yellow" href="#pricing">$ check pricing</a>
+        </div>
+
+        <p class="small">
+          ★★★★★ <strong>5.0</strong> from people I&rsquo;ve shipped with · No annoying recruiter dms · Replies in &lt; 24h
+        </p>
+      </div>
+
+      <div class="mascot-wrap">
+        <div class="mascot" aria-hidden>
+          <!-- cute cat face -->
+          <svg viewBox="0 0 200 200">
+            <!-- ears -->
+            <polygon points="40,80 60,30 90,70" fill="#FFB7E0" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="160,80 140,30 110,70" fill="#FFB7E0" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+            <!-- face -->
+            <ellipse cx="100" cy="115" rx="60" ry="55" fill="#FBE5D6" stroke="#151515" stroke-width="3"/>
+            <!-- cheek blush -->
+            <circle cx="65" cy="130" r="9" fill="#FF6B5C" opacity=".7"/>
+            <circle cx="135" cy="130" r="9" fill="#FF6B5C" opacity=".7"/>
+            <!-- eyes -->
+            <circle cx="80" cy="110" r="6" fill="#151515"/>
+            <circle cx="120" cy="110" r="6" fill="#151515"/>
+            <circle cx="82" cy="108" r="2" fill="#fff"/>
+            <circle cx="122" cy="108" r="2" fill="#fff"/>
+            <!-- nose + mouth -->
+            <path d="M95 128 L105 128 L100 134 Z" fill="#151515"/>
+            <path d="M100 134 Q92 142 86 138" fill="none" stroke="#151515" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M100 134 Q108 142 114 138" fill="none" stroke="#151515" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- whiskers -->
+            <line x1="50" y1="125" x2="75" y2="128" stroke="#151515" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="135" x2="75" y2="135" stroke="#151515" stroke-width="2" stroke-linecap="round"/>
+            <line x1="125" y1="128" x2="150" y2="125" stroke="#151515" stroke-width="2" stroke-linecap="round"/>
+            <line x1="125" y1="135" x2="150" y2="135" stroke="#151515" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="stamp">Miso · senior design assistant</span>
+        </div>
+        <span class="sticker s1">ships things ✦</span>
+        <span class="sticker s2">measures things ✓</span>
+        <span class="sticker s3">writes briefs ✏︎</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="row">
+    <b>Shipped at</b><span class="dot"></span>
+    <span>FutureAGI</span><span class="dot"></span>
+    <span>FlyFin AI</span><span class="dot"></span>
+    <span>Rigi</span><span class="dot"></span>
+    <span>The Good Glamm Group</span><span class="dot"></span>
+    <span>10kdesigners</span><span class="dot"></span>
+    <b>Shipped at</b><span class="dot"></span>
+    <span>FutureAGI</span><span class="dot"></span>
+    <span>FlyFin AI</span><span class="dot"></span>
+    <span>Rigi</span><span class="dot"></span>
+    <span>The Good Glamm Group</span><span class="dot"></span>
+    <span>10kdesigners</span><span class="dot"></span>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ how_i_work</span>
+        <h2 class="display">
+          Understand what <span class="ul">designers</span> <span class="hl">actually do</span>.
+        </h2>
+      </div>
+      <p class="desc">
+        Less of: pretty Figma file, ceremony, &ldquo;design as service&rdquo;. More of: writing the
+        bet, killing the surface area, shipping the smallest thing, reading the analytics.
+      </p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico y">📝</div>
+        <h3>Frame the bet</h3>
+        <p>Outcome we&rsquo;re trying to change, written in plain English. Falsifiable in one line.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico o">✂️</div>
+        <h3>Reduce surface area</h3>
+        <p>Most flows can lose 40% of their fields before anything breaks. I&rsquo;ll show you which.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico m">🚀</div>
+        <h3>Ship the smallest thing</h3>
+        <p>The version that can be instrumented and measured. Not the version that demos well.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico p">📊</div>
+        <h3>Read the numbers</h3>
+        <p>Stay through the rollout. Write the next brief from analytics, not vibes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS / CASE STUDIES -->
+<section class="sec" id="work" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ recent_work</span>
+        <h2 class="display">
+          Two <span class="hl">case studies</span> in production.
+        </h2>
+      </div>
+      <p class="desc">
+        Both at FutureAGI. Both instrumented before they shipped. Skim the cards or open one for
+        the full story.
+      </p>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <div class="top">
+          <div>
+            <span class="meta">/ ai · evaluation</span>
+            <div class="price">Agent Simulation <small>— 2025</small></div>
+          </div>
+          <span class="hand" style="font-size:32px;color:var(--orange);transform:rotate(-6deg);display:inline-block">NEW</span>
+        </div>
+        <div class="body">
+          <h3 class="display" style="font-size:24px;font-weight:600;color:var(--ink-2);margin-bottom:10px">A workbench for evaluating agent behaviour at scale.</h3>
+          <p class="blurb">
+            From a single failing run to a working hypothesis in one sitting — instead of a week of
+            stitching together notebooks, spreadsheets, and Slack threads.
+          </p>
+        </div>
+        <ul class="features">
+          <li>Runs index that defaults to the failure modes you care about</li>
+          <li>Single-run trace that reads top-to-bottom like a story</li>
+          <li>Diff view that surfaces only the deltas between two runs</li>
+        </ul>
+        <div class="foot">
+          <span class="meta-mono">~ 4 min read</span>
+          <a href="/work/agent-simulation">Read case study →</a>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="top">
+          <div>
+            <span class="meta green">/ ai · internal tooling</span>
+            <div class="price">Workbench <small>— 2025</small></div>
+          </div>
+          <span class="hand" style="font-size:32px;color:var(--orange);transform:rotate(4deg);display:inline-block">SHIPPED</span>
+        </div>
+        <div class="body">
+          <h3 class="display" style="font-size:24px;font-weight:600;color:var(--ink-2);margin-bottom:10px">A unified surface for the daily work of an AI team.</h3>
+          <p class="blurb">
+            One place to start the day. Replaced six disconnected tools and the seams between
+            them. Now the surface the team opens first every morning.
+          </p>
+        </div>
+        <ul class="features">
+          <li>&ldquo;Today&rdquo; view built and validated first as a standalone surface</li>
+          <li>Three legacy tools retired entirely after launch</li>
+          <li>Onboarding for new eng noticeably faster (one product, not six)</li>
+        </ul>
+        <div class="foot">
+          <span class="meta-mono">~ 5 min read</span>
+          <a href="/work/workbench">Read case study →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ social_proof</span>
+        <h2 class="display">
+          Who&rsquo;s shipped with <span class="hl">me</span>?
+        </h2>
+      </div>
+      <p class="desc">
+        Words from PMs and engineers I&rsquo;ve actually pushed code-and-Figma-files with. No paid
+        endorsements. No LinkedIn recommendations written under duress.
+      </p>
+    </div>
+
+    <div class="testi">
+      <figure class="quote">
+        <p>&ldquo;Sanjana has a rare ability to hold the user&rsquo;s perspective and the business goal in the same thought. Every handoff was thorough and grounded in real user insight.&rdquo;</p>
+        <figcaption class="who">
+          <div class="av">PM</div>
+          <div><b>Priya Mehta</b><span>Head of Product, Verve</span></div>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <p>&ldquo;She asks the right questions before touching Figma. That discipline saved us months of rework on our core flow. The kind of designer who makes everyone around her better.&rdquo;</p>
+        <figcaption class="who">
+          <div class="av">RN</div>
+          <div><b>Rahul Nair</b><span>Engineering Lead, Kindred</span></div>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <p>&ldquo;Brought clarity to a brief we&rsquo;d been struggling to articulate for weeks. Shipped something we were all proud of — and that the metric agreed with.&rdquo;</p>
+        <figcaption class="who">
+          <div class="av">AT</div>
+          <div><b>Aisha Thomas</b><span>CEO, Locus</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING (parody menu) -->
+<section class="sec" id="pricing" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ the_menu</span>
+        <h2 class="display">
+          Pick the <span class="hl">tier</span> that&rsquo;s right for you.
+        </h2>
+      </div>
+      <p class="desc">
+        Hiring me is the same shape as buying any other SaaS — except instead of seats you get
+        a designer. Listed in pseudo-currency for vibes.
+      </p>
+    </div>
+
+    <div class="pricing">
+      <div class="tier">
+        <h3>Coffee chat</h3>
+        <p class="desc">For: anyone curious about my work, looking for a designer to bounce ideas off, or hiring later in the year.</p>
+        <div class="price">$ 0 <small>/ free forever</small></div>
+        <ul>
+          <li>20-minute call</li>
+          <li>Walk-through of one case study</li>
+          <li>Honest take on your brief</li>
+          <li class="x">Actual design output</li>
+        </ul>
+        <a class="btn" href="mailto:sanjanalondhe81@gmail.com">Book a chat →</a>
+      </div>
+
+      <div class="tier featured">
+        <span class="ribbon">most popular</span>
+        <h3>Full-time, senior IC</h3>
+        <p class="desc">For: companies hiring a senior product designer. Bombay, remote, or hybrid (with overlap into US/EU).</p>
+        <div class="price">market-rate <small>/ annual</small></div>
+        <ul>
+          <li>End-to-end product design ownership</li>
+          <li>Research, system, and shipping all in one person</li>
+          <li>Brief written before any pixel</li>
+          <li>Stays through the rollout</li>
+          <li>Reads analytics with the team</li>
+        </ul>
+        <a class="btn primary" href="mailto:sanjanalondhe81@gmail.com">Let&rsquo;s talk →</a>
+      </div>
+
+      <div class="tier">
+        <h3>Project / consulting</h3>
+        <p class="desc">For: a specific bet, a stuck flow, a system audit, or a 0→1 sprint. Capped scope, fixed timeline.</p>
+        <div class="price">project-based</div>
+        <ul>
+          <li>Scoped brief co-authored with you</li>
+          <li>2–6 week engagements</li>
+          <li>Async-friendly</li>
+          <li class="x">Ongoing maintenance</li>
+        </ul>
+        <a class="btn" href="mailto:sanjanalondhe81@gmail.com">Pitch a project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME / COMPARE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ why_sanjana</span>
+        <h2 class="display">
+          Why <span class="hl">me</span> over the next designer?
+        </h2>
+      </div>
+      <p class="desc">
+        Not a knock on anyone else. Just an honest look at where I lean differently from the
+        median portfolio site.
+      </p>
+    </div>
+
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Sanjana</th>
+            <th>Most senior designers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Writes the brief before opening Figma</td>
+            <td><span class="y">✓</span></td>
+            <td class="mid">sometimes</td>
+          </tr>
+          <tr>
+            <td>Instruments the launch before it ships</td>
+            <td><span class="y">✓</span></td>
+            <td class="mid">rarely</td>
+          </tr>
+          <tr>
+            <td>Reads post-launch analytics with the team</td>
+            <td><span class="y">✓</span></td>
+            <td><span class="n">✗</span></td>
+          </tr>
+          <tr>
+            <td>Comfortable killing 40% of a flow</td>
+            <td><span class="y">✓</span></td>
+            <td class="mid">depends</td>
+          </tr>
+          <tr>
+            <td>Five years across SaaS, fintech, and AI tooling</td>
+            <td><span class="y">✓</span></td>
+            <td class="mid">varies</td>
+          </tr>
+          <tr>
+            <td>Two cats acting as senior design advisors</td>
+            <td><span class="y">✓</span></td>
+            <td><span class="n">✗</span></td>
+          </tr>
+          <tr>
+            <td>&ldquo;Just open Figma and we&rsquo;ll figure it out&rdquo;</td>
+            <td><span class="n">✗</span></td>
+            <td class="mid">often</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- READING / BEDTIME -->
+<section class="sec" id="reading" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">/ bedtime_reading</span>
+        <h2 class="display">
+          Books I keep <span class="hl">coming back to</span>.
+        </h2>
+      </div>
+      <p class="desc">
+        For when you want to know how a designer thinks — without booking the call yet.
+      </p>
+    </div>
+
+    <div class="reading">
+      <div class="book">
+        <div class="cover"><span class="title">A Pattern<br>Language</span></div>
+        <b>A Pattern Language</b>
+        <p>Christopher Alexander · architecture, but completely applicable to digital design.</p>
+      </div>
+      <div class="book">
+        <div class="cover"><span class="title">Design of<br>Everyday<br>Things</span></div>
+        <b>The Design of Everyday Things</b>
+        <p>Don Norman · the book that made me notice how much bad design we&rsquo;ve normalised.</p>
+      </div>
+      <div class="book">
+        <div class="cover"><span class="title">Shape Up</span></div>
+        <b>Shape Up</b>
+        <p>Ryan Singer · &ldquo;appetite&rdquo; instead of estimates flipped how I plan product work.</p>
+      </div>
+      <div class="book">
+        <div class="cover"><span class="title">Thinking,<br>Fast and<br>Slow</span></div>
+        <b>Thinking, Fast and Slow</b>
+        <p>Daniel Kahneman · how users actually decide things — usually not rationally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="pkg">
+      <div class="box">
+        🎁 The Sanjana Pack <span style="font-size:14px;font-weight:500;opacity:.8">(limited stock)</span>
+      </div>
+      <span class="price-tag">2 cats<br>included</span>
+    </div>
+
+    <h2 class="display">
+      Tell me the <span class="hl">metric</span><br>you&rsquo;re trying to move.
+    </h2>
+    <p>
+      One email, one 20-minute call. Usually enough to know if we&rsquo;d be a fit. I reply to
+      everything within a day.
+    </p>
+    <div class="row">
+      <a class="btn primary" href="mailto:sanjanalondhe81@gmail.com">sanjanalondhe81@gmail.com →</a>
+      <a class="btn" href="#">Book a 20-min call</a>
+    </div>
+    <p class="small">
+      <span>※</span> No recruiters spamming &ldquo;exciting opportunity&rdquo;. Real briefs only. Thanks.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="row">
+    <span>© 2026 Sanjana Londhe · designed, built, and shipped from Bombay</span>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Read.cv</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

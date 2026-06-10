@@ -5,7 +5,7 @@ export const books: Book[] = [
     title: 'The Design of Everyday Things',
     author: 'Don Norman',
     cover: '/images/books/design-of-everyday-things.webp',
-    review: 'The book that made me realise how much bad design surrounds us — and how much of it we\'ve normalised. Norman\'s concept of affordances changed how I look at every door handle, every button, every interface.',
+    review: 'The book that made me realise how much bad design surrounds us, and how much of it we\'ve normalised. Norman\'s concept of affordances changed how I look at every door handle, every button, every interface.',
     rating: 5,
   },
   {
@@ -19,7 +19,7 @@ export const books: Book[] = [
     title: 'Thinking, Fast and Slow',
     author: 'Daniel Kahneman',
     cover: '/images/books/thinking-fast-and-slow.webp',
-    review: 'Dense but worth it. System 1 and System 2 thinking has become part of my vocabulary for explaining why users make decisions that seem irrational — and why design needs to account for that.',
+    review: 'Dense but worth it. System 1 and System 2 thinking has become part of my vocabulary for explaining why users make decisions that seem irrational, and why design needs to account for that.',
     rating: 4,
   },
   {

@@ -1,811 +1,493 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanjana Londhe — Product Designer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:    #1b1f3b;
-      --orange:  #ff4f00;
-      --white:   #ffffff;
-      --off:     #f7f7f5;
-      --border:  #e8e8e4;
-      --text:    #1b1f3b;
-      --muted:   #6b6f8a;
-      --light:   #9496a8;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Nav ─────────────────────────────────────────── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      height: 64px;
-    }
-
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--navy);
-      text-decoration: none;
-      letter-spacing: -0.03em;
-    }
-
-    .nav-logo span { color: var(--orange); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 8px;
-      transition: color 0.15s, background 0.15s;
-    }
-
-    .nav-links a:hover { color: var(--navy); background: var(--off); }
-
-    .nav-cta {
-      background: var(--orange) !important;
-      color: var(--white) !important;
-      font-weight: 600 !important;
-      padding: 8px 20px !important;
-      border-radius: 8px !important;
-    }
-
-    .nav-cta:hover { background: #e64500 !important; }
-
-    /* ── Hero ─────────────────────────────────────────── */
-    .hero {
-      background: var(--navy);
-      padding: 100px 32px 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,79,0,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,79,0,0.15);
-      border: 1px solid rgba(255,79,0,0.3);
-      color: #ff8050;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 99px;
-      margin-bottom: 32px;
-    }
-
-    .hero h1 {
-      font-size: clamp(44px, 6.5vw, 80px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      color: var(--white);
-      max-width: 820px;
-      margin: 0 auto 24px;
-    }
-
-    .hero h1 span { color: var(--orange); }
-
-    .hero-sub {
-      font-size: 18px;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.7;
-      max-width: 520px;
-      margin: 0 auto 44px;
-      font-weight: 400;
-    }
-
-    .hero-ctas {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 64px;
-    }
-
-    .btn-primary {
-      background: var(--orange);
-      color: var(--white);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 32px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.15s, transform 0.15s;
-    }
-
-    .btn-primary:hover { background: #e64500; transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: rgba(255,255,255,0.1);
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.2);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 14px 32px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-
-    .btn-secondary:hover { background: rgba(255,255,255,0.18); }
-
-    /* Hero stats */
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 56px;
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 40px;
-    }
-
-    .stat { text-align: center; }
-
-    .stat-num {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .stat-num span { color: var(--orange); }
-
-    .stat-label {
-      font-size: 13px;
-      color: rgba(255,255,255,0.45);
-      font-weight: 400;
-    }
-
-    /* ── Companies ────────────────────────────────────── */
-    .companies {
-      padding: 52px 32px;
-      border-bottom: 1px solid var(--border);
-      background: var(--white);
-    }
-
-    .companies-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .companies-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--light);
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .logos {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0;
-      flex-wrap: wrap;
-    }
-
-    .logo-item {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ccc;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 10px 28px;
-      border-right: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .logo-item:last-child { border-right: none; }
-
-    /* ── Section wrapper ──────────────────────────────── */
-    .section {
-      padding: 96px 32px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-alt {
-      background: var(--off);
-      padding: 96px 32px;
-    }
-
-    .section-alt-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 14px;
-    }
-
-    .section-heading {
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--navy);
-      max-width: 600px;
-      margin-bottom: 16px;
-    }
-
-    .section-sub {
-      font-size: 16px;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 56px;
-    }
-
-    /* ── Work cards ───────────────────────────────────── */
-    .work-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .work-card {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--white);
-      text-decoration: none;
-      color: inherit;
-      transition: box-shadow 0.2s, transform 0.2s;
-      cursor: none;
-    }
-
-    .work-card:hover {
-      box-shadow: 0 12px 40px rgba(27,31,59,0.1);
-      transform: translateY(-2px);
-    }
-
-    .work-card:hover .work-thumb { filter: brightness(0.9); }
-
-    .work-info {
-      padding: 40px 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .work-num {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 16px;
-    }
-
-    .work-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
-    .work-sub {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-
-    .impact-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #eef5ee;
-      color: #246b2e;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-    }
-
-    .work-thumb {
-      background: #dde0ea;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #aaa;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      transition: filter 0.2s;
-    }
-
-    /* Custom cursor */
-    #cursor-label {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      background: var(--navy);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      padding: 9px 18px;
-      border-radius: 99px;
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.15s;
-    }
-
-    /* ── Philosophy ───────────────────────────────────── */
-    .philosophy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .philosophy-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .philosophy-card:hover {
-      border-color: var(--orange);
-      box-shadow: 0 4px 20px rgba(255,79,0,0.07);
-    }
-
-    .philosophy-icon {
-      font-size: 24px;
-      margin-bottom: 16px;
-    }
-
-    .philosophy-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .philosophy-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    /* ── Testimonials ─────────────────────────────────── */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .testimonial-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
-    }
-
-    .stars {
-      color: var(--orange);
-      font-size: 14px;
-      margin-bottom: 16px;
-      letter-spacing: 2px;
-    }
-
-    .t-quote {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 24px;
-      font-weight: 400;
-    }
-
-    .t-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .t-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--white);
-      flex-shrink: 0;
-    }
-
-    .t-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .t-role {
-      font-size: 12px;
-      color: var(--light);
-    }
-
-    /* ── Contact ──────────────────────────────────────── */
-    .contact-section {
-      background: var(--navy);
-      padding: 96px 32px;
-      text-align: center;
-    }
-
-    .contact-inner { max-width: 640px; margin: 0 auto; }
-
-    .contact-section h2 {
-      font-size: clamp(32px, 4vw, 52px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--white);
-      margin-bottom: 16px;
-      line-height: 1.1;
-    }
-
-    .contact-section h2 span { color: var(--orange); }
-
-    .contact-section p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.55);
-      margin-bottom: 40px;
-      line-height: 1.7;
-    }
-
-    .contact-section .btn-primary { font-size: 16px; padding: 16px 40px; }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      margin-top: 28px;
-      list-style: none;
-    }
-
-    .contact-links a {
-      font-size: 14px;
-      color: rgba(255,255,255,0.4);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .contact-links a:hover { color: rgba(255,255,255,0.8); }
-
-    /* ── Footer ───────────────────────────────────────── */
-    footer {
-      background: #12162e;
-      padding: 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .f-logo {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.02em;
-    }
-
-    .f-logo span { color: var(--orange); }
-
-    .f-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .f-links a {
-      font-size: 13px;
-      color: rgba(255,255,255,0.35);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .f-links a:hover { color: rgba(255,255,255,0.8); }
-
-    .f-copy {
-      font-size: 12px;
-      color: rgba(255,255,255,0.25);
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sanjana Londhe — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#042119;          /* deep forest green */
+    --bg-2:#0a2d22;
+    --cream:#F7F4EE;       /* cream text */
+    --cream-dim:#cdcfc4;
+    --cream-2:#E8E3D5;
+    --c-orange:#FF916F;
+    --c-pink:#E979C4;
+    --c-red:#D12E2E;
+    --c-blue:#4252F1;
+    --c-sky:#43A1D7;
+    --c-green:#81BA6D;
+    --c-yellow:#F2D63F;
+    --c-bubblegum:#FFABE7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--cream);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+
+  /* ── Header ───────────────────────────── */
+  header{position:sticky;top:0;z-index:30;background:var(--bg)}
+  .nav{max-width:1280px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:8px;color:var(--cream)}
+  .brand .pellet{width:42px;height:42px;border-radius:50%;background:var(--bg-2);position:relative;overflow:hidden;display:grid;place-items:center}
+  .brand .pellet svg{width:24px;height:24px}
+  .brand b{font-family:'DM Serif Display',serif;font-size:24px;letter-spacing:-.02em;color:var(--cream)}
+  .nav ul{list-style:none;display:flex;gap:6px;margin-left:8px}
+  .nav ul a{padding:8px 14px;border-radius:999px;font-weight:500;font-size:14.5px;transition:background .15s}
+  .nav ul a:hover{background:rgba(247,244,238,.07)}
+  .nav .spacer{flex:1}
+  .nav .gh{font-weight:500;font-size:14.5px;color:var(--cream);padding:8px 14px}
+  .nav .gh:hover{color:var(--c-bubblegum)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;border:none;cursor:pointer;transition:transform .15s,background .15s}
+  .btn.cream{background:var(--cream);color:var(--bg)}
+  .btn.cream:hover{transform:translateY(-1px)}
+  .btn.outline{background:transparent;color:var(--cream);border:1.5px solid var(--cream)}
+  .btn.outline:hover{background:rgba(247,244,238,.07)}
+  .btn.lg{height:52px;padding:0 26px;font-size:16px}
+
+  /* ── Hero ─────────────────────────────── */
+  .hero{position:relative;overflow:hidden;padding:60px 0 120px}
+  .hero-shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-shapes svg{position:absolute;opacity:.5}
+  .hero-shapes .s1{top:-40px;left:-80px;width:560px;height:560px;color:#0a2d22}
+  .hero-shapes .s2{top:60px;right:-100px;width:520px;height:520px;color:#0a2d22}
+  .hero-shapes .s3{bottom:-60px;left:30%;width:420px;height:420px;color:#0a2d22}
+
+  .hero-wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.02em;color:var(--cream)}
+  .hero .lead{margin-top:22px;font-size:18px;color:var(--cream-dim);max-width:52ch;line-height:1.55}
+  .hero .cta-row{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .meta{margin-top:30px;display:flex;align-items:center;gap:16px;color:var(--cream-dim);font-size:14px}
+  .hero .meta .dot{width:8px;height:8px;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 4px rgba(129,186,109,.18)}
+
+  /* Hero image collage */
+  .collage{position:relative;width:100%;aspect-ratio:1/1;max-width:520px;margin-left:auto}
+  .collage .blob{position:absolute;inset:8% 6% 4% 8%;background:linear-gradient(160deg,#FFC4AC 0%,#F7C9E4 40%,#A8C8F0 100%);border-radius:50% 45% 60% 40% / 55% 50% 50% 45%}
+  .collage img,.collage .ph{position:absolute;border-radius:8px;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+  .ph{display:block;background:var(--cream-2);overflow:hidden;display:grid;place-items:center;color:#3a3a3a;font-weight:600;font-size:13px;text-align:center;padding:10px}
+  .ph .num{font-family:'DM Serif Display',serif;font-size:42px;color:#1a1a1a;line-height:1}
+  .ph .lbl{font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+  .c1{width:30%;aspect-ratio:2/3;top:14%;left:6%;background:linear-gradient(135deg,#FF916F,#D12E2E);transform:rotate(-8deg)}
+  .c2{width:34%;aspect-ratio:2/3;top:8%;left:36%;background:linear-gradient(135deg,#43A1D7,#4252F1);transform:rotate(3deg)}
+  .c3{width:30%;aspect-ratio:2/3;top:18%;right:6%;background:linear-gradient(135deg,#F2D63F,#81BA6D);transform:rotate(11deg)}
+  .c4{width:36%;aspect-ratio:2/3;bottom:6%;left:10%;background:linear-gradient(160deg,#E979C4,#FFABE7);transform:rotate(-4deg)}
+  .c5{width:34%;aspect-ratio:2/3;bottom:10%;right:14%;background:linear-gradient(135deg,#81BA6D,#43A1D7);transform:rotate(6deg)}
+
+  /* ── Marquee of project chips ─────────── */
+  .marquee{margin-top:-40px;position:relative;z-index:2;padding:32px 0;border-top:1px solid rgba(247,244,238,.08);border-bottom:1px solid rgba(247,244,238,.08);overflow:hidden;background:var(--bg)}
+  .marquee .strip{display:flex;gap:36px;white-space:nowrap;animation:scroll 40s linear infinite;align-items:center}
+  .marquee .strip span{color:var(--cream-dim);font-family:'DM Serif Display',serif;font-size:28px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:36px}
+  .marquee .strip span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c-bubblegum)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ── Feature blocks ───────────────────── */
+  .feature{position:relative;padding:120px 0;overflow:hidden}
+  .feature-wrap{max-width:1280px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .feature h2{font-family:'DM Serif Display',serif;font-size:clamp(36px,4.5vw,64px);line-height:1.02;letter-spacing:-.01em;color:var(--cream)}
+  .feature p.lead{margin-top:18px;font-size:17.5px;color:var(--cream-dim);max-width:48ch;line-height:1.55}
+  .feature .btn{margin-top:30px}
+
+  .feature .visual{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+  .feature .visual .person{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(60% 60% at 50% 50%,#0a2d22,transparent 70%)}
+  .feature .visual .person-art{position:absolute;inset:14%;background:linear-gradient(160deg,#F7C9E4 0%,#FFC4AC 40%,#FFABE7 100%);border-radius:48% 52% 60% 40%/50% 60% 40% 50%;display:grid;place-items:center;font-family:'DM Serif Display',serif;color:#2a0c1e;font-size:90px}
+
+  .feature .widget{position:absolute;background:var(--cream);color:var(--bg);border-radius:18px;padding:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);width:46%}
+  .feature .widget h4{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:-.01em;margin-bottom:10px}
+  .feature .widget .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed rgba(4,33,25,.18);font-size:13px}
+  .feature .widget .row:first-of-type{border-top:0}
+  .feature .widget .row .pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#FFEEDD;color:#7a2e10;font-weight:600;font-size:11.5px}
+  .feature .widget .row .pill.b{background:#DEE7FF;color:#1f2a8a}
+  .feature .widget .row .pill.g{background:#DAF1D2;color:#1f5b13}
+  .feature .widget.left{top:8%;left:0;transform:rotate(-5deg)}
+  .feature .widget.right{bottom:8%;right:0;transform:rotate(4deg)}
+
+  /* alt layout */
+  .feature.alt .feature-wrap{grid-template-columns:1fr 1fr;direction:rtl}
+  .feature.alt .feature-wrap > *{direction:ltr}
+  .feature.alt .visual .person-art{background:linear-gradient(160deg,#A8C8F0 0%,#43A1D7 60%,#4252F1 100%);color:#fff}
+
+  /* ── Press strip ──────────────────────── */
+  .press{padding:96px 0;background:#0a2d22;position:relative;overflow:hidden}
+  .press-wrap{max-width:1280px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .press .logo-line{display:flex;align-items:center;gap:14px;color:var(--cream)}
+  .press .logo-line .l{font-family:'DM Serif Display',serif;font-size:30px;letter-spacing:-.01em}
+  .press blockquote{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.01em;color:var(--cream);margin-top:24px}
+  .press blockquote span{color:var(--cream-dim)}
+  .press cite{display:block;margin-top:18px;color:var(--cream-dim);font-style:normal;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .press .btn{margin-top:32px}
+
+  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .post{background:var(--cream);color:var(--bg);border-radius:14px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+  .post .head{display:flex;align-items:center;gap:10px}
+  .post .head .pfp{width:36px;height:36px;border-radius:50%;background:var(--c-pink);font-family:'DM Serif Display',serif;color:#3a0e2d;display:grid;place-items:center;font-size:15px}
+  .post .head b{font-size:14px}
+  .post .head span{font-size:12px;color:#555;margin-left:auto}
+  .post p{font-size:14.5px;line-height:1.45}
+  .post .stars{color:var(--c-yellow);font-size:14px;letter-spacing:.05em}
+  .post:nth-child(2) .pfp{background:var(--c-yellow);color:#5b4400}
+  .post:nth-child(3) .pfp{background:var(--c-sky);color:#0a2540}
+  .post:nth-child(4) .pfp{background:var(--c-green);color:#0f3c08}
+
+  /* ── Popular work ─────────────────────── */
+  .popular{padding:120px 0}
+  .popular-wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+  .popular .head{display:flex;align-items:flex-end;gap:18px;margin-bottom:48px}
+  .popular .head h2{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,64px);letter-spacing:-.02em;line-height:1}
+  .popular .head svg{width:48px;height:48px;color:var(--c-bubblegum);transform:translateY(8px)}
+  .clubs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .club{position:relative;background:#0a2d22;border-radius:16px;overflow:hidden;transition:transform .25s}
+  .club:hover{transform:translateY(-4px)}
+  .club .cover{position:relative;aspect-ratio:4/5;display:grid;place-items:center}
+  .club .cover .bg{position:absolute;inset:0}
+  .club .cover .label{position:relative;z-index:2;color:#fff;font-family:'DM Serif Display',serif;font-size:32px;letter-spacing:-.01em;text-align:center;padding:0 18px}
+  .club .corner{position:absolute;bottom:14px;right:14px;width:62px;height:84px;border-radius:6px;box-shadow:0 14px 24px -10px rgba(0,0,0,.5);z-index:2;display:grid;place-items:center;color:#fff;font-family:'DM Serif Display',serif;font-size:11px;text-align:center;padding:8px;line-height:1.1}
+  .club .meta{padding:16px 18px}
+  .club .meta .mods{font-size:13px;color:var(--cream-dim)}
+  .club .meta .mods b{color:var(--cream)}
+  .club .meta h3{font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:-.01em;margin-top:4px;color:var(--cream)}
+  .club .members{margin-top:12px;display:flex;align-items:center;gap:6px;color:var(--cream-dim);font-size:13px}
+
+  /* bg variants for clubs */
+  .club.b1 .bg{background:linear-gradient(160deg,#FF916F,#D12E2E)}
+  .club.b1 .corner{background:linear-gradient(135deg,#FFD6C2,#FF916F)}
+  .club.b2 .bg{background:linear-gradient(160deg,#43A1D7,#4252F1)}
+  .club.b2 .corner{background:linear-gradient(135deg,#DEE7FF,#43A1D7)}
+  .club.b3 .bg{background:linear-gradient(160deg,#F2D63F,#81BA6D)}
+  .club.b3 .corner{background:linear-gradient(135deg,#F8E994,#F2D63F);color:#3a2f00}
+  .club.b4 .bg{background:linear-gradient(160deg,#E979C4,#FFABE7)}
+  .club.b4 .corner{background:linear-gradient(135deg,#FFD3EF,#E979C4)}
+
+  /* spinner star */
+  .star-spin{position:absolute;width:64px;height:64px;color:var(--c-bubblegum);animation:spin 14s linear infinite}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  /* ── Footer ──────────────────────────── */
+  footer{background:var(--bg);padding:80px 0 60px;border-top:1px solid rgba(247,244,238,.08)}
+  .ftop{max-width:1280px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:32px}
+  .ftop .brand{align-items:flex-start;flex-direction:column;gap:18px}
+  .ftop .brand b{font-size:30px}
+  .ftop .brand p{color:var(--cream-dim);font-size:14px;line-height:1.55;max-width:30ch}
+  .ftop .socials{display:flex;gap:10px;margin-top:8px}
+  .ftop .socials a{width:36px;height:36px;border-radius:50%;background:rgba(247,244,238,.07);display:grid;place-items:center;color:var(--cream);transition:background .15s}
+  .ftop .socials a:hover{background:rgba(247,244,238,.14)}
+  .fcol h4{color:var(--cream);font-size:14px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+  .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .fcol ul a{color:var(--cream-dim);font-size:14px}
+  .fcol ul a:hover{color:var(--cream)}
+  .fbot{max-width:1280px;margin:48px auto 0;padding:24px 28px 0;border-top:1px solid rgba(247,244,238,.08);display:flex;justify-content:space-between;color:var(--cream-dim);font-size:13px;flex-wrap:wrap;gap:18px}
+  .fbot .links{display:flex;gap:16px;align-items:center}
+  .fbot .links a:hover{color:var(--cream)}
+
+  @media (max-width:900px){
+    .hero-wrap{grid-template-columns:1fr}
+    .collage{margin:0 auto}
+    .feature-wrap,.feature.alt .feature-wrap,.press-wrap{grid-template-columns:1fr;gap:48px}
+    .clubs{grid-template-columns:1fr 1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .ftop{grid-template-columns:1fr 1fr;gap:32px}
+    .nav ul{display:none}
+    .marquee .strip span{font-size:22px}
+  }
+  @media (max-width:560px){
+    .clubs{grid-template-columns:1fr}
+    .ftop{grid-template-columns:1fr}
+    .feature,.popular{padding:80px 0}
+    .press{padding:64px 0}
+    .hero{padding:32px 0 80px}
+  }
+</style>
 </head>
 <body>
 
-  <div id="cursor-label">View Study</div>
-
-  <!-- Nav -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">SL<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#philosophy">About</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#contact" class="nav-cta">Contact Me</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-tag">Product Designer · Open to work</div>
-    <h1>Design that <span>makes sense</span> — and ships.</h1>
-    <p class="hero-sub">
-      I turn complex problems into experiences people actually enjoy using. Five years of craft, systems thinking, and shipping at scale.
-    </p>
-    <div class="hero-ctas">
-      <a href="#work" class="btn-primary">View my work</a>
-      <a href="#contact" class="btn-secondary">Get in touch</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num">5<span>+</span></div>
-        <div class="stat-label">Years of experience</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">12<span>+</span></div>
-        <div class="stat-label">Products shipped</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">2<span>M+</span></div>
-        <div class="stat-label">Users impacted</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Case studies</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Companies -->
-  <div class="companies">
-    <div class="companies-inner">
-      <p class="companies-label">Companies I've worked with</p>
-      <div class="logos">
-        <span class="logo-item">Acme Corp</span>
-        <span class="logo-item">Verve</span>
-        <span class="logo-item">Kindred</span>
-        <span class="logo-item">Locus</span>
-        <span class="logo-item">Ditto</span>
-        <span class="logo-item">Arc</span>
-        <span class="logo-item">Helix</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Work -->
-  <section class="section" id="work">
-    <p class="section-eyebrow">Selected Work</p>
-    <h2 class="section-heading">Products I've designed & shipped.</h2>
-    <p class="section-sub">Hover over a project — then click to read the full case study.</p>
-    <div class="work-grid">
-
-      <a href="#" class="work-card">
-        <div class="work-info">
-          <p class="work-num">Project 01</p>
-          <h3 class="work-title">Onboarding Redesign</h3>
-          <p class="work-sub">Simplifying first-run for a B2B SaaS platform. Reduced time-to-value and helped users hit their first meaningful moment faster.</p>
-          <span class="impact-badge">↑ 34% task completion rate</span>
-        </div>
-        <div class="work-thumb">Thumbnail</div>
-      </a>
-
-      <a href="#" class="work-card">
-        <div class="work-info">
-          <p class="work-num">Project 02</p>
-          <h3 class="work-title">Design System 2.0</h3>
-          <p class="work-sub">Building a scalable component library from scratch — tokens, patterns, and documentation that a 30-person engineering team actually used.</p>
-          <span class="impact-badge">Shipped to 2M+ users</span>
-        </div>
-        <div class="work-thumb">Thumbnail</div>
-      </a>
-
-      <a href="#" class="work-card">
-        <div class="work-info">
-          <p class="work-num">Project 03</p>
-          <h3 class="work-title">Mobile Checkout Flow</h3>
-          <p class="work-sub">Redesigning the checkout experience on a high-traffic e-commerce app. Identified key drop-off points and removed friction at every step.</p>
-          <span class="impact-badge">↓ 22% drop-off rate</span>
-        </div>
-        <div class="work-thumb">Thumbnail</div>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- Philosophy -->
-  <div class="section-alt" id="philosophy">
-    <div class="section-alt-inner">
-      <p class="section-eyebrow">Work Philosophy</p>
-      <h2 class="section-heading">How I work.</h2>
-      <p class="section-sub">The principles I return to when the work gets messy.</p>
-      <div class="philosophy-grid">
-
-        <div class="philosophy-card">
-          <div class="philosophy-icon">🔍</div>
-          <h3>Start with the problem, not the solution.</h3>
-          <p>Before sketching anything, understand what people are actually trying to do — not what they say they want, but what's genuinely in their way.</p>
-        </div>
-
-        <div class="philosophy-card">
-          <div class="philosophy-icon">✂️</div>
-          <h3>If in doubt, cut it out.</h3>
-          <p>Every element costs the user attention. A design is finished not when there's nothing left to add, but when there's nothing left to remove.</p>
-        </div>
-
-        <div class="philosophy-card">
-          <div class="philosophy-icon">🚀</div>
-          <h3>The best feedback comes from real use.</h3>
-          <p>No amount of internal review replaces watching someone actually use the thing you built. Ship fast — even rough — and learn faster.</p>
-        </div>
-
-        <div class="philosophy-card">
-          <div class="philosophy-icon">💬</div>
-          <h3>Design is a conversation, not a deliverable.</h3>
-          <p>The Figma file is never the point. The point is shared understanding between designers, engineers, and the people using the product.</p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Testimonials -->
-  <section class="section" id="testimonials">
-    <p class="section-eyebrow">Testimonials</p>
-    <h2 class="section-heading">What people say.</h2>
-    <p class="section-sub">From the people I've shipped products with.</p>
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="t-quote">"Sanjana has a rare ability to hold the user's perspective and the business goal in the same thought. Every handoff was a pleasure."</p>
-        <div class="t-author">
-          <div class="t-avatar">PM</div>
-          <div>
-            <div class="t-name">Priya Mehta</div>
-            <div class="t-role">Head of Product, Verve</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="t-quote">"She asks the right questions before touching Figma. That discipline saved us months of rework on our core flow."</p>
-        <div class="t-author">
-          <div class="t-avatar">RN</div>
-          <div>
-            <div class="t-name">Rahul Nair</div>
-            <div class="t-role">Engineering Lead, Kindred</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="t-quote">"Working with Sanjana felt collaborative from day one. She brought clarity to a brief we'd been struggling to articulate for weeks."</p>
-        <div class="t-author">
-          <div class="t-avatar">AT</div>
-          <div>
-            <div class="t-name">Aisha Thomas</div>
-            <div class="t-role">CEO, Locus</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <div class="contact-section" id="contact">
-    <div class="contact-inner">
-      <h2>Let's build something <span>great.</span></h2>
-      <p>Open to full-time roles, freelance projects, and good conversations. Drop me a line — I reply within a day.</p>
-      <a href="mailto:sanjana@example.com" class="btn-primary">Say hello →</a>
-      <ul class="contact-links">
-        <li><a href="#">LinkedIn</a></li>
-        <li><a href="#">Dribbble</a></li>
-        <li><a href="#">Read.cv</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <span class="f-logo">SL<span>.</span></span>
-    <ul class="f-links">
+<header>
+  <div class="nav">
+    <a class="brand" href="#">
+      <span class="pellet">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" fill="#0a2d22"/>
+          <path d="M11 11 L15 17 L13 18 Z" fill="#FF916F"/>
+          <path d="M7 14 L13 19 L12 20 Z" fill="#E979C4"/>
+          <rect x="6" y="20" width="7" height="1.5" fill="#D12E2E"/>
+          <rect x="19" y="20" width="7" height="1.5" fill="#4252F1"/>
+          <path d="M25 14 L19 19 L20 20 Z" fill="#43A1D7"/>
+          <path d="M21 11 L17 17 L19 18 Z" fill="#81BA6D"/>
+          <rect x="15.3" y="9" width="1.4" height="8" fill="#F2D63F"/>
+        </svg>
+      </span>
+      <b>sanjana</b>
+    </a>
+    <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#philosophy">About</a></li>
-      <li><a href="#testimonials">Testimonials</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#interests">Reading</a></li>
     </ul>
-    <span class="f-copy">© 2026 Sanjana Londhe. Designed & built with care.</span>
-  </footer>
+    <div class="spacer"></div>
+    <a class="gh" href="#">Blog</a>
+    <a class="btn cream" href="#contact">Get in touch</a>
+  </div>
+</header>
 
-  <script>
-    const label = document.getElementById('cursor-label');
-    const cards = document.querySelectorAll('.work-card');
+<section class="hero">
+  <div class="hero-shapes" aria-hidden="true">
+    <svg class="s1" viewBox="0 0 200 200"><path fill="currentColor" d="M60 0C0 0 0 38 0 60s0 60 60 60 60-38 60-60S120 0 60 0z" transform="translate(40 40)"/></svg>
+    <svg class="s2" viewBox="0 0 200 200"><path fill="currentColor" d="M100 20a80 80 0 1 0 0 160 80 80 0 0 0 0-160z"/></svg>
+    <svg class="s3" viewBox="0 0 200 200"><path fill="currentColor" d="M100 0a100 100 0 1 1 0 200 100 100 0 0 1 0-200z" opacity=".5"/></svg>
+  </div>
+  <div class="hero-wrap">
+    <div>
+      <h1>The product designer for every brief.</h1>
+      <p class="lead">I'm Sanjana — a senior product designer in Bombay. I take ambiguous problems and ship measurable, opinionated work across B2B SaaS, fintech, and infra tooling.</p>
+      <div class="cta-row">
+        <a class="btn cream lg" href="#work">See selected work</a>
+        <a class="btn outline lg" href="#contact">Book a call</a>
+      </div>
+      <div class="meta">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Open to senior IC + design lead roles · 2026</span>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="ph c1"><div><div class="num">34%</div><div class="lbl">Onboarding</div></div></div>
+      <div class="ph c2"><div><div class="num">2M</div><div class="lbl">Design System</div></div></div>
+      <div class="ph c3"><div><div class="num">−18</div><div class="lbl">Checkout</div></div></div>
+      <div class="ph c4"><div><div class="num">+22</div><div class="lbl">Notifications</div></div></div>
+      <div class="ph c5"><div><div class="num">6yr</div><div class="lbl">Senior IC</div></div></div>
+    </div>
+  </div>
+</section>
 
-    document.addEventListener('mousemove', e => {
-      label.style.left = e.clientX + 'px';
-      label.style.top  = e.clientY + 'px';
-    });
+<div class="marquee" aria-hidden="true">
+  <div class="strip">
+    <span>Onboarding</span><span>Design Systems</span><span>Checkout</span><span>Notifications</span><span>Settings IA</span><span>Mobile</span><span>Activation</span>
+    <span>Onboarding</span><span>Design Systems</span><span>Checkout</span><span>Notifications</span><span>Settings IA</span><span>Mobile</span><span>Activation</span>
+  </div>
+</div>
 
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => label.style.opacity = '1');
-      card.addEventListener('mouseleave', () => label.style.opacity = '0');
-    });
-  </script>
+<section class="feature" id="work">
+  <div class="feature-wrap">
+    <div>
+      <h2>Track outcomes,<br>not pixels.</h2>
+      <p class="lead">Every project I ship is wired to a single primary metric the business already cared about. The Figma file is just one of many artifacts — the read on launch is what matters.</p>
+      <a class="btn cream" href="#">See the case studies</a>
+    </div>
+    <div class="visual">
+      <div class="person" aria-hidden="true"></div>
+      <div class="person-art">S</div>
+      <div class="widget left" aria-hidden="true">
+        <h4>Onboarding 2025</h4>
+        <div class="row"><span>Completion</span><span class="pill g">+34%</span></div>
+        <div class="row"><span>Steps</span><span class="pill">6 → 3</span></div>
+        <div class="row"><span>TTV</span><span class="pill b">11m → 4m</span></div>
+      </div>
+      <div class="widget right" aria-hidden="true">
+        <h4>Checkout · 2024</h4>
+        <div class="row"><span>Drop-off</span><span class="pill g">−18%</span></div>
+        <div class="row"><span>3DS friction</span><span class="pill">2 → 1 step</span></div>
+        <div class="row"><span>Trust survey</span><span class="pill b">+19 NPS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature alt">
+  <div class="feature-wrap">
+    <div>
+      <h2>A design system 30 engineers actually used.</h2>
+      <p class="lead">Token-driven, contribution-friendly, with documentation that read like a product, not a wiki. Adopted across 4 surfaces and shipped to 2M+ users without a single rollback.</p>
+      <a class="btn cream" href="#">Read the write-up</a>
+    </div>
+    <div class="visual">
+      <div class="person" aria-hidden="true"></div>
+      <div class="person-art" style="font-size:90px">∞</div>
+      <div class="widget left" aria-hidden="true">
+        <h4>Adoption</h4>
+        <div class="row"><span>Engineers</span><span class="pill b">30+</span></div>
+        <div class="row"><span>Surfaces</span><span class="pill g">4</span></div>
+        <div class="row"><span>Components</span><span class="pill">82</span></div>
+      </div>
+      <div class="widget right" aria-hidden="true">
+        <h4>Tokens shipped</h4>
+        <div class="row"><span>Color</span><span class="pill">112</span></div>
+        <div class="row"><span>Spacing</span><span class="pill g">12</span></div>
+        <div class="row"><span>Type</span><span class="pill b">14</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="press">
+  <div class="press-wrap">
+    <div>
+      <div class="logo-line">
+        <span class="l">Fortune</span>
+      </div>
+      <blockquote>"Sanjana ships work that <span>makes the metric move and the team look smart."</span></blockquote>
+      <cite>— Eng Lead, Razorpay</cite>
+      <a class="btn cream" href="#contact">Work with me</a>
+    </div>
+    <div class="testi-grid">
+      <div class="post">
+        <div class="head"><div class="pfp">A</div><b>Aditi R.</b><span>Head of Product</span></div>
+        <div class="stars">★★★★★</div>
+        <p>"Skipped the design-theatre and got us to a shippable v1 in three weeks. Onboarding moved CR by 34%."</p>
+      </div>
+      <div class="post">
+        <div class="head"><div class="pfp">J</div><b>James M.</b><span>Eng Lead</span></div>
+        <div class="stars">★★★★★</div>
+        <p>"Stayed through launch, instrumented the flow, and actually read the analytics with us. Rare."</p>
+      </div>
+      <div class="post">
+        <div class="head"><div class="pfp">K</div><b>Kavya P.</b><span>Staff Eng</span></div>
+        <div class="stars">★★★★★</div>
+        <p>"The design system rollout was the cleanest cross-team migration I've seen. 30+ engineers, zero escalations."</p>
+      </div>
+      <div class="post">
+        <div class="head"><div class="pfp">D</div><b>Devang T.</b><span>VP Design</span></div>
+        <div class="stars">★★★★★</div>
+        <p>"Within 15 minutes of a brief, she'd reframed the problem in a way that saved us a quarter."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="popular" id="interests">
+  <div class="popular-wrap" style="position:relative">
+    <div class="star-spin" style="top:-30px;right:30px">
+      <svg viewBox="0 0 57 57" fill="currentColor"><path d="M54 24c-2.5-1-6-2-8.6-3.5 1.1-2.8 3.1-5.7 4.3-8.2 1.4-2.8-.9-6.5-4.4-5.5-4 1.2-7.9 2.5-11.7 4-.9-2.4-2.4-4.2-2.7-6.7C30.4 1 25.6-1.2 23.5 2.5c-1.2 2.1-1.6 3.5-2.9 5.6-.7 1.1-1.4 2.7-2.4 3.9-1.3-.3-2.7-1-3.9-1.2-1.8-.4-3.7-.6-5.6-.7-3.2-.2-4.6 3.3-3.4 5.7 1.1 2.2 1.9 4.5 2.5 6.9-2 1.2-4 2.4-5.9 3.7-2.2 1.4-2.9 5.1 0 6.4 1.9.9 4.2 1.8 6 3.1-.3 2.9-1.2 5.9-1.7 8.7-.5 2.7 1.7 5.5 4.8 4.6 3-.8 6-1.6 9-2.5 2 3.1 4 6.2 6.1 9.3 1.5 2.1 5.5 2.7 6.8 0 1.2-2.6 2.7-5.1 4.5-7.4 2.5.7 5 1.3 7.5 1.9 2.9.6 5.7-1.8 4.9-4.6-.8-2.9-2.4-6.4-2.9-9.6 1.3-.7 2.9-1.3 4.1-2.1 1.6-1 3.2-2.2 4.7-3.4 2.6-2 .7-5.3-1.7-6.3z"/></svg>
+    </div>
+    <div class="head">
+      <h2>Popular projects</h2>
+      <svg viewBox="0 0 31 30" fill="none"><path d="M28.5 21.8c.4-.5 1.1-.5 1.6-.1l.0.0c.5.4.5 1.1.1 1.6-1.3 1.8-2.7 3.7-4 5.5-.1.9-1.2 1.2-1.8.7-2.2-1.8-3.8-4.2-4.8-7-.5-1.4 1.6-2 2.1-.7.6 1.4 1.4 2.7 2.4 3.8-.1-1.8-.4-3.5-.7-5.3-.3-1.8-.7-3.6-1.3-5.4-1.2-3.4-3.1-6.6-5.9-8.8-4.3-3.3-9.7-3.9-14.8-2.8-2.2.4-1.1-1.3-.3-2.1 1.7-.4 3.5-.6 5.2-.5 4.5.1 9 1.6 12.3 4.7 3 2.8 4.8 6.5 5.8 10.5.5 2 .9 4.1 1.2 6.2.1 1 .2 2.1.3 3.2 0 .1 0 .1 0 .2 1-1.3 1.9-2.6 2.9-3.9z" fill="currentColor"/></svg>
+    </div>
+    <div class="clubs">
+      <a href="#" class="club b1">
+        <div class="cover">
+          <div class="bg"></div>
+          <div class="label">Onboarding rebuild</div>
+          <div class="corner"><div><div style="font-size:18px">+34%</div>completion</div></div>
+        </div>
+        <div class="meta">
+          <div class="mods"><b>B2B SaaS</b> · 2025</div>
+          <h3>Reaching aha in under 2 minutes</h3>
+          <div class="members">👁 8.2k reads · 3 mo project</div>
+        </div>
+      </a>
+
+      <a href="#" class="club b2">
+        <div class="cover">
+          <div class="bg"></div>
+          <div class="label">Design system 2.0</div>
+          <div class="corner"><div><div style="font-size:18px">2M+</div>users</div></div>
+        </div>
+        <div class="meta">
+          <div class="mods"><b>Platform</b> · 2024</div>
+          <h3>Tokens, components, and contribution</h3>
+          <div class="members">👁 6.4k reads · 6 mo project</div>
+        </div>
+      </a>
+
+      <a href="#" class="club b3">
+        <div class="cover">
+          <div class="bg"></div>
+          <div class="label">Checkout trust</div>
+          <div class="corner"><div><div style="font-size:18px">−18%</div>drop</div></div>
+        </div>
+        <div class="meta">
+          <div class="mods"><b>Fintech</b> · 2024</div>
+          <h3>Rebuilding the payment confirmation flow</h3>
+          <div class="members">👁 4.8k reads · 4 mo project</div>
+        </div>
+      </a>
+
+      <a href="#" class="club b4">
+        <div class="cover">
+          <div class="bg"></div>
+          <div class="label">Notification IA</div>
+          <div class="corner"><div><div style="font-size:18px">+22%</div>open rate</div></div>
+        </div>
+        <div class="meta">
+          <div class="mods"><b>Consumer</b> · 2023</div>
+          <h3>A quieter inbox, a louder signal</h3>
+          <div class="members">👁 3.1k reads · 2 mo project</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="ftop">
+    <a class="brand" href="#">
+      <span class="pellet">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" fill="#0a2d22"/>
+          <path d="M11 11 L15 17 L13 18 Z" fill="#FF916F"/>
+          <path d="M7 14 L13 19 L12 20 Z" fill="#E979C4"/>
+          <rect x="6" y="20" width="7" height="1.5" fill="#D12E2E"/>
+          <rect x="19" y="20" width="7" height="1.5" fill="#4252F1"/>
+          <path d="M25 14 L19 19 L20 20 Z" fill="#43A1D7"/>
+          <path d="M21 11 L17 17 L19 18 Z" fill="#81BA6D"/>
+          <rect x="15.3" y="9" width="1.4" height="8" fill="#F2D63F"/>
+        </svg>
+      </span>
+      <span>
+        <b style="display:block">Sanjana Londhe</b>
+        <p style="margin-top:8px">Senior product designer · Bombay → remote. Working with teams that ship.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m13.86,10.47l7.29-8.47h-1.73l-6.33,7.35-5.05-7.35H2.22l7.64,11.12-7.64,8.88h1.73l6.68-7.77,5.34,7.77h5.83l-7.92-11.53Zm-2.36,2.75l-.77-1.11L4.56,3.3h2.65l4.97,7.11.77,1.11,6.46,9.24h-2.65l-5.27-7.54Z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 18.34V10.5H5.67v7.84h2.67M7 9.34a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1m11.34 9V13.5c0-2.41-1.3-3.53-3.04-3.53-1.4 0-2.04.77-2.39 1.31v-1.12H10.24c.04.75 0 7.18 0 7.18h2.67v-4.38c0-.24.02-.48.09-.65.19-.48.63-.98 1.36-.98.96 0 1.34.73 1.34 1.8v4.21h2.66Z"/></svg></a>
+          <a href="#" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6m-2 0-8 5-8-5h16m0 12H4V8l8 5 8-5v10Z"/></svg></a>
+          <a href="#" aria-label="Read.cv"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v3H4V4m0 5h16v3H4V9m0 5h10v3H4v-3m0 5h10v2H4v-2Z"/></svg></a>
+        </div>
+      </span>
+    </a>
+
+    <div class="fcol">
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#">Onboarding</a></li>
+        <li><a href="#">Design system</a></li>
+        <li><a href="#">Checkout</a></li>
+        <li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Process</h4>
+      <ul>
+        <li><a href="#">How I work</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Talks</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Reading</h4>
+      <ul>
+        <li><a href="#">Notes</a></li>
+        <li><a href="#">Books</a></li>
+        <li><a href="#">Reading list</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:sanjanalondhe81@gmail.com">Email</a></li>
+        <li><a href="#">Read.cv</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>©2026 Sanjana Londhe. Made with care in Bombay.</span>
+    <div class="links">
+      <a href="#">Imprint</a><span>•</span><a href="#">Privacy</a><span>•</span><a href="#">Colophon</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

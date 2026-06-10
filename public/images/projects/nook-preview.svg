@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="#1A1A14"/>
+
+  <!-- Subtle grid -->
+  <line x1="0" y1="60" x2="800" y2="60" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <line x1="0" y1="440" x2="800" y2="440" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+  <!-- Top bar -->
+  <rect x="0" y="0" width="800" height="56" fill="#141410"/>
+  <circle cx="32" cy="28" r="7" fill="#FF5F57"/>
+  <circle cx="52" cy="28" r="7" fill="#FEBC2E"/>
+  <circle cx="72" cy="28" r="7" fill="#28C840"/>
+
+  <!-- Date chip -->
+  <rect x="320" y="16" width="160" height="26" rx="13" fill="rgba(255,255,255,.08)"/>
+  <text x="400" y="33" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="rgba(255,255,255,.6)" letter-spacing="2">JUNE 2026</text>
+
+  <!-- Canvas area -->
+  <rect x="40" y="80" width="720" height="340" rx="8" fill="#1F1F18"/>
+  <rect x="40" y="80" width="720" height="340" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+
+  <!-- Left column — day view -->
+  <rect x="60" y="100" width="200" height="300" rx="6" fill="#252520"/>
+  <text x="80" y="128" font-family="Georgia, serif" font-size="22" fill="#F4EDDB" letter-spacing="-0.5">today</text>
+  <rect x="80" y="140" width="80" height="2" fill="rgba(178,58,42,.7)" rx="1"/>
+
+  <!-- Mood sticker -->
+  <circle cx="100" cy="185" r="22" fill="#F5C24A" opacity=".9"/>
+  <text x="100" y="192" text-anchor="middle" font-size="20">☀️</text>
+  <circle cx="155" cy="185" r="22" fill="#B23A2A" opacity=".8"/>
+  <text x="155" y="192" text-anchor="middle" font-size="20">🎵</text>
+  <circle cx="210" cy="185" r="22" fill="#3A4E78" opacity=".8"/>
+  <text x="210" y="192" text-anchor="middle" font-size="20">📖</text>
+
+  <!-- Mini notes -->
+  <rect x="80" y="220" width="160" height="32" rx="4" fill="rgba(255,255,255,.05)"/>
+  <text x="94" y="240" font-family="ui-monospace, monospace" font-size="10" fill="rgba(255,255,255,.4)">listening to...</text>
+  <rect x="80" y="262" width="140" height="32" rx="4" fill="rgba(255,255,255,.05)"/>
+  <text x="94" y="282" font-family="ui-monospace, monospace" font-size="10" fill="rgba(255,255,255,.4)">feeling...</text>
+  <rect x="80" y="304" width="155" height="32" rx="4" fill="rgba(255,255,255,.05)"/>
+  <text x="94" y="324" font-family="ui-monospace, monospace" font-size="10" fill="rgba(255,255,255,.4)">today i...</text>
+
+  <!-- Right column — canvas -->
+  <rect x="282" y="100" width="458" height="300" rx="6" fill="#141410"/>
+
+  <!-- Tagline -->
+  <text x="511" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="rgba(255,255,255,.12)" letter-spacing="-1">a blank</text>
+  <text x="511" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="rgba(255,255,255,.12)" letter-spacing="-1" font-style="italic">day,</text>
+  <text x="511" y="281" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="rgba(255,255,255,.12)" letter-spacing="-1">every day.</text>
+
+  <!-- Floating sticker 1 -->
+  <rect x="310" y="115" width="80" height="80" rx="6" fill="#F4ECD8" transform="rotate(-4, 350, 155)"/>
+  <rect x="318" y="123" width="64" height="64" rx="3" fill="#E8D9B8" transform="rotate(-4, 350, 155)"/>
+
+  <!-- Floating sticker 2 -->
+  <rect x="580" y="290" width="70" height="70" rx="6" fill="#C9D7DE" transform="rotate(3, 615, 325)"/>
+
+  <!-- Floating sticker 3 -->
+  <rect x="650" y="120" width="60" height="60" rx="30" fill="#D5DEC6" transform="rotate(-2, 680, 150)"/>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="440" width="800" height="60" fill="#141410"/>
+  <text x="400" y="476" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(244,237,219,.5)" letter-spacing="-0.3" font-style="italic">nook</text>
+  <text x="400" y="492" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="rgba(255,255,255,.2)" letter-spacing="3">YOUR DAILY CANVAS</text>
+</svg>

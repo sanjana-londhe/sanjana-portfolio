@@ -2,21 +2,21 @@ import { Testimonial } from '@/lib/types'
 
 export const testimonials: Testimonial[] = [
   {
-    quote: 'Sanjana has a rare ability to hold the user\'s perspective and the business goal in the same thought. Every handoff was a pleasure — designs were thorough, well-documented, and always grounded in real user insight.',
-    name: 'Priya Mehta',
-    title: 'Head of Product',
-    company: 'Verve',
+    quote: 'Sanjana is an exceptional product designer with a sharp sense of design thinking and problem-solving. Her calm demeanor reflects in her thoughtful and structured approach to work. She consistently delivers well-rounded solutions, considering multiple user scenarios before arriving at the final design. I was particularly impressed by her strong visual design sensibilities and attention to detail. Sanjana is undoubtedly a valuable asset to any product team.',
+    name: 'Pavan Shetty',
+    title: 'Lead Product Design',
+    company: 'Rigi Club',
   },
   {
-    quote: 'She asks the right questions before touching Figma. That discipline saved us months of rework on our core flow. The kind of designer who makes everyone around her better.',
-    name: 'Rahul Nair',
-    title: 'Engineering Lead',
-    company: 'Kindred',
+    quote: 'Sanjana is an enthusiastic and energetic product designer with a strong grasp of user flows and product journeys. She quickly understands complex requirements, asks the right questions, and translates ideas into thoughtful, practical designs. It was great working with her at FlyFin, and I\'m confident she will add value to any product team she joins.',
+    name: 'Shruti Sharma',
+    title: 'Senior Product Designer',
+    company: 'Google Pay',
   },
   {
-    quote: 'Working with Sanjana felt collaborative from day one. She brought clarity to a brief we\'d been struggling to articulate for weeks — and shipped something we were all proud of.',
-    name: 'Aisha Thomas',
-    title: 'CEO',
-    company: 'Locus',
+    quote: 'Sanjana brings a combination of speed and thoughtfulness to her work. She iterates quickly without sacrificing quality, consistently pushes for creative solutions rather than defaulting to the obvious, and has a design sense paired with a sharp intuition for user flows. She\'s the kind of designer who makes the whole team\'s work better.',
+    name: 'Chintan Shah',
+    title: 'Product Manager',
+    company: 'FutureAGI',
   },
 ]

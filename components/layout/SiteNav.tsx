@@ -52,7 +52,7 @@ export default function SiteNav() {
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            fontFamily: 'var(--font-instrument-serif), serif',
+            fontFamily: 'var(--font-serif), sans-serif',
             fontSize: 20,
             letterSpacing: '-0.01em',
           }}>

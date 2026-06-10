@@ -21,8 +21,11 @@ export type CaseStudy = {
 
 export type Project = {
   slug: string
+  wip?: boolean
+  externalLink?: string
   title: string
   subtext: string
+  businessImpact?: string[]
   impact: string
   thumbnail: string
   thumbnailAlt: string
@@ -41,6 +44,7 @@ export type Testimonial = {
 export type Company = {
   name: string
   logo: string
+  role: string
 }
 
 export type Book = {
@@ -56,4 +60,5 @@ export type TimelineEntry = {
   role: string
   dateRange: string
   description: string
+  highlights?: string[]
 }
