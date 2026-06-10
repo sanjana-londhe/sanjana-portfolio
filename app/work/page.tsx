@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { projects } from '@/content/projects'
 import ProjectCard from '@/components/home/ProjectCard'
 import AnimateIn from '@/components/ui/AnimateIn'
+import WeekendBuilds from '@/components/home/WeekendBuilds'
 
 export const metadata: Metadata = {
   title: 'Work — Sanjana Londhe',
@@ -22,7 +23,7 @@ export default function WorkPage() {
           letterSpacing: '-0.025em',
           maxWidth: '22ch',
         }}>
-          Selected <em style={{ fontStyle: 'normal', color: 'var(--paint-b)' }}>work.</em>
+          Recent <em style={{ fontStyle: 'normal', color: 'var(--paint-b)' }}>work.</em>
         </h1>
         <p style={{
           marginTop: 24,
@@ -52,6 +53,8 @@ export default function WorkPage() {
           ))}
         </div>
       </section>
+
+      <WeekendBuilds heading="Other" highlight="work." subtext="Smaller builds and experiments." />
 
       <style>{`
         .proj-card-wrap { height: 100%; }

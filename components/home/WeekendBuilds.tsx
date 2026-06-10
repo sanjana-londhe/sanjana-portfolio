@@ -31,7 +31,15 @@ const DISKS = [
   },
 ]
 
-export default function WeekendBuilds() {
+export default function WeekendBuilds({
+  heading = 'Experiments with',
+  highlight = 'AI agents.',
+  subtext = 'Playing with AI.',
+}: {
+  heading?: string
+  highlight?: string
+  subtext?: string
+}) {
   return (
     <section style={{
       padding: '40px 32px 80px',
@@ -53,7 +61,7 @@ export default function WeekendBuilds() {
             lineHeight: 1.05,
             letterSpacing: '-0.02em',
           }}>
-            Experiments with <em style={{ fontStyle: 'normal', color: 'var(--paint-g)' }}>AI agents.</em>
+            {heading} <em style={{ fontStyle: 'normal', color: 'var(--paint-g)' }}>{highlight}</em>
           </h2>
         </div>
         <p style={{
@@ -63,7 +71,7 @@ export default function WeekendBuilds() {
           maxWidth: '34ch',
           textAlign: 'right',
         }}>
-          Playing with AI.
+          {subtext}
         </p>
       </div>
 
