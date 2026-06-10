@@ -62,16 +62,36 @@ export default function WorkPage() {
         padding: '0 32px 80px',
         maxWidth: 1180, margin: '0 auto',
       }}>
-        <div style={{ marginBottom: 28 }}>
-          <h2 className="serif" style={{
-            fontWeight: 400,
-            fontSize: 'clamp(32px, 4vw, 52px)',
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
+        <div style={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'space-between',
+          gap: 32,
+          marginBottom: 28,
+          flexWrap: 'wrap',
+        }}>
+          <div style={{ maxWidth: '34ch' }}>
+            <h2 className="serif" style={{
+              fontWeight: 400,
+              fontSize: 'clamp(32px, 4vw, 52px)',
+              lineHeight: 1.05,
+              letterSpacing: '-0.02em',
+            }}>
+              Old <em style={{ fontStyle: 'normal', color: 'var(--paint-r)' }}>work.</em>
+            </h2>
+          </div>
+          <p style={{
+            fontSize: 14,
+            lineHeight: 1.55,
+            color: 'var(--mute)',
+            maxWidth: '34ch',
+            textAlign: 'right',
           }}>
-            Old <em style={{ fontStyle: 'normal', color: 'var(--paint-r)' }}>work.</em>
-          </h2>
+            Earlier projects and side gigs.
+          </p>
         </div>
+
+        <div className="divider" style={{ marginBottom: 24 }} />
 
         <div className="old-work-grid" style={{
           display: 'grid',
