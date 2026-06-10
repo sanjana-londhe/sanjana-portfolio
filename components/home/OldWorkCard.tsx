@@ -1,0 +1,55 @@
+import Image from 'next/image'
+import type { OldWorkItem } from '@/content/oldWork'
+
+export default function OldWorkCard({ item }: { item: OldWorkItem }) {
+  const inner = (
+    <>
+      <div style={{
+        aspectRatio: '16 / 10',
+        position: 'relative',
+        overflow: 'hidden',
+        borderBottom: '1px solid var(--line-2)',
+        display: 'grid',
+        placeItems: 'center',
+        background: item.thumbnail ? 'var(--canvas)' : 'var(--paper-2, #EFE9DC)',
+      }}>
+        {item.thumbnail ? (
+          <Image
+            src={item.thumbnail}
+            alt={item.thumbnailAlt ?? item.title}
+            fill
+            style={{ objectFit: 'cover' }}
+            sizes="(max-width: 880px) 100vw, 33vw"
+          />
+        ) : (
+          <span className="serif" style={{ fontSize: 64, lineHeight: 1, color: 'rgba(20,20,15,.35)', fontStyle: 'normal' }}>
+            {item.title.charAt(0).toUpperCase()}
+          </span>
+        )}
+      </div>
+
+      <div style={{ padding: '22px 22px 26px' }}>
+        <h3 className="serif" style={{ fontWeight: 400, fontSize: 22, lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: 8 }}>
+          {item.title}
+        </h3>
+        <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--mute)', margin: 0 }}>
+          {item.subtext}
+        </p>
+      </div>
+    </>
+  )
+
+  if (item.externalLink) {
+    return (
+      <a href={item.externalLink} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', transition: 'transform .3s ease, box-shadow .3s ease', textDecoration: 'none' }} className="proj-card">
+        {inner}
+      </a>
+    )
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)' }}>
+      {inner}
+    </div>
+  )
+}

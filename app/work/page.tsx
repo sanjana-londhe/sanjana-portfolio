@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { projects } from '@/content/projects'
+import { oldWork } from '@/content/oldWork'
 import ProjectCard from '@/components/home/ProjectCard'
+import OldWorkCard from '@/components/home/OldWorkCard'
 import AnimateIn from '@/components/ui/AnimateIn'
 import WeekendBuilds from '@/components/home/WeekendBuilds'
 
@@ -56,10 +58,39 @@ export default function WorkPage() {
 
       <WeekendBuilds heading="Other" highlight="work." subtext="Smaller builds and experiments." />
 
+      <section style={{
+        padding: '0 32px 80px',
+        maxWidth: 1180, margin: '0 auto',
+      }}>
+        <div style={{ marginBottom: 28 }}>
+          <h2 className="serif" style={{
+            fontWeight: 400,
+            fontSize: 'clamp(32px, 4vw, 52px)',
+            lineHeight: 1.05,
+            letterSpacing: '-0.02em',
+          }}>
+            Old <em style={{ fontStyle: 'normal', color: 'var(--paint-r)' }}>work.</em>
+          </h2>
+        </div>
+
+        <div className="old-work-grid" style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 24,
+        }}>
+          {oldWork.map((item, i) => (
+            <AnimateIn key={item.title + i} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'}>
+              <OldWorkCard item={item} />
+            </AnimateIn>
+          ))}
+        </div>
+      </section>
+
       <style>{`
         .proj-card-wrap { height: 100%; }
         @media (max-width: 880px) {
           .work-grid { grid-template-columns: 1fr !important; }
+          .old-work-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </article>
