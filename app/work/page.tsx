@@ -75,7 +75,7 @@ export default function WorkPage() {
 
         <div className="old-work-grid" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: '1fr',
           gap: 24,
         }}>
           {oldWork.map((item, i) => (
