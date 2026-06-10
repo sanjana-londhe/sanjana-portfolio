@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 const LINKS = [
-  { href: '/#work',  label: 'Work' },
+  { href: '/work',   label: 'Work' },
   { href: '/about',  label: 'About' },
   { href: '/now',    label: 'Now' },
 ]
@@ -15,14 +15,6 @@ export default function SiteNav() {
   const pathname = usePathname()
 
   useEffect(() => { setOpen(false) }, [pathname])
-
-  function handleWorkClick(e: React.MouseEvent) {
-    if (pathname === '/') {
-      e.preventDefault()
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-      window.history.replaceState(null, '', '/#work')
-    }
-  }
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -81,9 +73,9 @@ export default function SiteNav() {
 
           <div className="nav-links" style={{ display: 'flex', gap: 32 }}>
             {LINKS.map(l => {
-              const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href.split('#')[0]) && l.href.split('#')[0] !== '/')
+              const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
               return (
-                <Link key={l.href} href={l.href} onClick={l.href === '/#work' ? handleWorkClick : undefined} className="mono" style={{
+                <Link key={l.href} href={l.href} className="mono" style={{
                   fontSize: 11.5,
                   fontWeight: 500,
                   letterSpacing: '0.12em',
@@ -144,7 +136,7 @@ export default function SiteNav() {
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {LINKS.map(l => (
-            <Link key={l.href} href={l.href} onClick={l.href === '/#work' ? (e) => { handleWorkClick(e); setOpen(false) } : () => setOpen(false)} className="serif" style={{
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="serif" style={{
               fontSize: 48,
               lineHeight: 1.05,
               letterSpacing: '-0.025em',
