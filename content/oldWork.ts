@@ -15,8 +15,10 @@ export const oldWork: OldWorkItem[] = [
     externalLink: 'https://www.figma.com/proto/6IjeovpjwRZpEKU0yhoIPz/GCC-casestudy?node-id=13-206&t=YEgpcQI49Uu0Xk0T-1&scaling=contain&content-scaling=fixed&page-id=0%3A1',
   },
   {
-    title: 'Project title',
-    subtext: 'One-line subtext.',
+    title: 'FlyFin Membership Program',
+    subtext: 'Helping freelancers in their financial journey by providing premium services. Nov 2023 – Jan 2024.',
+    thumbnail: '/images/projects/flyfin-membership.png',
+    thumbnailAlt: 'FlyFin membership program app screen',
   },
   {
     title: 'Project title',
