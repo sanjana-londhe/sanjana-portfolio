@@ -21,7 +21,9 @@ export const oldWork: OldWorkItem[] = [
     thumbnailAlt: 'FlyFin membership program app screen',
   },
   {
-    title: 'Project title',
-    subtext: 'One-line subtext.',
+    title: 'SW Premier League',
+    subtext: 'A cricket prediction game for ScoopWhoop, letting fans predict IPL match outcomes, climb a live leaderboard, and win prizes through the season.',
+    thumbnail: '/images/projects/sw-premier-league.png',
+    thumbnailAlt: 'SW Premier League prediction game screens',
   },
 ]
