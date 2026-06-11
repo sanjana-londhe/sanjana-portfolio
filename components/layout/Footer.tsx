@@ -50,7 +50,7 @@ export default function Footer() {
             color: 'rgba(255,255,255,.65)',
             maxWidth: '40ch',
           }}>
-            Tell me about your project or the challenge keeping you up at night. Say hello — I&rsquo;ll be in touch soon.
+            Tell me about your project or ideas. Say hello and I&rsquo;ll be in touch soon.
           </p>
           <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ marginTop: 28, background: '#F4EDDB', color: 'var(--ink)', borderColor: '#F4EDDB' }}>
             Contact me

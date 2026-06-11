@@ -13,7 +13,7 @@ const NOTES = [
   },
   {
     h: 'Outside work',
-    body: 'Books, philosophy, and cooking by reels, the kind of recipes I save at 1am while scrolling.',
+    body: 'Books and cooking by reels, the kind of recipes I save at 1am while scrolling.',
     bg: 'var(--note-b)',
     rot: -0.4,
   },
