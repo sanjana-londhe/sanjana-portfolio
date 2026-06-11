@@ -1,3 +1,4 @@
+import IntroSplash    from '@/components/home/IntroSplash'
 import Hero           from '@/components/home/Hero'
 import StickyNotes    from '@/components/home/StickyNotes'
 import CompaniesStrip from '@/components/home/CompaniesStrip'
@@ -9,6 +10,7 @@ import Testimonials   from '@/components/home/Testimonials'
 export default function HomePage() {
   return (
     <>
+      <IntroSplash />
       <Hero />
       <StickyNotes />
       <CompaniesStrip />
