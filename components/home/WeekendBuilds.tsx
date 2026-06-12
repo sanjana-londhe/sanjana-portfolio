@@ -20,7 +20,7 @@ const BUILDS = [
     id: '02',
     title: 'Nook',
     blurb: 'A daily canvas for the small things — photos, moods, music, stickers. A blank day, every day.',
-    href: 'https://nook-journal.vercel.app/',
+    href: '',
     accent: 'var(--paint-b)',
     tag: 'daily canvas · built with Claude Code',
     tilt: 1.2,
@@ -111,9 +111,10 @@ function BuildCard({
   preview: string | null
   overlay?: string
 }) {
+  const Tag = href ? 'a' : 'div'
   return (
-    <a
-      href={href}
+    <Tag
+      href={href || undefined}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
       className="build-card"
@@ -129,6 +130,7 @@ function BuildCard({
         boxShadow: '0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,20,30,.05), 0 18px 36px -22px rgba(20,20,30,.24)',
         transition: 'transform .35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .3s ease',
         textDecoration: 'none',
+        cursor: href ? 'pointer' : 'default',
       }}
     >
       {/* preview */}
@@ -199,20 +201,22 @@ function BuildCard({
         </p>
 
         {/* open link */}
-        <div className="mono build-open" style={{
-          fontSize: 10,
-          letterSpacing: '0.14em',
-          textTransform: 'uppercase',
-          color: 'var(--ink)',
-          fontWeight: 500,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          paddingTop: 6,
-          marginTop: 'auto',
-        }}>
-          Open · {icon}.app <span aria-hidden>→</span>
-        </div>
+        {href && (
+          <div className="mono build-open" style={{
+            fontSize: 10,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            color: 'var(--ink)',
+            fontWeight: 500,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            paddingTop: 6,
+            marginTop: 'auto',
+          }}>
+            Open · {icon}.app <span aria-hidden>→</span>
+          </div>
+        )}
       </div>
 
       <style>{`
@@ -228,6 +232,6 @@ function BuildCard({
         }
         .build-card:hover .wip-overlay { opacity: 1; }
       `}</style>
-    </a>
+    </Tag>
   )
 }
