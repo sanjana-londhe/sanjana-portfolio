@@ -1,7 +1,7 @@
 import Mark from '@/components/ui/Mark'
 
 const CONCEPTS = [
-  { title: 'Summary',       year: '2026', video: '/videos/things/summary.mov' },
+  { title: 'FlyFin AI',     year: '2024', video: '/videos/things/summary.mov' },
   { title: 'Concept one',   year: '2026', video: '/videos/things/thing-1.mp4' },
   { title: 'Concept two',   year: '2026', video: '/videos/things/thing-2.mp4' },
   { title: 'Concept three', year: '2025', video: '/videos/things/thing-3.mp4' },
@@ -60,14 +60,14 @@ export default function IdeasCTA() {
         <div className="concepts-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '4px 32px' }}>
           {[...CONCEPTS, ...CONCEPTS].map((c, i) => (
             <div key={i} className="concept-card" style={{ width: 'clamp(180px, 22vw, 260px)', flexShrink: 0, border: '1px solid var(--line)', background: 'var(--porcelain)' }}>
-              <div style={{ width: '100%', overflow: 'hidden', background: 'var(--canvas)', padding: 12 }}>
+              <div style={{ width: '100%', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--canvas)', padding: 12 }}>
                 <video
                   src={c.video}
                   muted
                   loop
                   autoPlay
                   playsInline
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
               <div style={{
