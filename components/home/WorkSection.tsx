@@ -3,7 +3,6 @@ import { projects } from '@/content/projects'
 import ProjectCard from '@/components/home/ProjectCard'
 import AnimateIn from '@/components/ui/AnimateIn'
 import Mark from '@/components/ui/Mark'
-import { RulerTicks, Pencil } from '@/components/ui/Stationery'
 
 export default function WorkSection() {
   return (
@@ -13,7 +12,6 @@ export default function WorkSection() {
       maxWidth: 1180,
       margin: '0 auto',
     }}>
-      <RulerTicks />
       <div style={{
         display: 'flex',
         alignItems: 'flex-end',
@@ -56,7 +54,6 @@ export default function WorkSection() {
       </div>
 
       <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Pencil rotate={-10} color="var(--paint-g)" />
         <Link href="/work" className="cta-pill">
           See more work
         </Link>
