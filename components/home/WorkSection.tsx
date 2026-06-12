@@ -2,30 +2,34 @@ import Link from 'next/link'
 import { projects } from '@/content/projects'
 import ProjectCard from '@/components/home/ProjectCard'
 import AnimateIn from '@/components/ui/AnimateIn'
+import Mark from '@/components/ui/Mark'
+import { RulerTicks, Pencil } from '@/components/ui/Stationery'
 
 export default function WorkSection() {
   return (
     <section id="work" style={{
+      position: 'relative',
       padding: '120px 32px 80px',
       maxWidth: 1180,
       margin: '0 auto',
     }}>
+      <RulerTicks />
       <div style={{
         display: 'flex',
         alignItems: 'flex-end',
         justifyContent: 'space-between',
         gap: 32,
-        marginBottom: 32,
+        marginBottom: 56,
         flexWrap: 'wrap',
       }}>
         <div style={{ maxWidth: '32ch' }}>
           <h2 className="serif" style={{
             fontWeight: 400,
-            fontSize: 'clamp(40px, 5vw, 68px)',
-            lineHeight: 1.02,
+            fontSize: 'clamp(32px, 4.2vw, 58px)',
+            lineHeight: 1.05,
             letterSpacing: '-0.025em',
           }}>
-            Recent <em style={{ fontStyle: 'normal', color: 'var(--paint-b)' }}>work.</em>
+            Recent <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
           </h2>
         </div>
         <p style={{
@@ -39,8 +43,6 @@ export default function WorkSection() {
         </p>
       </div>
 
-      <div className="divider" />
-
       <div className="work-grid" style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
@@ -53,7 +55,8 @@ export default function WorkSection() {
         ))}
       </div>
 
-      <div style={{ marginTop: 40, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Pencil rotate={-10} color="var(--paint-g)" />
         <Link href="/work" className="cta-pill">
           See more work
         </Link>

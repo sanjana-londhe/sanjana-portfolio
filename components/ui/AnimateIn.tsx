@@ -11,6 +11,7 @@ type Props = {
   duration?: number
   className?: string
   direction?: Direction
+  style?: React.CSSProperties
 }
 
 const OFFSETS: Record<Direction, { x: number; y: number }> = {
@@ -19,7 +20,7 @@ const OFFSETS: Record<Direction, { x: number; y: number }> = {
   right: { x: 48,  y: 0 },
 }
 
-export default function AnimateIn({ children, delay = 0, duration = 0.5, className, direction = 'up' }: Props) {
+export default function AnimateIn({ children, delay = 0, duration = 0.5, className, direction = 'up', style }: Props) {
   const ref    = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const reduce = useReducedMotion()
@@ -29,6 +30,7 @@ export default function AnimateIn({ children, delay = 0, duration = 0.5, classNa
     <motion.div
       ref={ref}
       className={className}
+      style={style}
       initial={{ opacity: 0, x: reduce ? 0 : offset.x, y: reduce ? 0 : offset.y }}
       animate={inView ? { opacity: 1, x: 0, y: 0 } : {}}
       transition={{ duration: reduce ? 0 : duration, delay, ease: 'easeOut' }}

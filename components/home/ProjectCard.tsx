@@ -98,7 +98,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       </div>
 
       <style>{`
-        .proj-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(20,20,15,.25); }
+        .proj-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(20,20,30,.06), 0 32px 56px -24px rgba(20,20,30,.32); }
         .proj-card:hover .proj-read { gap: 10px; }
         .proj-card-wip { cursor: default; }
         .proj-card-wip:hover { transform: none !important; box-shadow: none !important; }
@@ -114,9 +114,11 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     </>
   )
 
+  const cardShadow = '0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,20,30,.05), 0 14px 28px -18px rgba(20,20,30,.22)'
+
   if (project.wip) {
     return (
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)' }} className="proj-card proj-card-wip">
+      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow }} className="proj-card proj-card-wip">
         {inner}
       </div>
     )
@@ -124,14 +126,14 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   if (project.externalLink) {
     return (
-      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', transition: 'transform .3s ease, box-shadow .3s ease', textDecoration: 'none' }} className="proj-card">
+      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow, transition: 'transform .3s ease, box-shadow .3s ease', textDecoration: 'none' }} className="proj-card">
         {inner}
       </a>
     )
   }
 
   return (
-    <Link href={`/work/${project.slug}`} style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', transition: 'transform .3s ease, box-shadow .3s ease' }} className="proj-card">
+    <Link href={`/work/${project.slug}`} style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow, transition: 'transform .3s ease, box-shadow .3s ease' }} className="proj-card">
       {inner}
     </Link>
   )

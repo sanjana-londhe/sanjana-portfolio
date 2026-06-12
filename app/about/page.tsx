@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { timeline } from '@/content/timeline'
+import Mark from '@/components/ui/Mark'
+import { RulerTicks } from '@/components/ui/Stationery'
+import SkillsSection from '@/components/home/SkillsSection'
 
 export const metadata: Metadata = {
   title: 'About — Sanjana Londhe',
@@ -26,34 +29,12 @@ const GALLERY = [
   '/images/gallery/img_1586.jpg',
 ]
 
-
 const POLAROIDS = [
   { caption: 'studio · 2025',     rot: -3,   accent: 'linear-gradient(135deg, #F1D0CB 0%, #B23A2A 100%)', glyph: 'S' },
   { caption: 'on shipping day',   rot: 1.5,  accent: 'linear-gradient(135deg, #F3E6A1 0%, #6C7A3F 100%)', glyph: 'L' },
   { caption: 'designerly things', rot: -1.5, accent: 'linear-gradient(135deg, #C9D7DE 0%, #3A4E78 100%)', glyph: '◆' },
 ]
 
-const TOOLS = [
-  { name: 'Figma',   logo: 'https://cdn.brandfetch.io/figma.com/w/64/h/64' },
-  { name: 'Framer',  logo: 'https://cdn.brandfetch.io/framer.com/w/64/h/64' },
-  { name: 'Linear',  logo: 'https://cdn.brandfetch.io/linear.app/w/64/h/64' },
-  { name: 'Notion',  logo: 'https://cdn.brandfetch.io/notion.so/w/64/h/64' },
-  { name: 'Claude Code', logo: 'https://cdn.brandfetch.io/claude.ai/w/64/h/64' },
-  { name: 'Cursor',  logo: 'https://cdn.brandfetch.io/cursor.com/w/64/h/64' },
-  { name: 'VS Code', logo: 'https://cdn.brandfetch.io/visualstudio.com/w/64/h/64' },
-  { name: 'FigJam',  logo: 'https://cdn.brandfetch.io/figma.com/w/64/h/64' },
-]
-
-const SKILLS = {
-  Methods: ['User research', 'Design systems', 'Prototyping', 'Workshop facilitation', 'Funnel analysis', 'IA', '0→1'],
-  Domains: ['B2B SaaS', 'Fintech', 'AI tooling', 'Mobile commerce', 'Internal tooling', 'Evaluation'],
-}
-const SKILL_BG: Record<string, string> = {
-  Methods: 'var(--note-p)', Domains: 'var(--note-b)',
-}
-const SKILL_ROT: Record<string, number> = {
-  Methods: 0.6, Domains: -0.3,
-}
 
 export default function AboutPage() {
   return (
@@ -73,6 +54,7 @@ export default function AboutPage() {
           gap: 56,
           alignItems: 'center',
         }}>
+          <RulerTicks />
           <span aria-hidden style={{ position: 'absolute', top: 22, left: 22, width: 6, height: 6, borderRadius: '50%', background: 'var(--paint-r)' }} />
           <span aria-hidden style={{ position: 'absolute', bottom: 18, right: 18, width: 10, height: 10, borderRight: '1px solid var(--mute-2)', borderBottom: '1px solid var(--mute-2)' }} />
 
@@ -126,86 +108,18 @@ export default function AboutPage() {
       </section>
 
       {/* ── SKILLS ── */}
-      <section style={{ padding: '60px 32px 60px', maxWidth: 1180, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 32, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: '32ch' }}>
-            <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(36px, 4.5vw, 60px)', lineHeight: 1.02, letterSpacing: '-0.025em' }}>
-              What I bring to <em style={{ fontStyle: 'normal', color: 'var(--paint-b)' }}>the team.</em>
-            </h2>
-          </div>
-          <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
-            Tools I reach for, methods I rely on, and the domains I know well.
-          </p>
-        </div>
-        <div className="divider" style={{ marginBottom: 40 }} />
-
-        <div className="skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
-
-          {/* ── Tools — logo grid ── */}
-          <article style={{
-            padding: '32px 26px',
-            background: 'var(--note-y)',
-            transform: 'rotate(-0.5deg)',
-            boxShadow: '0 1px 0 rgba(255,255,255,.4) inset, 0 12px 22px -14px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.04)',
-            position: 'relative', overflow: 'hidden', minHeight: 320,
-          }}>
-            <span aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 24, background: 'linear-gradient(180deg, rgba(0,0,0,.07) 0%, rgba(0,0,0,0) 100%)' }} />
-            <h3 className="mono" style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(0,0,0,.55)', marginBottom: 22 }}>
-              ◆ Tools
-            </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px 16px' }}>
-              {TOOLS.map(t => (
-                <div key={t.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7 }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={t.logo}
-                    alt={t.name}
-                    width={32}
-                    height={32}
-                    style={{ display: 'block', borderRadius: 6 }}
-                  />
-                  <span className="mono" style={{ fontSize: 8.5, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(20,20,15,.6)', textAlign: 'center' }}>
-                    {t.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          {/* ── Methods + Domains ── */}
-          {Object.entries(SKILLS).map(([group, items]) => (
-            <article key={group} style={{
-              padding: '32px 26px',
-              background: SKILL_BG[group],
-              transform: `rotate(${SKILL_ROT[group]}deg)`,
-              boxShadow: '0 1px 0 rgba(255,255,255,.4) inset, 0 12px 22px -14px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.04)',
-              position: 'relative', overflow: 'hidden', minHeight: 320,
-            }}>
-              <span aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 24, background: 'linear-gradient(180deg, rgba(0,0,0,.07) 0%, rgba(0,0,0,0) 100%)' }} />
-              <h3 className="mono" style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(0,0,0,.55)', marginBottom: 18 }}>
-                ◆ {group}
-              </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {items.map(it => (
-                  <li key={it} className="serif" style={{ fontSize: 19, lineHeight: 1.3, letterSpacing: '-0.005em', color: 'var(--ink)' }}>{it}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
+      <SkillsSection />
 
       {/* ── TIMELINE ── */}
       <section style={{ padding: '0 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 32, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 56, flexWrap: 'wrap' }}>
           <div style={{ maxWidth: '32ch' }}>
-            <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(36px, 4.5vw, 60px)', lineHeight: 1.02, letterSpacing: '-0.025em' }}>
-              Where I&rsquo;ve <em style={{ fontStyle: 'normal', color: 'var(--paint-g)' }}>been.</em>
+            <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
+              Where I&rsquo;ve <Mark color="var(--paint-g)" rotate={1}><span style={{ color: 'var(--paper)' }}>been.</span></Mark>
             </h2>
           </div>
           <a href="/resume.pdf" className="cta-pill">Download résumé</a>
         </div>
-        <div className="divider" style={{ marginBottom: 32 }} />
 
         <div style={{
           background: 'linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 100%)',
@@ -246,17 +160,16 @@ export default function AboutPage() {
 
       {/* ── OFF-SCREEN HOURS ── */}
       <section style={{ padding: '0 32px 40px', maxWidth: 1180, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 32, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 0, flexWrap: 'wrap' }}>
           <div style={{ maxWidth: '32ch' }}>
-            <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(36px, 4.5vw, 60px)', lineHeight: 1.02, letterSpacing: '-0.025em' }}>
-              Off-screen <em style={{ fontStyle: 'normal', color: 'var(--paint-r)' }}>hours.</em>
+            <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
+              Off-screen <Mark color="var(--paint-o)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>hours.</span></Mark>
             </h2>
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
             Places I&rsquo;ve been, things I collect, moments I keep.
           </p>
         </div>
-        <div className="divider" />
       </section>
 
       {/* ── IMAGE CAROUSEL ── */}
@@ -267,7 +180,7 @@ export default function AboutPage() {
         {[GALLERY.slice(0, 8), GALLERY.slice(8, 16)].map((row, ri) => (
           <div key={ri} className={`img-track img-track-${ri}`} style={{ display: 'flex', gap: 16, width: 'max-content', marginBottom: ri === 0 ? 16 : 0 }}>
             {[...row, ...row].map((src, i) => (
-              <div key={i} style={{ width: 300, height: 320, flexShrink: 0, overflow: 'hidden' }}>
+              <div key={i} style={{ width: 300, aspectRatio: '12 / 10', flexShrink: 0, overflow: 'hidden' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
@@ -292,7 +205,6 @@ export default function AboutPage() {
       <style>{`
         @media (max-width: 880px) {
           .about-hero { grid-template-columns: 1fr !important; padding: 48px 36px !important; }
-          .skills-grid { grid-template-columns: 1fr !important; }
           .tl-row { grid-template-columns: 1fr !important; }
         }
       `}</style>
@@ -314,7 +226,7 @@ function PolaroidStack() {
         <div key={p.caption} style={{
           position: 'absolute',
           width: 240, height: 290,
-          background: '#FCFAF3',
+          background: 'var(--porcelain)',
           border: '1px solid rgba(20,20,15,.15)',
           padding: '14px 14px 0',
           transform: `rotate(${p.rot}deg) translate(${(i - 1) * 18}px, ${i * 10}px)`,

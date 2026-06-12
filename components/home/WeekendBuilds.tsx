@@ -1,33 +1,33 @@
 import Image from 'next/image'
 import AnimateIn from '@/components/ui/AnimateIn'
+import Mark from '@/components/ui/Mark'
 
-const DISKS = [
+const BUILDS = [
   {
     id: '01',
     title: 'Orin',
     blurb: 'A quiet productivity surface for the in-between work: capture, plan, and close the loop on the small tasks that never made it onto the big roadmap.',
     href: 'https://orin-hazel.vercel.app',
-    plastic: '#1A1A1A',
-    plasticHi: '#3A3A33',
-    label: '#FCFAF3',
+    accent: 'var(--paint-g)',
     tag: 'productivity · built with Claude Code',
-    tilt: -2.2,
+    tilt: -1.2,
     icon: 'orin',
     preview: '/images/projects/orin-energy.png',
+    tape: 'rgba(255, 214, 64, .7)',
+    overlay: 'Try it now',
   },
   {
     id: '02',
     title: 'Nook',
     blurb: 'A daily canvas for the small things — photos, moods, music, stickers. A blank day, every day.',
     href: 'https://nook-journal.vercel.app/',
-    plastic: '#7BC3A6',
-    plasticHi: '#A6D9C0',
-    label: '#FCFAF3',
+    accent: 'var(--paint-b)',
     tag: 'daily canvas · built with Claude Code',
-    tilt: 1.6,
+    tilt: 1.2,
     icon: 'nook',
     preview: '/images/projects/nook-preview.svg',
-    wip: true,
+    tape: 'rgba(120, 220, 160, .6)',
+    overlay: 'Still iterating',
   },
 ]
 
@@ -51,17 +51,17 @@ export default function WeekendBuilds({
         alignItems: 'flex-end',
         justifyContent: 'space-between',
         gap: 32,
-        marginBottom: 28,
+        marginBottom: 56,
         flexWrap: 'wrap',
       }}>
         <div style={{ maxWidth: '34ch' }}>
           <h2 className="serif" style={{
             fontWeight: 400,
-            fontSize: 'clamp(32px, 4vw, 52px)',
+            fontSize: 'clamp(32px, 4.2vw, 58px)',
             lineHeight: 1.05,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
           }}>
-            {heading} <em style={{ fontStyle: 'normal', color: 'var(--paint-g)' }}>{highlight}</em>
+            {heading} <Mark color="var(--paint-g)" rotate={-1}><span style={{ color: 'var(--paper)' }}>{highlight}</span></Mark>
           </h2>
         </div>
         <p style={{
@@ -75,234 +75,148 @@ export default function WeekendBuilds({
         </p>
       </div>
 
-      {/* shelved floppies row */}
-      <div className="disks-shelf" style={{
+      <div className="builds-grid" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(2, 1fr)',
-        gap: 36,
-        position: 'relative',
-        padding: '20px 0 40px',
+        gap: 28,
       }}>
-        {/* shelf line */}
-        <span aria-hidden style={{
-          position: 'absolute',
-          left: 0, right: 0, bottom: 18,
-          height: 8,
-          background: 'linear-gradient(180deg, #B5A88A 0%, #8A7E62 100%)',
-          boxShadow: '0 8px 14px -8px rgba(20,20,15,.35)',
-          zIndex: 0,
-        }} />
-        <span aria-hidden style={{
-          position: 'absolute',
-          left: 0, right: 0, bottom: 14,
-          height: 2,
-          background: 'rgba(20,20,15,.5)',
-          zIndex: 0,
-        }} />
-
-        {DISKS.map((d, i) => (
+        {BUILDS.map((d, i) => (
           <AnimateIn key={d.id} delay={i * 0.1} direction={i % 2 === 0 ? 'left' : 'right'}>
-            <FloppyDisk {...d} />
+            <BuildCard {...d} />
           </AnimateIn>
         ))}
       </div>
 
       <style>{`
         @media (max-width: 720px) {
-          .disks-shelf { grid-template-columns: 1fr !important; gap: 28px !important; }
+          .builds-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
         }
       `}</style>
     </section>
   )
 }
 
-function FloppyDisk({
-  id, title, blurb, href, plastic, plasticHi, label, tag, tilt, icon, preview, wip,
+function BuildCard({
+  id, title, blurb, href, accent, tag, tilt, icon, preview, overlay,
 }: {
   id: string
   title: string
   blurb: string
   href: string
-  plastic: string
-  plasticHi: string
-  label: string
+  accent: string
   tag: string
   tilt: number
   icon: string
   preview: string | null
-  wip?: boolean
+  overlay?: string
 }) {
   return (
     <a
       href={href}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-      className="floppy"
+      className="build-card"
       style={{
         position: 'relative',
-        display: 'block',
-        zIndex: 2,
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        background: 'var(--porcelain)',
+        border: '1px solid var(--line-2)',
+        borderTop: `3px solid ${accent}`,
         transform: `rotate(${tilt}deg)`,
-        transition: 'transform .35s ease, filter .35s ease',
-        filter: 'drop-shadow(0 16px 28px rgba(20,20,15,.22))',
+        boxShadow: '0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,20,30,.05), 0 18px 36px -22px rgba(20,20,30,.24)',
+        transition: 'transform .35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .3s ease',
         textDecoration: 'none',
       }}
     >
-      <div style={{
-        position: 'relative',
-        background: plastic,
-        borderRadius: '4px 4px 4px 12px',
-        padding: 14,
-        paddingBottom: 14,
-        boxShadow:
-          `inset 0 1px 0 ${plasticHi}, inset 0 -2px 0 rgba(0,0,0,.4), inset 2px 0 0 rgba(0,0,0,.18), inset -2px 0 0 rgba(0,0,0,.18)`,
-      }}>
-
-        {/* paper label — in normal flow so it grows with content */}
+      {/* preview */}
+      {preview && (
         <div style={{
           position: 'relative',
-          background: label,
-          padding: '16px 18px 16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(0,0,0,.18)',
+          width: '100%',
+          aspectRatio: '16 / 9',
           overflow: 'hidden',
+          borderBottom: '1px solid var(--line-2)',
         }}>
-          {/* ruled lines */}
-          <span aria-hidden style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(180deg, transparent 23px, rgba(43,121,194,.18) 24px, rgba(43,121,194,.18) 25px, transparent 25px)',
-            backgroundSize: '100% 25px',
-            opacity: .5,
-            pointerEvents: 'none',
-          }} />
-          {/* red margin line */}
-          <span aria-hidden style={{
-            position: 'absolute',
-            top: 0, bottom: 0, left: 38,
-            width: 1,
-            background: 'rgba(225,76,76,.35)',
-            pointerEvents: 'none',
-          }} />
-
-          {/* disk id */}
-          <div className="mono" style={{
-            fontSize: 9.5,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: 'var(--mute)',
-            position: 'relative',
-            zIndex: 1,
-          }}>
-            ◆ DISK {id}
-          </div>
-
-          {/* thumbnail — only when present */}
-          {preview && (
-            <div style={{
-              position: 'relative',
-              width: '100%',
-              aspectRatio: '16 / 9',
-              overflow: 'hidden',
-              borderRadius: 2,
-              border: '1px solid rgba(20,20,15,.12)',
-              flexShrink: 0,
-              zIndex: 1,
-            }}>
-              <Image
-                src={preview}
-                alt={`${title} preview`}
-                fill
-                style={{ objectFit: 'cover' }}
-                sizes="(max-width: 720px) 100vw, 50vw"
-              />
-              {wip && (
-                <span className="wip-overlay mono">
-                  Still working on it ✦
-                </span>
-              )}
-            </div>
+          <Image
+            src={preview}
+            alt={`${title} preview`}
+            fill
+            style={{ objectFit: 'cover' }}
+            sizes="(max-width: 720px) 100vw, 50vw"
+          />
+          {overlay && (
+            <span className="wip-overlay mono">
+              {overlay}
+            </span>
           )}
+        </div>
+      )}
 
-          {/* title */}
-          <div className="serif" style={{
-            fontWeight: 400,
-            fontSize: 28,
-            lineHeight: 1.05,
-            letterSpacing: '-0.015em',
-            color: 'var(--ink)',
-            position: 'relative',
-            zIndex: 1,
-          }}>
-            {title}
-          </div>
-
-          {/* tag */}
-          <div className="mono" style={{
-            fontSize: 9,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            color: 'var(--paint-r)',
-            position: 'relative',
-            zIndex: 1,
-          }}>
-            {tag}
-          </div>
-
-          {/* blurb */}
-          <p style={{
-            fontSize: 12.5,
-            lineHeight: 1.5,
-            color: 'var(--ink-2)',
-            position: 'relative',
-            zIndex: 1,
-            margin: 0,
-          }}>
-            {blurb}
-          </p>
-
-          {/* open link */}
-          <div className="mono floppy-open" style={{
-            fontSize: 10,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: 'var(--ink)',
-            fontWeight: 500,
-            position: 'relative',
-            zIndex: 1,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            paddingTop: 6,
-          }}>
-            Open · {icon}.app
-          </div>
+      <div style={{ padding: '22px 26px 26px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+        {/* label */}
+        <div className="mono" style={{
+          fontSize: 9.5,
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          color: 'var(--mute)',
+        }}>
+          ◆ BUILD {id}
         </div>
 
-        {/* write-protect tab notch */}
-        <span aria-hidden style={{
-          position: 'absolute',
-          top: 14, left: 8,
-          width: 4, height: 16,
-          background: 'rgba(0,0,0,.5)',
-          borderRadius: 1,
-        }} />
-        {/* corner cut */}
-        <span aria-hidden style={{
-          position: 'absolute',
-          bottom: 0, left: 0,
-          width: 14, height: 14,
-          background: 'var(--paper)',
-          clipPath: 'polygon(0 0, 100% 100%, 0 100%)',
-        }} />
+        {/* title */}
+        <div className="serif" style={{
+          fontWeight: 700,
+          fontSize: 28,
+          lineHeight: 1.05,
+          letterSpacing: '-0.015em',
+          color: 'var(--ink)',
+        }}>
+          {title}
+        </div>
+
+        {/* tag */}
+        <div className="mono" style={{
+          fontSize: 9,
+          letterSpacing: '0.16em',
+          textTransform: 'uppercase',
+          color: accent,
+          fontWeight: 600,
+        }}>
+          {tag}
+        </div>
+
+        {/* blurb */}
+        <p style={{
+          fontSize: 12.5,
+          lineHeight: 1.5,
+          color: 'var(--ink-2)',
+          margin: 0,
+        }}>
+          {blurb}
+        </p>
+
+        {/* open link */}
+        <div className="mono build-open" style={{
+          fontSize: 10,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          color: 'var(--ink)',
+          fontWeight: 500,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          paddingTop: 6,
+          marginTop: 'auto',
+        }}>
+          Open · {icon}.app <span aria-hidden>→</span>
+        </div>
       </div>
 
       <style>{`
-        .floppy:hover { transform: rotate(0deg) translateY(-6px) !important; filter: drop-shadow(0 24px 36px rgba(20,20,15,.3)) !important; }
-        .floppy:hover .floppy-open { gap: 10px; color: var(--paint-r); }
+        .build-card:hover { transform: rotate(0deg) translateY(-6px) !important; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 28px 48px -22px rgba(20,20,30,.3) !important; }
+        .build-card:hover .build-open { gap: 10px; color: ${accent}; }
         .wip-overlay {
           position: absolute; inset: 0;
           display: flex; align-items: center; justify-content: center;
@@ -311,7 +225,7 @@ function FloppyDisk({
           opacity: 0; transition: opacity .25s ease;
           backdrop-filter: blur(2px);
         }
-        .floppy:hover .wip-overlay { opacity: 1; }
+        .build-card:hover .wip-overlay { opacity: 1; }
       `}</style>
     </a>
   )

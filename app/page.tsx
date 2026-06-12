@@ -1,23 +1,21 @@
-import IntroSplash    from '@/components/home/IntroSplash'
-import Hero           from '@/components/home/Hero'
+import IntroStatement from '@/components/home/IntroStatement'
 import StickyNotes    from '@/components/home/StickyNotes'
-import CompaniesStrip from '@/components/home/CompaniesStrip'
 import WorkSection    from '@/components/home/WorkSection'
 import WeekendBuilds  from '@/components/home/WeekendBuilds'
 import Philosophy     from '@/components/home/Philosophy'
 import Testimonials   from '@/components/home/Testimonials'
+import IdeasCTA       from '@/components/home/IdeasCTA'
 
 export default function HomePage() {
   return (
     <>
-      <IntroSplash />
-      <Hero />
+      <IntroStatement />
       <StickyNotes />
-      <CompaniesStrip />
       <WorkSection />
       <WeekendBuilds />
       <Philosophy />
       <Testimonials />
+      <IdeasCTA />
     </>
   )
 }

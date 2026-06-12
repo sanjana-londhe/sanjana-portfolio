@@ -1,4 +1,7 @@
 import AnimateIn from '@/components/ui/AnimateIn'
+import Mark from '@/components/ui/Mark'
+import { Paperclip } from '@/components/ui/Stationery'
+import { FigmaIcon, ClaudeIcon, ChatGPTIcon, FramerIcon, NotionIcon, PencilIcon } from './TechIcons'
 
 const PRINCIPLES = [
   {
@@ -23,6 +26,15 @@ const PRINCIPLES = [
   },
 ]
 
+const TOOLS = [
+  { name: 'Pencil & paper', Icon: PencilIcon },
+  { name: 'Figma',       Icon: FigmaIcon },
+  { name: 'Claude Code', Icon: ClaudeIcon },
+  { name: 'ChatGPT',     Icon: ChatGPTIcon },
+  { name: 'Framer',      Icon: FramerIcon },
+  { name: 'Notion',      Icon: NotionIcon },
+]
+
 export default function Philosophy() {
   return (
     <section id="philosophy" style={{
@@ -35,17 +47,17 @@ export default function Philosophy() {
         alignItems: 'flex-end',
         justifyContent: 'space-between',
         gap: 32,
-        marginBottom: 32,
+        marginBottom: 56,
         flexWrap: 'wrap',
       }}>
         <div style={{ maxWidth: '32ch' }}>
           <h2 className="serif" style={{
             fontWeight: 400,
-            fontSize: 'clamp(36px, 4.4vw, 56px)',
+            fontSize: 'clamp(32px, 4.2vw, 58px)',
             lineHeight: 1.05,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
           }}>
-            How I like to <em style={{ fontStyle: 'normal', color: 'var(--paint-g)' }}>work.</em>
+            How I like to <Mark color="var(--paint-p)" rotate={1}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
           </h2>
         </div>
         <p style={{
@@ -55,89 +67,75 @@ export default function Philosophy() {
           maxWidth: '32ch',
           textAlign: 'right',
         }}>
-          A few small things I&rsquo;ve picked up along the way. Less philosophy, more habits.
+          A few habits I rely on, and the tools that go with them.
         </p>
       </div>
 
-      <div className="divider" style={{ marginBottom: 40 }} />
-
-      <div className="principles-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(2, 1fr)',
-        gap: 24,
-      }}>
-        {PRINCIPLES.map((p, i) => (
-          <AnimateIn key={p.n} delay={i * 0.07}>
-          <div
-            className="prin-card"
-            style={{
-              position: 'relative',
-              background: '#FDFAF2',
-              border: '1px solid var(--line-2)',
-              padding: '32px 32px 32px 56px',
-              overflow: 'hidden',
-              boxShadow: '0 1px 0 rgba(255,255,255,.7) inset, 0 12px 28px -20px rgba(20,20,15,.14)',
-              transition: 'transform .3s ease, box-shadow .3s ease',
-            }}
-          >
-            {/* ruled lines */}
-            <span aria-hidden style={{
-              position: 'absolute', inset: 0,
-              backgroundImage: 'linear-gradient(180deg, transparent 31px, rgba(43,121,194,.14) 32px, rgba(43,121,194,.14) 33px, transparent 33px)',
-              backgroundSize: '100% 32px',
-              pointerEvents: 'none',
-            }} />
-            {/* red margin line */}
-            <span aria-hidden style={{
-              position: 'absolute', top: 0, bottom: 0, left: 40,
-              width: 1, background: 'rgba(225,76,76,.3)',
-              pointerEvents: 'none',
-            }} />
-
-            {/* number */}
-            <div className="mono" style={{
-              fontSize: 10,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--paint-r)',
-              marginBottom: 16,
-              fontWeight: 600,
-              position: 'relative',
-            }}>
-              ◆ {p.n}
-            </div>
-
-            {/* title */}
-            <h3 className="serif" style={{
-              fontWeight: 400,
-              fontSize: 26,
-              lineHeight: 1.15,
-              letterSpacing: '-0.015em',
-              color: 'var(--ink)',
-              marginBottom: 10,
-              position: 'relative',
-            }}>
-              {p.title}
+      <div className="phil-grid">
+        {/* ── Principles ── */}
+        <AnimateIn style={{ position: 'relative' }}>
+          <Paperclip rotate={-10} size={44} top={-22} left={28} />
+          <div className="phil-cell">
+            <h3 className="mono" style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--mute)', marginBottom: 22 }}>
+              ◆ Principles
             </h3>
-
-            {/* body */}
-            <p style={{
-              fontSize: 14.5,
-              lineHeight: 1.65,
-              color: 'var(--mute)',
-              position: 'relative',
-            }}>
-              {p.body}
-            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              {PRINCIPLES.map(p => (
+                <div key={p.n}>
+                  <div className="mono" style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--paint-r)', fontWeight: 600, marginBottom: 6 }}>
+                    ◆ {p.n}
+                  </div>
+                  <h4 className="serif" style={{ fontWeight: 500, fontSize: 20, lineHeight: 1.2, letterSpacing: '-0.01em', color: 'var(--ink)', marginBottom: 4 }}>
+                    {p.title}
+                  </h4>
+                  <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--mute)', margin: 0 }}>
+                    {p.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-          </AnimateIn>
-        ))}
+        </AnimateIn>
+
+        {/* ── Tools ── */}
+        <AnimateIn delay={0.07}>
+          <div className="phil-cell">
+            <h3 className="mono" style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--mute)', marginBottom: 22 }}>
+              ◆ Tools in my kit
+            </h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '28px 16px' }}>
+              {TOOLS.map(t => (
+                <div key={t.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+                  <span aria-hidden style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 38, height: 38 }}><t.Icon size={32} /></span>
+                  <span className="serif" style={{ fontWeight: 500, fontSize: 18, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
+                    {t.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </AnimateIn>
       </div>
 
       <style>{`
-        .prin-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 40px -20px rgba(20,20,15,.22) !important; }
+        .phil-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          border: 1px solid var(--line);
+          background: var(--porcelain);
+        }
+        .phil-cell {
+          height: 100%;
+          padding: 32px 36px;
+          border-right: 1px solid var(--line);
+          transition: background .25s ease;
+        }
+        .phil-cell:hover { background: var(--canvas-2); }
+        .phil-grid > div:last-child .phil-cell { border-right: none; }
         @media (max-width: 880px) {
-          .principles-grid { grid-template-columns: 1fr !important; }
+          .phil-grid { grid-template-columns: 1fr; }
+          .phil-grid > div .phil-cell { border-right: none; border-bottom: 1px solid var(--line); }
+          .phil-grid > div:last-child .phil-cell { border-bottom: none; }
         }
       `}</style>
     </section>

@@ -316,7 +316,7 @@ function ReceiptImpact({ slug, impact, headline }: { slug: string; impact: strin
   return (
     <div style={{
       maxWidth: 460,
-      background: '#FCFAF3',
+      background: 'var(--porcelain)',
       padding: '28px 24px',
       fontFamily: 'var(--font-jetbrains-mono), monospace',
       fontSize: 12,

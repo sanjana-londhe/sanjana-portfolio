@@ -5,6 +5,8 @@ import ProjectCard from '@/components/home/ProjectCard'
 import OldWorkCard from '@/components/home/OldWorkCard'
 import AnimateIn from '@/components/ui/AnimateIn'
 import WeekendBuilds from '@/components/home/WeekendBuilds'
+import { RulerTicks, Paperclip } from '@/components/ui/Stationery'
+import Mark from '@/components/ui/Mark'
 
 export const metadata: Metadata = {
   title: 'Work — Sanjana Londhe',
@@ -15,17 +17,19 @@ export default function WorkPage() {
   return (
     <article>
       <section style={{
+        position: 'relative',
         padding: '60px 32px 24px',
         maxWidth: 1180, margin: '0 auto',
       }}>
+        <RulerTicks />
         <h1 className="serif" style={{
           fontWeight: 400,
-          fontSize: 'clamp(48px, 6.4vw, 84px)',
-          lineHeight: 1.02,
+          fontSize: 'clamp(32px, 4.2vw, 58px)',
+          lineHeight: 1.05,
           letterSpacing: '-0.025em',
           maxWidth: '22ch',
         }}>
-          Recent <em style={{ fontStyle: 'normal', color: 'var(--paint-b)' }}>work.</em>
+          Recent <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
         </h1>
         <p style={{
           marginTop: 24,
@@ -41,15 +45,14 @@ export default function WorkPage() {
         padding: '40px 32px 80px',
         maxWidth: 1180, margin: '0 auto',
       }}>
-        <div className="divider" style={{ marginBottom: 24 }} />
-
         <div className="work-grid" style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: 24,
         }}>
           {projects.map((p, i) => (
-            <AnimateIn key={p.slug} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'} className="proj-card-wrap">
+            <AnimateIn key={p.slug} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'} className="proj-card-wrap" style={{ position: 'relative' }}>
+              {i === 0 && <Paperclip rotate={-10} size={48} top={-22} left={28} />}
               <ProjectCard project={p} index={i} />
             </AnimateIn>
           ))}
@@ -65,17 +68,17 @@ export default function WorkPage() {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 32,
-          marginBottom: 28,
+          marginBottom: 56,
           flexWrap: 'wrap',
         }}>
           <div style={{ maxWidth: '34ch' }}>
             <h2 className="serif" style={{
               fontWeight: 400,
-              fontSize: 'clamp(32px, 4vw, 52px)',
+              fontSize: 'clamp(32px, 4.2vw, 58px)',
               lineHeight: 1.05,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.025em',
             }}>
-              Old <em style={{ fontStyle: 'normal', color: 'var(--paint-r)' }}>work.</em>
+              Old <Mark color="var(--paint-o)" rotate={1}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
             </h2>
           </div>
           <p style={{
@@ -88,8 +91,6 @@ export default function WorkPage() {
             Earlier projects and side gigs.
           </p>
         </div>
-
-        <div className="divider" style={{ marginBottom: 24 }} />
 
         <div className="old-work-grid" style={{
           display: 'grid',

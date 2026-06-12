@@ -82,7 +82,7 @@ export default function ProcessPage() {
         maxWidth: 1180, margin: '0 auto',
       }}>
         <div className="wall-calendar" style={{
-          background: '#FCFAF3',
+          background: 'var(--porcelain)',
           border: '1px solid var(--line-2)',
           padding: '36px 36px 32px',
           position: 'relative',
@@ -256,22 +256,12 @@ function SpiralNotebook({ children }: { children: React.ReactNode }) {
       {/* the page */}
       <div style={{
         position: 'relative',
-        background: 'linear-gradient(180deg, #FCFAF3 0%, #F7F2E5 100%)',
+        background: 'linear-gradient(180deg, var(--porcelain) 0%, var(--canvas-2) 100%)',
         border: '1px solid var(--line-2)',
         borderLeft: '1px dashed rgba(20,20,15,.25)',
         padding: '56px 56px 72px',
-        boxShadow: '0 20px 40px -28px rgba(20,20,15,.22)',
-        /* ruled lines */
-        backgroundImage:
-          'linear-gradient(180deg, transparent 31px, rgba(43,121,194,.18) 32px, rgba(43,121,194,.18) 33px, transparent 33px)',
-        backgroundSize: '100% 32px',
+        boxShadow: '0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(20,20,30,.05), 0 28px 48px -24px rgba(20,20,30,.25)',
       }}>
-        {/* margin line */}
-        <span aria-hidden style={{
-          position: 'absolute', left: 78, top: 0, bottom: 0,
-          width: 1,
-          background: 'rgba(225,76,76,.4)',
-        }} />
         {/* punch holes peeking from the left */}
         {[80, 180, 280, 380].map(top => (
           <span key={top} aria-hidden style={{
@@ -386,6 +376,7 @@ function TracingPaperCard() {
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 color: 'var(--paint-r)',
+                fontWeight: 600,
               }}>
                 ◆ iteration 03 — current
               </div>

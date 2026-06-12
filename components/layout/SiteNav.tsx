@@ -27,26 +27,27 @@ export default function SiteNav() {
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        background: 'rgba(239,233,220,.88)',
+        background: 'rgba(255,255,255,.85)',
         backdropFilter: 'blur(14px)',
         borderBottom: '1px solid var(--line)',
       }}>
         <div style={{
           maxWidth: 1180,
           margin: '0 auto',
-          padding: '18px 32px',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 24,
+          alignItems: 'stretch',
         }}>
           <Link href="/" style={{
             display: 'flex',
             alignItems: 'center',
             gap: 10,
+            height: 60,
+            padding: '0 28px',
+            borderRight: '1px solid var(--line)',
             fontFamily: 'var(--font-serif), sans-serif',
             fontSize: 20,
             letterSpacing: '-0.01em',
+            flexShrink: 0,
           }}>
             <span style={{
               width: 6, height: 6, borderRadius: '50%',
@@ -55,12 +56,12 @@ export default function SiteNav() {
               flexShrink: 0,
             }} />
             <span>Sanjana</span>
-            <span className="mono" style={{
+            <span className="mono nav-badge" style={{
               fontSize: 9,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               background: 'var(--paint-g)',
-              color: '#FCFAF3',
+              color: '#FFFFFF',
               padding: '4px 8px',
               borderRadius: 2,
               fontWeight: 600,
@@ -71,19 +72,23 @@ export default function SiteNav() {
             </span>
           </Link>
 
-          <div className="nav-links" style={{ display: 'flex', gap: 32 }}>
+          <div className="nav-links" style={{ display: 'flex', alignItems: 'stretch' }}>
             {LINKS.map(l => {
               const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
               return (
                 <Link key={l.href} href={l.href} className="mono" style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  height: 60,
+                  padding: '0 24px',
+                  borderRight: '1px solid var(--line)',
                   fontSize: 11.5,
                   fontWeight: 500,
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
                   color: active ? 'var(--ink)' : 'var(--mute)',
-                  padding: '6px 0',
-                  borderBottom: active ? '1px solid var(--ink)' : '1px solid transparent',
-                  transition: 'color .2s ease, border-color .2s ease',
+                  background: active ? 'var(--canvas)' : 'transparent',
+                  transition: 'color .2s ease, background .2s ease',
                 }}>
                   {l.label}
                 </Link>
@@ -91,7 +96,36 @@ export default function SiteNav() {
             })}
           </div>
 
-          <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill nav-cta" style={{ background: 'var(--ink)', color: 'var(--paper)' }}>Get in touch</a>
+          <div style={{ flex: 1 }} />
+
+          <a href="/resume.pdf" className="mono nav-cta" style={{
+            display: 'flex',
+            alignItems: 'center',
+            height: 60,
+            padding: '0 28px',
+            borderLeft: '1px solid var(--line)',
+            fontSize: 11.5,
+            fontWeight: 500,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: 'var(--ink)',
+            flexShrink: 0,
+          }}>View resume</a>
+
+          <a href="mailto:sanjanalondhe81@gmail.com" className="mono nav-cta" style={{
+            display: 'flex',
+            alignItems: 'center',
+            height: 60,
+            padding: '0 28px',
+            borderLeft: '1px solid var(--line)',
+            fontSize: 11.5,
+            fontWeight: 500,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            background: 'var(--ink)',
+            color: 'var(--paper)',
+            flexShrink: 0,
+          }}>Get in touch</a>
 
           <button
             aria-label="Open menu"
@@ -100,12 +134,14 @@ export default function SiteNav() {
             className="nav-burger"
             style={{
               background: 'transparent',
-              border: '1px solid var(--ink)',
-              width: 36, height: 36,
+              border: 'none',
+              borderLeft: '1px solid var(--line)',
+              width: 60, height: 60,
               display: 'none',
               alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer',
               padding: 0,
+              flexShrink: 0,
             }}
           >
             <span style={{
@@ -147,15 +183,23 @@ export default function SiteNav() {
             </Link>
           ))}
         </div>
-        <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ alignSelf: 'flex-start', marginTop: 40, background: 'var(--ink)', color: 'var(--paper)' }}>
-          Get in touch
-        </a>
+        <div style={{ display: 'flex', gap: 14, marginTop: 40 }}>
+          <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
+            Get in touch
+          </a>
+          <a href="/resume.pdf" className="cta-pill secondary">
+            View resume
+          </a>
+        </div>
       </div>
 
       <style>{`
         @media (max-width: 768px) {
           .nav-links, .nav-cta { display: none !important; }
           .nav-burger { display: flex !important; }
+        }
+        @media (max-width: 480px) {
+          .nav-badge { display: none !important; }
         }
       `}</style>
     </>

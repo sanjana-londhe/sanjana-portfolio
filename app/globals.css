@@ -1,32 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --paper:    #EFE9DC;
-  --ink:      #14140F;
-  --ink-2:    #2A2A22;
-  --mute:     #5C5C50;
-  --mute-2:   #8E8E80;
-  --line:     rgba(20,20,15,.12);
-  --line-2:   rgba(20,20,15,.22);
+  --paper:    #FFFFFF;
+  --ink:      #16161B;
+  --ink-2:    #2D2D35;
+  --mute:     #6B6B75;
+  --mute-2:   #9C9CA6;
+  --line:     rgba(20,20,30,.08);
+  --line-2:   rgba(20,20,30,.16);
 
   /* surfaces */
-  --canvas:   #F9F6EE;
-  --canvas-2: #F2EDDF;
-  --porcelain:#F7F4EC;
+  --canvas:   #FFFFFF;
+  --canvas-2: #F3F4F6;
+  --porcelain:#FFFFFF;
 
-  /* sticky-note pastels */
-  --note-y:   #F3E6A1;
-  --note-p:   #F1D0CB;
-  --note-b:   #C9D7DE;
-  --note-g:   #D5DEC6;
+  /* sticky-note / highlighter pastels */
+  --note-y:   #FFF4B8;
+  --note-p:   #FFD9EC;
+  --note-b:   #D8E8FF;
+  --note-g:   #DDF6DD;
 
-  /* paint palette accents */
-  --paint-r:  #B23A2A;
-  --paint-b:  #3A4E78;
-  --paint-g:  #6C7A3F;
+  /* pen / brush accents */
+  --paint-r:  #E0473A;
+  --paint-b:  #3160E8;
+  --paint-g:  #3F9D5D;
+  --paint-o:  #E8833A;
+  --paint-p:  #8B5CF6;
 
-  /* slate footer */
-  --slate:    #1A1A14;
+  /* drafting board footer */
+  --slate:    #101014;
 }
 
 @theme inline {
@@ -52,8 +54,8 @@ body {
   overflow-x: hidden;
 
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.08  0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 320px 320px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.54  0 0 0 0 0.52  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
   background-attachment: fixed;
 }
 a { color: inherit; text-decoration: none; }
@@ -76,9 +78,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ── typography helpers ── */
 .serif {
-  font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 .display {
   font-family: var(--font-boldonse), 'Boldonse', sans-serif;
@@ -140,16 +141,23 @@ a { color: inherit; text-decoration: none; }
   font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--paper);
+  background: var(--ink);
   padding: 11px 18px;
   border: 1px solid var(--ink);
   display: inline-block;
   transition: background .2s ease, color .2s ease;
   cursor: pointer;
 }
-.cta-pill:hover { background: var(--ink); color: var(--paper); }
+.cta-pill:hover { background: transparent; color: var(--ink); }
 .cta-pill.invert {
-  color: var(--paper);
+  color: var(--ink);
   border-color: var(--paper);
+  background: var(--paper);
+}
+.cta-pill.invert:hover { background: transparent; color: var(--paper); }
+.cta-pill.secondary {
+  color: var(--ink);
   background: transparent;
 }
+.cta-pill.secondary:hover { background: var(--ink); color: var(--paper); }
