@@ -1,6 +1,7 @@
 import Mark from '@/components/ui/Mark'
 
 const CONCEPTS = [
+  { title: 'Summary',       year: '2026', video: '/videos/things/summary.mov' },
   { title: 'Concept one',   year: '2026', video: '/videos/things/thing-1.mp4' },
   { title: 'Concept two',   year: '2026', video: '/videos/things/thing-2.mp4' },
   { title: 'Concept three', year: '2025', video: '/videos/things/thing-3.mp4' },
