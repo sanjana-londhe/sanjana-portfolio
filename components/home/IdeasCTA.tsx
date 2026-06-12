@@ -70,7 +70,7 @@ export default function IdeasCTA() {
           }}>
             <div className="concepts-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '24px 32px' }}>
               {[...CONCEPTS, ...CONCEPTS].map((c, i) => (
-                <div key={i} className="concept-card" style={{ width: 'clamp(140px, 18vw, 200px)', flexShrink: 0, border: '1px solid var(--line)', background: 'var(--canvas-2)' }}>
+                <div key={i} className="concept-card" style={{ width: 'clamp(100px, 13vw, 150px)', flexShrink: 0, border: '1px solid var(--line)', background: 'var(--canvas-2)' }}>
                   <div style={{ width: '100%', overflow: 'hidden', background: 'var(--canvas)', padding: 12 }}>
                     <video
                       src={c.video}
