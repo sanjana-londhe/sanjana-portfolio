@@ -60,14 +60,14 @@ export default function IdeasCTA() {
         <div className="concepts-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '4px 32px' }}>
           {[...CONCEPTS, ...CONCEPTS].map((c, i) => (
             <div key={i} className="concept-card" style={{ width: 220, flexShrink: 0, border: '1px solid var(--line)', background: 'var(--porcelain)' }}>
-              <div style={{ width: '100%', aspectRatio: '9 / 16', overflow: 'hidden', background: 'var(--canvas)' }}>
+              <div style={{ width: '100%', overflow: 'hidden', background: 'var(--canvas)', padding: 12 }}>
                 <video
                   src={c.video}
                   muted
                   loop
                   autoPlay
                   playsInline
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
               <div style={{
