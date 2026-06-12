@@ -52,9 +52,6 @@ export default function Footer() {
             }} />
             Sanjana
           </Link>
-          <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ background: 'var(--ink)', color: 'var(--paper)', borderColor: 'var(--ink)' }}>
-            Contact me
-          </a>
         </div>
 
         <FootCol title="Navigate"  items={NAVIGATE} />
