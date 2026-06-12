@@ -30,7 +30,7 @@ export default function WorkSection() {
             Recent <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
           </h2>
         </div>
-        <p style={{
+        <p className="section-subtext" style={{
           fontSize: 14,
           lineHeight: 1.55,
           color: 'var(--mute)',
@@ -63,6 +63,7 @@ export default function WorkSection() {
         .proj-card-wrap { height: 100%; }
         @media (max-width: 880px) {
           .work-grid { grid-template-columns: 1fr !important; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </section>

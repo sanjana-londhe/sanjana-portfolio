@@ -26,7 +26,7 @@ export default function SkillsSection() {
             What I bring to <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>the team.</span></Mark>
           </h2>
         </div>
-        <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
+        <p className="section-subtext" style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
           Tools I reach for, methods I rely on, and the domains I know well.
         </p>
       </div>
@@ -89,6 +89,7 @@ export default function SkillsSection() {
           .skills-grid { grid-template-columns: 1fr !important; }
           .skills-grid > div .skill-cell { border-right: none; border-bottom: 1px solid var(--line); }
           .skills-grid > div:last-child .skill-cell { border-bottom: none; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </section>

@@ -166,7 +166,7 @@ export default function AboutPage() {
               Off-screen <Mark color="var(--paint-o)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>hours.</span></Mark>
             </h2>
           </div>
-          <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
+          <p className="section-subtext" style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
             Places I&rsquo;ve been, things I collect, moments I keep.
           </p>
         </div>
@@ -206,6 +206,7 @@ export default function AboutPage() {
         @media (max-width: 880px) {
           .about-hero { grid-template-columns: 1fr !important; padding: 48px 36px !important; }
           .tl-row { grid-template-columns: 1fr !important; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </article>

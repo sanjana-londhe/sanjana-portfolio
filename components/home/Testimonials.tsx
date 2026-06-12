@@ -29,7 +29,7 @@ export default function Testimonials() {
           }}>
             Some <Mark color="var(--paint-r)" rotate={1.5}><span style={{ color: 'var(--paper)' }}>kind words.</span></Mark>
           </h2>
-          <p style={{
+          <p className="section-subtext" style={{
             fontSize: 14,
             lineHeight: 1.55,
             color: 'var(--mute)',
@@ -104,6 +104,7 @@ export default function Testimonials() {
       <style>{`
         @media (max-width: 720px) {
           .t-row { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </section>

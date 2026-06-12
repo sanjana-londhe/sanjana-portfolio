@@ -81,7 +81,7 @@ export default function WorkPage() {
               Old <Mark color="var(--paint-o)" rotate={1}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
             </h2>
           </div>
-          <p style={{
+          <p className="section-subtext" style={{
             fontSize: 14,
             lineHeight: 1.55,
             color: 'var(--mute)',
@@ -112,6 +112,7 @@ export default function WorkPage() {
         @media (max-width: 880px) {
           .work-grid { grid-template-columns: 1fr !important; }
           .old-work-grid { grid-template-columns: 1fr !important; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </article>

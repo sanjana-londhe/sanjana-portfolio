@@ -64,7 +64,7 @@ export default function WeekendBuilds({
             {heading} <Mark color="var(--paint-g)" rotate={-1}><span style={{ color: 'var(--paper)' }}>{highlight}</span></Mark>
           </h2>
         </div>
-        <p style={{
+        <p className="section-subtext" style={{
           fontSize: 14,
           lineHeight: 1.55,
           color: 'var(--mute)',
@@ -90,6 +90,7 @@ export default function WeekendBuilds({
       <style>{`
         @media (max-width: 720px) {
           .builds-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </section>

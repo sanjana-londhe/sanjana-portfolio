@@ -60,7 +60,7 @@ export default function Philosophy() {
             How I like to <Mark color="var(--paint-p)" rotate={1}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
           </h2>
         </div>
-        <p style={{
+        <p className="section-subtext" style={{
           fontSize: 14,
           lineHeight: 1.55,
           color: 'var(--mute)',
@@ -136,6 +136,7 @@ export default function Philosophy() {
           .phil-grid { grid-template-columns: 1fr; }
           .phil-grid > div .phil-cell { border-right: none; border-bottom: 1px solid var(--line); }
           .phil-grid > div:last-child .phil-cell { border-bottom: none; }
+          .section-subtext { text-align: left !important; }
         }
       `}</style>
     </section>
