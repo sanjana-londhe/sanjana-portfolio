@@ -7,7 +7,7 @@ import SkillsSection from '@/components/home/SkillsSection'
 
 export const metadata: Metadata = {
   title: 'About — Sanjana Londhe',
-  description: 'About Sanjana Londhe — senior product designer, Bombay → San Francisco.',
+  description: 'About Sanjana Londhe — product designer based in Bangalore.',
 }
 
 const GALLERY = [
@@ -118,7 +118,7 @@ export default function AboutPage() {
               Where I&rsquo;ve <Mark color="var(--paint-g)" rotate={1}><span style={{ color: 'var(--paper)' }}>been.</span></Mark>
             </h2>
           </div>
-          <a href="/resume.pdf" className="cta-pill">Download résumé</a>
+          <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill">Download résumé</a>
         </div>
 
         <div style={{

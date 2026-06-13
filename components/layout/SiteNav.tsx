@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import Logo from '@/components/ui/Logo'
 
 const LINKS = [
   { href: '/work',   label: 'Work' },
@@ -49,12 +50,7 @@ export default function SiteNav() {
             letterSpacing: '-0.01em',
             flexShrink: 0,
           }}>
-            <span style={{
-              width: 6, height: 6, borderRadius: '50%',
-              background: 'var(--paint-r)',
-              display: 'inline-block',
-              flexShrink: 0,
-            }} />
+            <Logo size={26} />
             <span>Sanjana</span>
             <span className="mono nav-badge" style={{
               fontSize: 9,
@@ -98,7 +94,7 @@ export default function SiteNav() {
 
           <div style={{ flex: 1 }} />
 
-          <a href="/resume.pdf" className="mono nav-cta" style={{
+          <a href="/download/sanjana_londhe_resume.pdf" className="mono nav-cta" style={{
             display: 'flex',
             alignItems: 'center',
             height: 60,
@@ -187,7 +183,7 @@ export default function SiteNav() {
           <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
             Get in touch
           </a>
-          <a href="/resume.pdf" className="cta-pill secondary">
+          <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
             View resume
           </a>
         </div>

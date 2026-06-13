@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from '@/components/ui/Logo'
 
 const NAVIGATE = [
   { label: 'Work',  href: '/work' },
@@ -13,7 +14,7 @@ const SOCIAL = [
 ]
 
 const RESOURCES = [
-  { label: 'Résumé.pdf', href: '/resume.pdf' },
+  { label: 'Résumé.pdf', href: '/download/sanjana_londhe_resume.pdf' },
   { label: 'Email me',   href: 'mailto:sanjanalondhe81@gmail.com' },
 ]
 
@@ -44,12 +45,7 @@ export default function Footer() {
             letterSpacing: '-0.01em',
             marginBottom: 16,
           }}>
-            <span style={{
-              width: 8, height: 8, borderRadius: '50%',
-              background: 'var(--paint-r)',
-              display: 'inline-block',
-              flexShrink: 0,
-            }} />
+            <Logo size={32} />
             Sanjana
           </Link>
         </div>

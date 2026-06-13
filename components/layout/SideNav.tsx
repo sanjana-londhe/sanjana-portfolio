@@ -80,7 +80,7 @@ export default function SideNav() {
           <a href="mailto:sanjanalondhe81@gmail.com" className="nav-item subtle">
             <span className="slash">/</span>contact
           </a>
-          <a href="/resume.pdf" className="nav-item subtle" target="_blank" rel="noopener noreferrer">
+          <a href="/download/sanjana_londhe_resume.pdf" className="nav-item subtle" target="_blank" rel="noopener noreferrer">
             <span className="slash">/</span>resume
           </a>
 

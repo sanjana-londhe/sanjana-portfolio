@@ -40,7 +40,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sanjanalondhe.com'),
+  metadataBase: new URL('https://sanjana.design'),
   title: 'Sanjana Londhe — Product Designer',
   description: 'Crafting interfaces that help people navigate with clarity, ease, and a little bit of delight. Product Designer II at FutureAGI, based in Bangalore.',
   openGraph: {

@@ -4,6 +4,7 @@ import WorkSection    from '@/components/home/WorkSection'
 import WeekendBuilds  from '@/components/home/WeekendBuilds'
 import Philosophy     from '@/components/home/Philosophy'
 import Testimonials   from '@/components/home/Testimonials'
+import IdeasCTA       from '@/components/home/IdeasCTA'
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <WeekendBuilds />
       <Philosophy />
       <Testimonials />
+      <IdeasCTA />
     </>
   )
 }

@@ -99,7 +99,7 @@ export default function IntroStatement() {
             <a href="#work" className="cta-pill">
               See my work
             </a>
-            <a href="/resume.pdf" className="cta-pill secondary">
+            <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
               View resume
             </a>
           </div>
