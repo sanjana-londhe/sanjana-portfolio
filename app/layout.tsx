@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteNav />
-        <main id="main">{children}</main>
+        <main id="main" style={{ paddingTop: 60 }}>{children}</main>
         <Footer />
       </body>
     </html>

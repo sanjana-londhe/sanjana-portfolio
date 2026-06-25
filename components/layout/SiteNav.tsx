@@ -25,8 +25,10 @@ export default function SiteNav() {
   return (
     <>
       <nav style={{
-        position: 'sticky',
+        position: 'fixed',
         top: 0,
+        left: 0,
+        right: 0,
         zIndex: 40,
         background: 'rgba(255,255,255,.85)',
         backdropFilter: 'blur(14px)',
