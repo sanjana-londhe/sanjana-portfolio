@@ -1,34 +1,19 @@
 import Mark from '@/components/ui/Mark'
 
-const CONCEPTS = [
-  { title: 'FlyFin AI',     year: '2024', video: '/videos/things/summary.mov' },
-  { title: 'Concept one',   year: '2026', video: '/videos/things/thing-1.mp4' },
-  { title: 'Concept two',   year: '2026', video: '/videos/things/thing-2.mp4' },
-  { title: 'Concept three', year: '2025', video: '/videos/things/thing-3.mp4' },
-  { title: 'Concept four',  year: '2025', video: '/videos/things/thing-4.mp4' },
-  { title: 'Concept five',  year: '2025', video: '/videos/things/thing-5.mp4' },
-  { title: 'Concept six',   year: '2025', video: '/videos/things/thing-6.mp4' },
-  { title: 'Concept seven', year: '2025', video: '/videos/things/thing-7.mp4' },
-]
-
 export default function IdeasCTA() {
   return (
-    <section style={{
-      position: 'relative',
-      overflow: 'hidden',
-      background: 'var(--canvas-2)',
-      padding: '90px 0 80px',
-    }}>
+    <section style={{ padding: '40px 32px 120px', maxWidth: 1180, margin: '0 auto' }}>
       <div style={{
         position: 'relative',
-        zIndex: 2,
+        overflow: 'hidden',
+        background: 'var(--canvas-2)',
+        borderRadius: 12,
+        padding: '90px 32px 80px',
         textAlign: 'center',
-        padding: '0 32px',
-        marginBottom: 56,
       }}>
         <h2 className="serif" style={{
-          fontWeight: 400,
-          fontSize: 'clamp(32px, 4.2vw, 58px)',
+          fontWeight: 700,
+          fontSize: 'clamp(28px, 3.4vw, 46px)',
           lineHeight: 1.05,
           letterSpacing: '-0.025em',
           color: 'var(--ink)',
@@ -50,51 +35,6 @@ export default function IdeasCTA() {
         }}>
           Start creating
         </a>
-      </div>
-
-      {/* ── CONCEPTS CAROUSEL ── */}
-      <div style={{ overflow: 'hidden',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 3%, black 97%, transparent)',
-        maskImage: 'linear-gradient(to right, transparent, black 3%, black 97%, transparent)',
-      }}>
-        <div className="concepts-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '4px 32px' }}>
-          {[...CONCEPTS, ...CONCEPTS].map((c, i) => (
-            <div key={i} className="concept-card" style={{ width: 'clamp(180px, 22vw, 260px)', flexShrink: 0, border: '1px solid var(--line)', background: 'var(--porcelain)' }}>
-              <div style={{ width: '100%', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--canvas)', padding: 12 }}>
-                <video
-                  src={c.video}
-                  muted
-                  loop
-                  autoPlay
-                  playsInline
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-                />
-              </div>
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                borderTop: '1px solid var(--line)',
-                padding: '10px 14px',
-              }}>
-                <span className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink)' }}>
-                  {c.title}
-                </span>
-                <span className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', color: 'var(--mute)' }}>
-                  {c.year}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <style>{`
-          @keyframes scroll-left {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(calc(-50% - 10px)); }
-          }
-          .concepts-track { animation: scroll-left 48s linear infinite; }
-          .concepts-track:hover { animation-play-state: paused; }
-        `}</style>
       </div>
     </section>
   )

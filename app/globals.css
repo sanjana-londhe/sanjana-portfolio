@@ -1,34 +1,65 @@
 @import "tailwindcss";
 
 :root {
+  /* base tokens — Mistral (DESIGN.md) */
   --paper:    #FFFFFF;
-  --ink:      #16161B;
-  --ink-2:    #2D2D35;
-  --mute:     #6B6B75;
-  --mute-2:   #9C9CA6;
-  --line:     rgba(20,20,30,.08);
-  --line-2:   rgba(20,20,30,.16);
+  --ink:      #15233F;
+  --ink-2:    #2E3E5C;
+  --mute:     #5C6B85;
+  --mute-2:   #98A3B8;
+  --line:     rgba(21,35,63,.08);
+  --line-2:   rgba(21,35,63,.15);
 
   /* surfaces */
   --canvas:   #FFFFFF;
-  --canvas-2: #F3F4F6;
-  --porcelain:#FFFFFF;
+  --canvas-2: #F5F5F5;
+  --porcelain:#FAFAFA;
 
-  /* sticky-note / highlighter pastels */
-  --note-y:   #FFF4B8;
-  --note-p:   #FFD9EC;
-  --note-b:   #D8E8FF;
-  --note-g:   #DDF6DD;
+  /* soft highlighter tints */
+  --note-y:   #ECECEC;
+  --note-p:   #ECECEC;
+  --note-b:   #ECECEC;
+  --note-g:   #ECECEC;
 
-  /* pen / brush accents */
-  --paint-r:  #E0473A;
-  --paint-b:  #3160E8;
-  --paint-g:  #3F9D5D;
-  --paint-o:  #E8833A;
-  --paint-p:  #8B5CF6;
+  /* accent marks — for decorative elements only (pins, dots, stripes), never body text */
+  --paint-r:  #FA520F;
+  --paint-b:  #FFA110;
+  --paint-g:  #CC3A05;
+  --paint-o:  #FF8105;
+  --paint-p:  #2C2C2C;
 
   /* drafting board footer */
   --slate:    #101014;
+
+  /* button/system semantics */
+  --on-primary:      #FFFFFF;
+  --primary-deep:    #000000;
+  --hairline-strong: rgba(31,23,15,.22);
+  --selection-bg:    #1F1F1F;
+  --selection-fg:    #FFFFFF;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #1f1f1f;
+  --card: #fafafa;
+  --card-foreground: #1f1f1f;
+  --popover: #fafafa;
+  --popover-foreground: #1f1f1f;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #fafafa;
+  --secondary-foreground: #1f1f1f;
+  --muted: #fafafa;
+  --muted-foreground: #a8a8a8;
+  --accent: #171717;
+  --accent-foreground: #ffffff;
+  --destructive: #e01e2c;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #fa520f;
 }
 
 @theme inline {
@@ -37,14 +68,46 @@
   --color-ink:      var(--ink);
   --color-paint-r:  var(--paint-r);
   --font-sans:      var(--font-inter);
-  --font-serif:     var(--font-playfair);
-  --font-display:   var(--font-boldonse);
-  --font-handwriting: var(--font-caveat);
+  --font-serif:     var(--font-inter);
   --font-mono:      var(--font-jetbrains-mono);
+
+  /* extended palette — Mistral (DESIGN.md) */
+  --color-primary:            #fa520f;
+  --color-primary-deep:       #cc3a05;
+  --color-on-primary:         #ffffff;
+  --color-sunshine-300:       #ffd06a;
+  --color-sunshine-500:       #ffb83e;
+  --color-sunshine-700:       #ffa110;
+  --color-sunshine-800:       #ff8105;
+  --color-sunshine-900:       #ff8a00;
+  --color-yellow-saturated:   #ffd900;
+  --color-cream:              #fff8e0;
+  --color-cream-light:        #fffaeb;
+  --color-cream-deeper:       #fff0c2;
+  --color-beige-deep:         #e6d5a8;
+  --color-ink-tint:           #3d3d3d;
+  --color-charcoal:           #2c2c2c;
+  --color-steel:              #6a6a6a;
+  --color-stone:               #8a8a8a;
+  --color-muted:               #a8a8a8;
+  --color-hairline:            #e5e5e5;
+  --color-hairline-soft:       #ededed;
+  --color-hairline-strong:     #c7c7c7;
+  --color-surface:             #fafafa;
+  --color-surface-cream:       #fff8e0;
+  --color-surface-cream-soft:  #fffaeb;
+  --color-surface-code:        #1c1c1e;
+  --color-on-dark:             #ffffff;
+  --color-on-dark-muted:       #a8a8a8;
+  --color-on-cream:            #1f1f1f;
+  --color-footer-cream:        #fff8e0;
+  --color-link:                #fa520f;
+  --color-selection-bg:        #1f1f1f;
+  --color-selection-fg:        #fff8e0;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
 body {
   color: var(--ink);
   font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
@@ -59,7 +122,7 @@ body {
   background-attachment: fixed;
 }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--ink); color: var(--paper); }
+::selection { background: var(--selection-bg, var(--ink)); color: var(--selection-fg, var(--paper)); }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--ink); }
@@ -78,18 +141,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ── typography helpers ── */
 .serif {
-  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
-  letter-spacing: -0.025em;
-}
-.display {
-  font-family: var(--font-boldonse), 'Boldonse', sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.handwriting {
-  font-family: var(--font-caveat), 'Caveat', cursive;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-family: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 .mono {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -137,27 +190,45 @@ a { color: inherit; text-decoration: none; }
 
 /* ── CTA pill ── */
 .cta-pill {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: var(--ink);
-  padding: 11px 18px;
-  border: 1px solid var(--ink);
-  display: inline-block;
-  transition: background .2s ease, color .2s ease;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #fff;
+  background-color: #1E3A8A;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.35);
+  padding: 0 20px;
+  height: 44px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform .15s ease, filter .15s ease;
   cursor: pointer;
 }
-.cta-pill:hover { background: transparent; color: var(--ink); }
+.cta-pill:hover { filter: brightness(1.2); transform: scale(1.02); }
+.cta-pill:focus-visible { outline: none; }
 .cta-pill.invert {
   color: var(--ink);
-  border-color: var(--paper);
-  background: var(--paper);
+  background: var(--canvas-2);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.1);
 }
-.cta-pill.invert:hover { background: transparent; color: var(--paper); }
+.cta-pill.invert:hover { background: var(--porcelain); }
 .cta-pill.secondary {
   color: var(--ink);
-  background: transparent;
+  background-color: var(--canvas-2);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.1);
 }
-.cta-pill.secondary:hover { background: var(--ink); color: var(--paper); }
+.cta-pill.secondary:hover { filter: brightness(0.97); }
+
+/* ── card radius (Mistral: 12px on cards/panels, 8px on inputs/buttons) ── */
+.card-12 { border-radius: 12px; }
+.input-8 { border-radius: 8px; }
+
+/* ── signature closing band, every page ── */
+.sunset-stripe {
+  height: 4px;
+  width: 100%;
+  background: var(--ink);
+}

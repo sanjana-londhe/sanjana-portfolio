@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import Logo from '@/components/ui/Logo'
 
 const LINKS = [
+  { href: '/',       label: 'Home' },
   { href: '/work',   label: 'Work' },
   { href: '/about',  label: 'About' },
   { href: '/now',    label: 'Now' },
@@ -50,38 +50,30 @@ export default function SiteNav() {
             letterSpacing: '-0.01em',
             flexShrink: 0,
           }}>
-            <Logo size={26} />
-            <span>Sanjana</span>
-            <span className="mono nav-badge" style={{
-              fontSize: 9,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              background: 'var(--paint-g)',
-              color: '#FFFFFF',
-              padding: '4px 8px',
-              borderRadius: 2,
-              fontWeight: 600,
-              lineHeight: 1,
-              flexShrink: 0,
-            }}>
-              Open to work
-            </span>
+            <svg width="36" height="36" viewBox="0 0 128 128" aria-hidden focusable="false">
+              <path fill="#64b5f6" d="M112.53 62.38a20.29 20.29 0 0 0 .3-3.45 21.5 21.5 0 0 0-29.29-19.67A35.32 35.32 0 0 0 54.5 24c-19 0-34.57 15-34.93 33.68a21.19 21.19 0 0 0 2 42.32h87.12a19 19 0 0 0 3.85-37.62Z" />
+              <circle cx="62" cy="58" r="4" fill="#1E3A8A" />
+              <circle cx="86" cy="58" r="4" fill="#1E3A8A" />
+              <path d="M58 72c5 7 21 7 26 0" stroke="#1E3A8A" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+            </svg>
+            <span className="sr-only" style={{ position: 'absolute', left: -9999 }}>Sanjana</span>
           </Link>
 
           <div className="nav-links" style={{ display: 'flex', alignItems: 'stretch' }}>
             {LINKS.map(l => {
               const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
               return (
-                <Link key={l.href} href={l.href} className="mono" style={{
+                <Link key={l.href} href={l.href} style={{
                   display: 'flex',
                   alignItems: 'center',
                   height: 60,
                   padding: '0 24px',
                   borderRight: '1px solid var(--line)',
-                  fontSize: 11.5,
+                  fontFamily: 'var(--font-inter), "Inter", sans-serif',
+                  fontSize: 14,
                   fontWeight: 500,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: active ? 'var(--ink)' : 'var(--mute)',
                   background: active ? 'var(--canvas)' : 'transparent',
                   transition: 'color .2s ease, background .2s ease',
@@ -94,34 +86,14 @@ export default function SiteNav() {
 
           <div style={{ flex: 1 }} />
 
-          <a href="/download/sanjana_londhe_resume.pdf" className="mono nav-cta" style={{
-            display: 'flex',
-            alignItems: 'center',
-            height: 60,
-            padding: '0 28px',
-            borderLeft: '1px solid var(--line)',
-            fontSize: 11.5,
-            fontWeight: 500,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--ink)',
-            flexShrink: 0,
-          }}>View resume</a>
-
-          <a href="mailto:sanjanalondhe81@gmail.com" className="mono nav-cta" style={{
-            display: 'flex',
-            alignItems: 'center',
-            height: 60,
-            padding: '0 28px',
-            borderLeft: '1px solid var(--line)',
-            fontSize: 11.5,
-            fontWeight: 500,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            background: 'var(--ink)',
-            color: 'var(--paper)',
-            flexShrink: 0,
-          }}>Get in touch</a>
+          <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 28px' }}>
+            <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
+              View resume
+            </a>
+            <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
+              Get in touch
+            </a>
+          </div>
 
           <button
             aria-label="Open menu"
@@ -195,7 +167,6 @@ export default function SiteNav() {
           .nav-burger { display: flex !important; }
         }
         @media (max-width: 480px) {
-          .nav-badge { display: none !important; }
         }
       `}</style>
     </>

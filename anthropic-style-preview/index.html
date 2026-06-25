@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Londhe — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #F4F1EA;
+    --bg-2:      #ECE7DB;
+    --surface:   #FAF8F2;
+    --ink:       #211F1C;
+    --ink-2:     #45413A;
+    --mute:      #797263;
+    --line:      rgba(33,31,28,.10);
+    --line-2:    rgba(33,31,28,.16);
+    --accent:    #BF5B3D;
+    --accent-2:  #9C4A30;
+    --accent-tint: #F0DCD2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .serif{font-family:'Source Serif 4', Georgia, serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.04em;
+    color:var(--accent-2);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:inline-block;
+  }
+
+  /* ── nav ── */
+  nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(244,241,234,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .nav-name{font-size:17px; font-weight:600; letter-spacing:-0.01em;}
+  .nav-links{display:flex; align-items:center; gap:40px;}
+  .nav-links a{font-size:15px; color:var(--ink-2); transition:color .15s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:500;
+    padding:11px 22px;
+    border-radius:100px;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-primary:hover{background:var(--accent-2);}
+  .btn-secondary{background:transparent; color:var(--ink); border:1px solid var(--line-2);}
+  .btn-secondary:hover{border-color:var(--ink);}
+
+  /* ── hero ── */
+  .hero{padding:120px 0 100px;}
+  .hero h1{
+    font-weight:500;
+    font-size:clamp(40px, 6vw, 72px);
+    line-height:1.06;
+    letter-spacing:-0.02em;
+    max-width:16ch;
+    margin-bottom:32px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p{
+    font-size:clamp(18px,2vw,21px);
+    line-height:1.6;
+    color:var(--ink-2);
+    max-width:46ch;
+    margin-bottom:40px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* ── section heading ── */
+  .section{padding:88px 0;}
+  .section + .section{border-top:1px solid var(--line);}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:40px; margin-bottom:56px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-weight:500;
+    font-size:clamp(30px,4vw,44px);
+    line-height:1.1;
+    letter-spacing:-0.015em;
+    max-width:18ch;
+  }
+  .section-head p{
+    color:var(--mute);
+    font-size:16px;
+    max-width:34ch;
+  }
+
+  /* ── work cards ── */
+  .work-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:36px;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .card-tags{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+  .tag{
+    font-size:12.5px; font-weight:500; color:var(--accent-2);
+    background:var(--accent-tint);
+    padding:4px 12px; border-radius:100px;
+  }
+  .card h3{
+    font-weight:500;
+    font-size:24px;
+    line-height:1.2;
+    letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+  .card p.desc{color:var(--ink-2); font-size:15.5px; margin-bottom:24px;}
+  .card ul{list-style:none; display:flex; flex-direction:column; gap:9px; margin-top:auto;}
+  .card li{
+    font-size:14px; color:var(--mute); line-height:1.5;
+    padding-left:18px; position:relative;
+  }
+  .card li::before{
+    content:"—"; position:absolute; left:0; color:var(--accent);
+  }
+
+  /* ── how I work ── */
+  .work-cols{display:grid; grid-template-columns:1.3fr 1fr; gap:64px;}
+  .principle{margin-bottom:30px;}
+  .principle:last-child{margin-bottom:0;}
+  .principle .num{
+    font-size:13px; color:var(--accent); font-weight:600; margin-bottom:6px; display:block;
+  }
+  .principle h4{font-weight:500; font-size:19px; margin-bottom:4px; letter-spacing:-0.005em;}
+  .principle p{font-size:14.5px; color:var(--mute);}
+  .tools-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px 16px;}
+  .tool{font-size:15.5px; color:var(--ink-2); padding:14px 0; border-bottom:1px solid var(--line);}
+
+  /* ── timeline ── */
+  .tl-row{
+    display:grid; grid-template-columns:1fr auto;
+    gap:6px 40px; padding:28px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .tl-row:first-child{padding-top:0;}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-row h3{font-weight:500; font-size:21px; letter-spacing:-0.01em; display:inline;}
+  .tl-role{font-size:13px; color:var(--accent-2); font-weight:500; margin-left:12px;}
+  .tl-row p{font-size:14.5px; color:var(--mute); margin-top:8px; max-width:60ch;}
+  .tl-date{font-size:13px; color:var(--mute); white-space:nowrap; padding-top:3px;}
+
+  /* ── testimonials ── */
+  .quote-block{
+    padding:44px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .quote-block:last-child{border-bottom:none;}
+  .quote-block p.q{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:clamp(20px,2.4vw,26px);
+    line-height:1.5;
+    letter-spacing:-0.005em;
+    margin-bottom:22px;
+    max-width:62ch;
+  }
+  .quote-meta{font-size:14px; color:var(--mute);}
+  .quote-meta b{color:var(--ink); font-weight:500;}
+
+  /* ── footer ── */
+  footer{background:var(--bg-2); border-top:1px solid var(--line-2); padding:64px 0 32px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;}
+  .foot-col h4{font-size:12.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; margin-bottom:16px;}
+  .foot-col a{display:block; font-size:15px; color:var(--ink-2); padding:6px 0;}
+  .foot-col a:hover{color:var(--accent-2);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:13px; color:var(--mute);
+    padding-top:24px; border-top:1px solid var(--line);
+  }
+
+  @media (max-width:880px){
+    .work-grid, .work-cols, .foot-grid{grid-template-columns:1fr !important;}
+    .tl-row{grid-template-columns:1fr !important;}
+    .nav-links{display:none;}
+    .section-head{align-items:flex-start;}
+    .section-head p{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="nav-name">Sanjana Londhe</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:sanjanalondhe81@gmail.com" class="btn btn-primary">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Product Designer · Bangalore</span>
+    <h1 class="serif">Hi, I&rsquo;m <span class="accent">Sanjana.</span></h1>
+    <p>Product Designer II at FutureAGI, with 4+ years of experience designing AI, fintech, and consumer products. Previously at FlyFin AI, Rigi, and The Good Glamm Group. I&rsquo;m drawn to teams building AI-first products and developer platforms, where design can shape both product direction and business outcomes.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">See my work</a>
+      <a href="#" class="btn btn-secondary">View résumé</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">Recent work</h2>
+      <p>A couple of projects from the last little while. Happy to share more on request.</p>
+    </div>
+    <div class="work-grid">
+      <div class="card">
+        <div class="card-tags">
+          <span class="tag">AI</span><span class="tag">Voice &amp; Chat</span><span class="tag">Evaluation</span>
+        </div>
+        <h3 class="serif">Simulation for Chat and Voice Agents</h3>
+        <p class="desc">Simulate real-world conversations to uncover failures before deployment.</p>
+        <ul>
+          <li>Reduced testing effort by 60–70% through automated scenario generation.</li>
+          <li>Cut pre-production validation time by 50%.</li>
+          <li>Improved issue detection before launch by 2×, enabling faster iterations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-tags">
+          <span class="tag">AI</span><span class="tag">Workflows</span><span class="tag">Internal tooling</span>
+        </div>
+        <h3 class="serif">An AI Workbench for Production Teams</h3>
+        <p class="desc">Bringing structure and visibility to the prompts powering production AI systems.</p>
+        <ul>
+          <li>2× faster prompt iterations.</li>
+          <li>Better cross-functional collaboration.</li>
+          <li>Centralized prompt management and reuse across the platform.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">How I like to work</h2>
+      <p>A few habits I rely on, and the tools that go with them.</p>
+    </div>
+    <div class="work-cols">
+      <div>
+        <div class="principle">
+          <span class="num">01</span>
+          <h4 class="serif">Ask better questions.</h4>
+          <p>Good design starts with understanding the problem.</p>
+        </div>
+        <div class="principle">
+          <span class="num">02</span>
+          <h4 class="serif">Learn by shipping.</h4>
+          <p>I prefer real feedback over assumptions.</p>
+        </div>
+        <div class="principle">
+          <span class="num">03</span>
+          <h4 class="serif">Make it easy to explain.</h4>
+          <p>If it&rsquo;s confusing to describe, it&rsquo;s probably confusing to use.</p>
+        </div>
+        <div class="principle">
+          <span class="num">04</span>
+          <h4 class="serif">Notice the small things.</h4>
+          <p>The details are often what people remember.</p>
+        </div>
+      </div>
+      <div>
+        <div class="tools-grid">
+          <div class="tool">Pencil &amp; paper</div>
+          <div class="tool">Figma</div>
+          <div class="tool">Claude Code</div>
+          <div class="tool">ChatGPT</div>
+          <div class="tool">Framer</div>
+          <div class="tool">Notion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">Where I&rsquo;ve been</h2>
+      <a href="#" class="btn btn-secondary">Download résumé</a>
+    </div>
+    <div>
+      <div class="tl-row">
+        <div>
+          <h3 class="serif">FutureAGI</h3><span class="tl-role">Product Designer II</span>
+          <p>Leading product design across AI-native features and core user experiences. Evaluation workbench adopted by 150 beta users with 2,000+ experiments in the first month.</p>
+        </div>
+        <div class="tl-date">Dec 2024 — Present</div>
+      </div>
+      <div class="tl-row">
+        <div>
+          <h3 class="serif">Rigi</h3><span class="tl-role">Product Designer</span>
+          <p>Designed live engagement tools and a unified design system driving a full platform revamp.</p>
+        </div>
+        <div class="tl-date">May 2024 — Aug 2024</div>
+      </div>
+      <div class="tl-row">
+        <div>
+          <h3 class="serif">10kdesigners</h3><span class="tl-role">Alumni Mentor &amp; Designer in Residence</span>
+          <p>Mentored early-career designers, contributed to curriculum, live sessions, and community building.</p>
+        </div>
+        <div class="tl-date">Jul 2022 — May 2024</div>
+      </div>
+      <div class="tl-row">
+        <div>
+          <h3 class="serif">FlyFin AI</h3><span class="tl-role">Product Designer</span>
+          <p>Led research-driven feature strategy across membership, AI, and design systems. 17% QoQ growth in paid subscriptions; Ask AI reduced support tickets by 40%.</p>
+        </div>
+        <div class="tl-date">Apr 2023 — Apr 2024</div>
+      </div>
+      <div class="tl-row">
+        <div>
+          <h3 class="serif">The Good Glamm Group</h3><span class="tl-role">Product Designer</span>
+          <p>Shipped product across the Glamm ecosystem — ScoopWhoop, MissMalini, BabyChakra, PopXO.</p>
+        </div>
+        <div class="tl-date">Mar 2022 — Apr 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">Some kind words</h2>
+      <p>From people I&rsquo;ve shipped with: engineers, product folks, and founders.</p>
+    </div>
+    <div>
+      <div class="quote-block">
+        <p class="q serif">&ldquo;Sanjana is an exceptional product designer with a sharp sense of design thinking and problem-solving. She consistently delivers well-rounded solutions, considering multiple user scenarios before arriving at the final design.&rdquo;</p>
+        <div class="quote-meta"><b>Pavan Shetty</b> — Lead Product Design, Rigi Club</div>
+      </div>
+      <div class="quote-block">
+        <p class="q serif">&ldquo;Sanjana is an enthusiastic and energetic product designer with a strong grasp of user flows and product journeys. She quickly understands complex requirements and translates ideas into thoughtful, practical designs.&rdquo;</p>
+        <div class="quote-meta"><b>Shruti Sharma</b> — Senior Product Designer, Google Pay</div>
+      </div>
+      <div class="quote-block">
+        <p class="q serif">&ldquo;Sanjana brings a combination of speed and thoughtfulness to her work. She iterates quickly without sacrificing quality and consistently pushes for creative solutions rather than defaulting to the obvious.&rdquo;</p>
+        <div class="quote-meta"><b>Chintan Shah</b> — Product Manager, FutureAGI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="nav-name" style="margin-bottom:12px;">Sanjana Londhe</div>
+        <p style="color:var(--mute); font-size:14.5px; max-width:32ch;">Product designer based in Bangalore, working on AI-first products and developer platforms.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>Design-language study, inspired by anthropic.com — content from sanjana.design</div>
+      <div>© 2026 Sanjana Londhe</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

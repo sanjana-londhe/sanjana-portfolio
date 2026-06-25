@@ -3,7 +3,7 @@ import { Project } from '@/lib/types'
 export const projects: Project[] = [
   {
     slug: 'agent-simulation',
-    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
+    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Casestudy?node-id=323-4236&p=f&t=q28oNCePdbHQNOPA-1&scaling=scale-down&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
     title: 'Simulation for Chat and Voice Agents',
     subtext: 'Simulate real-world conversations to uncover failures before deployment.',
     businessImpact: [
@@ -12,9 +12,10 @@ export const projects: Project[] = [
       'Improved issue detection before launch by 2×, enabling faster iterations.',
     ],
     impact: 'Shipped to evaluation teams',
-    thumbnail: '/images/projects/agent-simulation.png',
+    thumbnail: '/images/agent-simulation-hero.jpg',
     thumbnailAlt: 'Agent simulation interface',
-    tags: ['AI', 'Voice & Chat', 'Evaluation'],
+    thumbnailVideoOverlay: '/videos/agent-simulation-hero.mp4',
+    tags: ['FutureAGI', 'Voice & Chat', 'Evaluation'],
     caseStudy: {
       hero: {
         summary:
@@ -52,7 +53,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'prompt-management',
-    wip: true,
     title: 'An AI Workbench for Production Teams',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
     businessImpact: [
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     impact: 'Adopted by ML engineering',
     thumbnail: '/images/projects/prompt-workbench.png',
     thumbnailAlt: 'Prompt workbench interface',
-    tags: ['AI', 'Workflows', 'Internal tooling'],
+    tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
     caseStudy: {
       hero: {
         summary:
@@ -98,5 +98,36 @@ export const projects: Project[] = [
         'The system became the place ML engineering authored and reviewed prompts before promoting them to production. Time-to-resolve for a prompt-driven regression dropped meaningfully because the diff view made the relevant change visible without anyone having to reconstruct it manually.',
       next: 'agent-simulation',
     },
+  },
+  {
+    slug: 'orin',
+    externalLink: 'https://orin-hazel.vercel.app',
+    title: 'Orin',
+    subtext: 'A quiet productivity surface for the in-between work: capture, plan, and close the loop on the small tasks that never made it onto the big roadmap.',
+    businessImpact: [
+      'Captures and plans the in-between tasks that never made it onto the big roadmap.',
+      'Designed, built, and shipped solo as a live working product.',
+      'Used daily to run my own task and project workflow.',
+    ],
+    impact: 'Shipped as a side project',
+    thumbnail: '/images/orin-hero.jpg',
+    thumbnailAlt: 'Orin productivity app interface',
+    thumbnailVideoOverlay: '/videos/orin/orin-demo.mp4',
+    tags: ['Built with Claude Code', 'Productivity'],
+  },
+  {
+    slug: 'nook',
+    wip: true,
+    title: 'Nook',
+    subtext: 'A daily canvas for the small things — photos, moods, music, stickers. A blank day, every day.',
+    businessImpact: [
+      'A blank daily canvas for photos, moods, music, and stickers.',
+      'A new, low-pressure surface to fill in differently every day.',
+      'Currently in active development.',
+    ],
+    impact: 'Side project · still iterating',
+    thumbnail: '/images/projects/nook-preview.svg',
+    thumbnailAlt: 'Nook daily canvas preview',
+    tags: ['Built with Claude Code', 'Daily canvas'],
   },
 ]

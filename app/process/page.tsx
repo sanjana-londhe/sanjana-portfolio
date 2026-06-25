@@ -54,8 +54,7 @@ export default function ProcessPage() {
         maxWidth: 1180, margin: '0 auto',
       }}>
         <SpiralNotebook>
-          <h1 className="serif" style={{
-            fontWeight: 400,
+          <h1 className="serif" style={{ fontWeight: 700,
             fontSize: 'clamp(48px, 6.4vw, 84px)',
             lineHeight: 1.02,
             letterSpacing: '-0.025em',
@@ -84,9 +83,10 @@ export default function ProcessPage() {
         <div className="wall-calendar" style={{
           background: 'var(--porcelain)',
           border: '1px solid var(--line-2)',
+          borderRadius: 12,
           padding: '36px 36px 32px',
           position: 'relative',
-          boxShadow: '0 16px 30px -22px rgba(20,20,15,.22)',
+          boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
         }}>
           {/* punch-hole + nail */}
           <span aria-hidden style={{
@@ -110,6 +110,8 @@ export default function ProcessPage() {
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: 0,
             border: '1px solid var(--line-2)',
+            borderRadius: 8,
+            overflow: 'hidden',
           }}>
             {WEEKS.map((w, i) => (
               <div key={i} style={{
@@ -178,7 +180,6 @@ export default function ProcessPage() {
                 gridRow: '1',
               }}>
                 <h2 className="serif" style={{
-                  fontWeight: 400,
                   fontSize: 'clamp(28px, 3.5vw, 44px)',
                   lineHeight: 1.1,
                   letterSpacing: '-0.02em',
@@ -259,8 +260,9 @@ function SpiralNotebook({ children }: { children: React.ReactNode }) {
         background: 'linear-gradient(180deg, var(--porcelain) 0%, var(--canvas-2) 100%)',
         border: '1px solid var(--line-2)',
         borderLeft: '1px dashed rgba(20,20,15,.25)',
+        borderRadius: 12,
         padding: '56px 56px 72px',
-        boxShadow: '0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(20,20,30,.05), 0 28px 48px -24px rgba(20,20,30,.25)',
+        boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
       }}>
         {/* punch holes peeking from the left */}
         {[80, 180, 280, 380].map(top => (
@@ -350,8 +352,9 @@ function TracingPaperCard() {
             : 'rgba(252,250,243,.62)',
           backdropFilter: 'blur(.5px)',
           border: '1px solid rgba(20,20,15,.18)',
+          borderRadius: 12,
           padding: '36px 36px 32px',
-          boxShadow: '0 8px 16px -10px rgba(20,20,15,.2)',
+          boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
           transform: `rotate(${(i - 1) * 1.2}deg)`,
         }}>
           {i === 0 && (

@@ -1,71 +1,42 @@
 import Link from 'next/link'
 import { projects } from '@/content/projects'
-import ProjectCard from '@/components/home/ProjectCard'
+import ProjectStack from '@/components/home/ProjectStack'
 import AnimateIn from '@/components/ui/AnimateIn'
-import Mark from '@/components/ui/Mark'
 
 export default function WorkSection() {
   return (
-    <section id="work" style={{
-      position: 'relative',
-      padding: '120px 32px 80px',
-      maxWidth: 1180,
-      margin: '0 auto',
-    }}>
-      <div style={{
-        display: 'flex',
-        alignItems: 'flex-end',
-        justifyContent: 'space-between',
-        gap: 32,
-        marginBottom: 56,
-        flexWrap: 'wrap',
-      }}>
-        <div style={{ maxWidth: '32ch' }}>
+    <section id="work" style={{ padding: '80px 32px 120px', maxWidth: 1180, margin: '0 auto' }}>
+      <AnimateIn>
+        <div style={{ maxWidth: '46ch', marginBottom: 48 }}>
           <h2 className="serif" style={{
-            fontWeight: 400,
-            fontSize: 'clamp(32px, 4.2vw, 58px)',
+            fontWeight: 700,
+            fontSize: 'clamp(28px, 3.4vw, 46px)',
             lineHeight: 1.05,
             letterSpacing: '-0.025em',
+            marginBottom: 14,
           }}>
-            Recent <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
+            Real projects. Shipped and live.
           </h2>
+          <p style={{
+            fontSize: 16,
+            lineHeight: 1.6,
+            color: 'var(--mute)',
+            maxWidth: '46ch',
+          }}>
+            A collection of recent projects where clarity, strong design, and real results come together.
+          </p>
         </div>
-        <p className="section-subtext" style={{
-          fontSize: 14,
-          lineHeight: 1.55,
-          color: 'var(--mute)',
-          maxWidth: '32ch',
-          textAlign: 'right',
-        }}>
-          A couple of projects from the last little while. Happy to share more on request.
-        </p>
-      </div>
+      </AnimateIn>
 
-      <div className="work-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: 24,
-      }}>
-        {projects.map((p, i) => (
-          <AnimateIn key={p.slug} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'} className="proj-card-wrap">
-            <ProjectCard project={p} index={i} />
-          </AnimateIn>
-        ))}
-      </div>
+      <ProjectStack projects={projects} />
 
-      <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Link href="/work" className="cta-pill">
-          See more work
-        </Link>
-      </div>
-
-      <style>{`
-        .proj-card-wrap { height: 100%; }
-        @media (max-width: 880px) {
-          .work-grid { grid-template-columns: 1fr !important; }
-          .section-subtext { text-align: left !important; }
-        }
-      `}</style>
+      <AnimateIn>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 48 }}>
+          <Link href="/work" className="cta-pill secondary">
+            See all work
+          </Link>
+        </div>
+      </AnimateIn>
     </section>
   )
 }

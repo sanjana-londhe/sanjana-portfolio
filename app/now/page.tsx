@@ -27,8 +27,7 @@ export default function NowPage() {
         padding: '60px 32px 24px',
         maxWidth: 1180, margin: '0 auto',
       }}>
-        <h1 className="serif" style={{
-          fontWeight: 400,
+        <h1 className="serif" style={{ fontWeight: 700,
           fontSize: 'clamp(32px, 4.2vw, 58px)',
           lineHeight: 1.05,
           letterSpacing: '-0.025em',
@@ -104,6 +103,8 @@ export default function NowPage() {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           border: '1px solid var(--line)',
+          borderRadius: 12,
+          overflow: 'hidden',
           background: 'var(--canvas)',
         }}>
           <div className="now-feature-img" style={{
@@ -129,7 +130,7 @@ export default function NowPage() {
 
           <div style={{ padding: '48px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <h2 className="serif" style={{
-              fontWeight: 400,
+              fontWeight: 700,
               fontSize: 'clamp(26px, 3vw, 40px)',
               lineHeight: 1.15,
               letterSpacing: '-0.02em',
@@ -144,8 +145,8 @@ export default function NowPage() {
             }}>
               Always happy to chat about products, design, AI, or whatever you&rsquo;re building. If we&rsquo;re in the same city, let&rsquo;s grab coffee. Otherwise, a call works just fine.
             </p>
-            <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ marginTop: 28, display: 'inline-block', alignSelf: 'flex-start' }}>
-              Say hello
+            <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ marginTop: 28, alignSelf: 'flex-start' }}>
+              Get in touch
             </a>
           </div>
         </div>

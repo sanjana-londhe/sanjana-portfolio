@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Londhe — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:    #FBF6EE;
+    --cream-2:  #F3EBDC;
+    --ink:      #16140F;
+    --ink-2:    #211E17;
+    --paper:    #ffffff;
+    --orange:   #FF6B2C;
+    --orange-2: #E8551B;
+    --text-on-cream:    #16140F;
+    --mute-on-cream:    #6B6358;
+    --text-on-ink:      #F6F0E4;
+    --mute-on-ink:      #B8AEA0;
+    --border-light: rgba(22,20,15,.10);
+    --border-dark:  rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--text-on-cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .display{font-family:'Sora',sans-serif;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ── nav ── */
+  nav{position:sticky; top:0; z-index:50; background:rgba(251,246,238,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-light);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .logo{font-family:'Sora',sans-serif; font-weight:800; font-size:18px; letter-spacing:-0.01em;}
+  .logo .dot{color:var(--orange);}
+  .pill{
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:'Sora',sans-serif; font-weight:700; font-size:14.5px;
+    padding:13px 26px; border-radius:100px;
+    background:var(--orange); color:#fff;
+    transition:transform .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .pill:hover{background:var(--orange-2); transform:translateY(-2px);}
+  .pill-outline{background:transparent; color:var(--text-on-cream); border:1.5px solid var(--border-light);}
+  .pill-outline:hover{background:var(--ink); color:var(--text-on-ink); border-color:var(--ink);}
+  .pill-ghost-dark{background:transparent; color:var(--text-on-ink); border:1.5px solid var(--border-dark);}
+  .pill-ghost-dark:hover{background:var(--orange); border-color:var(--orange);}
+
+  /* ── wave divider ── */
+  .wave{display:block; width:100%; height:auto; margin-bottom:-1px;}
+
+  /* ── hero ── */
+  .hero{padding:96px 0 64px; text-align:center;}
+  .hero .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Sora',sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:.04em; color:var(--orange-2);
+    background:rgba(255,107,44,.1); padding:8px 18px; border-radius:100px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-weight:800; font-size:clamp(36px,6.4vw,76px); line-height:1.04;
+    letter-spacing:-0.02em; max-width:18ch; margin:0 auto 24px;
+  }
+  .hero h1 .accent{color:var(--orange);}
+  .hero p{font-size:clamp(16px,1.8vw,19px); color:var(--mute-on-cream); max-width:46ch; margin:0 auto 36px;}
+  .hero-ctas{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:64px;}
+
+  /* ── pillars (dark) ── */
+  .pillars{background:var(--ink); color:var(--text-on-ink); padding:88px 0 100px;}
+  .pillars h2{
+    text-align:center; font-weight:800; font-size:clamp(28px,4vw,42px);
+    letter-spacing:-0.015em; margin-bottom:56px;
+  }
+  .pillar-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .pillar-card{
+    background:var(--ink-2); border:1px solid var(--border-dark); border-radius:20px;
+    padding:36px 28px; text-align:center;
+  }
+  .pillar-card .icon-wrap{
+    width:64px; height:64px; margin:0 auto 24px; border-radius:50%;
+    background:rgba(255,107,44,.14);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pillar-card h3{font-weight:700; font-size:21px; margin-bottom:10px; letter-spacing:-0.005em;}
+  .pillar-card p{font-size:14.5px; color:var(--mute-on-ink); line-height:1.6;}
+
+  /* ── impact (cream) ── */
+  .impact{padding:96px 0 100px;}
+  .impact .eyebrow{
+    text-align:center; font-family:'Sora',sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--orange-2); margin-bottom:14px;
+  }
+  .impact h2{
+    text-align:center; font-weight:800; font-size:clamp(28px,4vw,42px);
+    letter-spacing:-0.015em; margin-bottom:56px;
+  }
+  .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .stat-card{
+    background:var(--paper); border:1px solid var(--border-light); border-radius:20px;
+    padding:40px 28px; text-align:center;
+    box-shadow:0 18px 36px -28px rgba(22,20,15,.25);
+  }
+  .stat-card .num{font-family:'Sora',sans-serif; font-weight:800; font-size:44px; color:var(--orange); letter-spacing:-0.02em; margin-bottom:10px;}
+  .stat-card .label{font-weight:600; font-size:15px; margin-bottom:6px;}
+  .stat-card .sub{font-size:13px; color:var(--mute-on-cream);}
+
+  /* ── worked with ── */
+  .worked{padding:0 0 96px;}
+  .worked .label{text-align:center; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute-on-cream); margin-bottom:28px; font-weight:600;}
+  .logo-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .logo-chip{
+    font-family:'Sora',sans-serif; font-weight:700; font-size:14.5px;
+    padding:12px 22px; border-radius:100px; border:1.5px dashed var(--border-light);
+    color:var(--mute-on-cream);
+  }
+
+  /* ── why (dark) ── */
+  .why{background:var(--ink); color:var(--text-on-ink); padding:96px 0;}
+  .why-head{text-align:center; margin-bottom:56px;}
+  .why-head h2{font-weight:800; font-size:clamp(28px,4vw,42px); letter-spacing:-0.015em; margin-bottom:14px;}
+  .why-head p{color:var(--mute-on-ink); font-size:16px;}
+  .why-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .why-item{
+    display:flex; gap:18px; align-items:flex-start;
+    background:var(--ink-2); border:1px solid var(--border-dark); border-radius:18px; padding:26px 24px;
+  }
+  .why-item .n{font-family:'Sora',sans-serif; font-weight:800; font-size:22px; color:var(--orange); flex-shrink:0;}
+  .why-item h4{font-weight:700; font-size:17px; margin-bottom:6px;}
+  .why-item p{font-size:14px; color:var(--mute-on-ink);}
+
+  /* ── about / crew ── */
+  .about{padding:100px 0;}
+  .about-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;}
+  .about-photo{
+    position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/5;
+    border:1px solid var(--border-light); background:var(--cream-2);
+  }
+  .about-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .about-copy .eyebrow{font-family:'Sora',sans-serif; font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-2); margin-bottom:16px;}
+  .about-copy h2{font-weight:800; font-size:clamp(28px,4vw,40px); letter-spacing:-0.015em; margin-bottom:20px;}
+  .about-copy p{color:var(--mute-on-cream); font-size:16px; margin-bottom:16px; max-width:52ch;}
+
+  /* ── contact (dark) ── */
+  .contact{background:var(--ink); color:var(--text-on-ink); padding:110px 0 90px; text-align:center;}
+  .contact h2{font-weight:800; font-size:clamp(30px,5vw,52px); letter-spacing:-0.02em; max-width:20ch; margin:0 auto 18px;}
+  .contact p{color:var(--mute-on-ink); font-size:17px; max-width:46ch; margin:0 auto 40px;}
+  .contact .hero-ctas{margin-bottom:0;}
+
+  footer{background:var(--ink); border-top:1px solid var(--border-dark); padding:28px 0 36px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  footer .logo{color:var(--text-on-ink);}
+  .foot-links{display:flex; gap:24px;}
+  .foot-links a{font-size:13px; color:var(--mute-on-ink); font-weight:500;}
+  .foot-links a:hover{color:var(--orange);}
+
+  @media (max-width:880px){
+    .pillar-grid, .stat-grid, .why-grid{grid-template-columns:1fr !important;}
+    .about-grid{grid-template-columns:1fr !important;}
+    .about-photo{max-width:320px; margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">sanjana<span class="dot">.</span></a>
+    <a href="#contact" class="pill">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">● Open to work</span>
+    <h1 class="display">Skip the boring deck. <span class="accent">Bring the build.</span></h1>
+    <p>Product Designer II at FutureAGI — 4+ years shaping AI, fintech, and consumer products that ship, not just slides that get applauded.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="pill">See the work</a>
+      <a href="#" class="pill pill-outline">View résumé</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C220,110 480,0 760,50 C1040,100 1260,10 1440,55 L1440,110 L0,110 Z" fill="#16140F"/>
+  </svg>
+</header>
+
+<section class="pillars" id="work">
+  <div class="wrap">
+    <h2 class="display">I design things that</h2>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="icon-wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#FF6B2C" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#FF6B2C" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Clarify</h3>
+        <p>Turns tangled flows into something a first-time user understands in one screen.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="icon-wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12h13M12 5l7 7-7 7" stroke="#FF6B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Ship</h3>
+        <p>Gets from sketch to production fast — real feedback beats another round of mocks.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="icon-wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0112 6.5 5.5 5.5 0 0121.5 12c-2.5 4.65-9.5 9-9.5 9z" stroke="#FF6B2C" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Stick</h3>
+        <p>Sweats the small details — the part people remember and come back for.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,70 C220,0 480,110 760,60 C1040,10 1260,100 1440,55 L1440,0 L0,0 Z" fill="#FBF6EE"/>
+  </svg>
+</section>
+
+<section class="impact">
+  <div class="wrap">
+    <div class="eyebrow">Sanjana Impact</div>
+    <h2 class="display">Numbers, not just opinions.</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">60–70%</div>
+        <div class="label">Less testing effort</div>
+        <div class="sub">Automated scenario generation for agent simulation.</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">2×</div>
+        <div class="label">Faster prompt iteration</div>
+        <div class="sub">A workbench that gave prompts a home, history, and diff.</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">96%</div>
+        <div class="label">Tax IQ flow completion</div>
+        <div class="sub">During FlyFin's highest-traffic tax season.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worked">
+  <div class="wrap">
+    <div class="label">Worked with</div>
+    <div class="logo-row">
+      <span class="logo-chip">FutureAGI</span>
+      <span class="logo-chip">FlyFin AI</span>
+      <span class="logo-chip">Rigi</span>
+      <span class="logo-chip">The Good Glamm Group</span>
+      <span class="logo-chip">10kdesigners</span>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="why-head">
+      <h2 class="display">Why work with me?</h2>
+      <p>Smart process. Strong execution. Zero fluff.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="n">01</span>
+        <div><h4>Ask better questions.</h4><p>Good design starts with understanding the problem.</p></div>
+      </div>
+      <div class="why-item">
+        <span class="n">02</span>
+        <div><h4>Learn by shipping.</h4><p>Real feedback over assumptions, every time.</p></div>
+      </div>
+      <div class="why-item">
+        <span class="n">03</span>
+        <div><h4>Make it easy to explain.</h4><p>If it's confusing to describe, it's confusing to use.</p></div>
+      </div>
+      <div class="why-item">
+        <span class="n">04</span>
+        <div><h4>Notice the small things.</h4><p>The details are usually what people remember.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="../public/images/about-hero.jpg" alt="Sanjana Londhe">
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">The designer behind the pixels</div>
+        <h2 class="display">Hi, I'm Sanjana.</h2>
+        <p>Product Designer II at FutureAGI, with 4+ years designing AI, fintech, and consumer products. Previously at FlyFin AI, Rigi, and The Good Glamm Group.</p>
+        <p>When I'm not pushing pixels, you'll find me doodling in a notebook, collecting random stickers, or convincing friends to spend a Sunday morning at Cubbon Park.</p>
+        <a href="mailto:sanjanalondhe81@gmail.com" class="pill" style="margin-top:8px; display:inline-flex;">Say hello</a>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C220,110 480,0 760,50 C1040,100 1260,10 1440,55 L1440,110 L0,110 Z" fill="#16140F"/>
+  </svg>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="display">Got a problem worth designing for? Let's talk.</h2>
+    <p>Your place, my place, or Zoom — happy to hear what you're building.</p>
+    <div class="hero-ctas">
+      <a href="mailto:sanjanalondhe81@gmail.com" class="pill">Let's get building</a>
+      <a href="https://www.linkedin.com/in/sanjanalondhe/" class="pill pill-ghost-dark">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo">sanjana<span class="dot">.</span></a>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+      <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+      <a href="https://github.com/sanjana-londhe">GitHub</a>
+      <a href="mailto:sanjanalondhe81@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

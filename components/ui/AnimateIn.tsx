@@ -1,7 +1,6 @@
 'use client'
 
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 type Direction = 'up' | 'left' | 'right'
 
@@ -21,18 +20,16 @@ const OFFSETS: Record<Direction, { x: number; y: number }> = {
 }
 
 export default function AnimateIn({ children, delay = 0, duration = 0.5, className, direction = 'up', style }: Props) {
-  const ref    = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const reduce = useReducedMotion()
   const offset = OFFSETS[direction]
 
   return (
     <motion.div
-      ref={ref}
       className={className}
       style={style}
-      initial={{ opacity: 0, x: reduce ? 0 : offset.x, y: reduce ? 0 : offset.y }}
-      animate={inView ? { opacity: 1, x: 0, y: 0 } : {}}
+      initial={reduce ? false : { opacity: 0, x: offset.x, y: offset.y }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -80px 0px' }}
       transition={{ duration: reduce ? 0 : duration, delay, ease: 'easeOut' }}
     >
       {children}

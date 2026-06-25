@@ -11,6 +11,8 @@ export type CaseStudy = {
     role: string
     timeline: string
     platform: string
+    previewImage?: string
+    previewImageAlt?: string
   }
   context: string
   process: Section[]
@@ -29,8 +31,10 @@ export type Project = {
   impact: string
   thumbnail: string
   thumbnailAlt: string
+  thumbnailVideo?: string
+  thumbnailVideoOverlay?: string
   tags: string[]
-  caseStudy: CaseStudy
+  caseStudy?: CaseStudy
 }
 
 export type Testimonial = {

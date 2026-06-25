@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display, Boldonse, Caveat, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono, Caveat } from 'next/font/google'
 import './globals.css'
 import SiteNav from '@/components/layout/SiteNav'
 import Footer from '@/components/layout/Footer'
@@ -11,31 +11,17 @@ const inter = Inter({
   display: 'swap',
 })
 
-const playfairDisplay = Playfair_Display({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-
-const boldonse = Boldonse({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-boldonse',
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 })
 
 const caveat = Caveat({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['600', '700'],
   variable: '--font-caveat',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains-mono',
   display: 'swap',
 })
 
@@ -50,7 +36,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontVars = [inter.variable, playfairDisplay.variable, boldonse.variable, caveat.variable, jetbrainsMono.variable].join(' ')
+  const fontVars = [inter.variable, jetbrainsMono.variable, caveat.variable].join(' ')
   return (
     <html lang="en" className={fontVars}>
       <body>

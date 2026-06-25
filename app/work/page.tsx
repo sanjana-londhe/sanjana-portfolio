@@ -1,11 +1,8 @@
 import type { Metadata } from 'next'
 import { projects } from '@/content/projects'
 import { oldWork } from '@/content/oldWork'
-import ProjectCard from '@/components/home/ProjectCard'
 import OldWorkCard from '@/components/home/OldWorkCard'
-import AnimateIn from '@/components/ui/AnimateIn'
-import WeekendBuilds from '@/components/home/WeekendBuilds'
-import { RulerTicks, Paperclip } from '@/components/ui/Stationery'
+import ProjectCard from '@/components/home/ProjectCard'
 import Mark from '@/components/ui/Mark'
 
 export const metadata: Metadata = {
@@ -16,48 +13,31 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <article>
-      <section style={{
-        position: 'relative',
-        padding: '60px 32px 24px',
-        maxWidth: 1180, margin: '0 auto',
-      }}>
-        <RulerTicks />
+      <div style={{ padding: '60px 32px 0', maxWidth: 1180, margin: '0 auto' }}>
         <h1 className="serif" style={{
-          fontWeight: 400,
-          fontSize: 'clamp(32px, 4.2vw, 58px)',
+          fontWeight: 700,
+          fontSize: 'clamp(28px, 3.4vw, 46px)',
           lineHeight: 1.05,
           letterSpacing: '-0.025em',
-          maxWidth: '22ch',
         }}>
-          Recent <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>work.</span></Mark>
+          Recent work.
         </h1>
-        <p style={{
-          marginTop: 24,
-          fontSize: 17, lineHeight: 1.6,
-          color: 'var(--mute)',
-          maxWidth: '52ch',
-        }}>
-          A collection of case studies from the last little while. Happy to share more on request.
-        </p>
-      </section>
+      </div>
 
-      <section style={{
-        padding: '40px 32px 80px',
-        maxWidth: 1180, margin: '0 auto',
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 24,
+        maxWidth: 1180,
+        margin: '0 auto',
+        padding: '40px 32px 24px',
       }}>
-        <div className="work-grid" style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 24,
-        }}>
-          {projects.map((p, i) => (
-            <AnimateIn key={p.slug} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'} className="proj-card-wrap" style={{ position: 'relative' }}>
-              {i === 0 && <Paperclip rotate={-10} size={48} top={-22} left={28} />}
-              <ProjectCard project={p} index={i} />
-            </AnimateIn>
-          ))}
-        </div>
-      </section>
+        {projects.map((p, i) => (
+          <div key={p.slug} className="work-card-wrap">
+            <ProjectCard project={p} index={i} />
+          </div>
+        ))}
+      </div>
 
       <section style={{
         padding: '40px 32px 80px',
@@ -73,8 +53,8 @@ export default function WorkPage() {
         }}>
           <div style={{ maxWidth: '34ch' }}>
             <h2 className="serif" style={{
-              fontWeight: 400,
-              fontSize: 'clamp(32px, 4.2vw, 58px)',
+              fontWeight: 700,
+              fontSize: 'clamp(28px, 3.4vw, 46px)',
               lineHeight: 1.05,
               letterSpacing: '-0.025em',
             }}>
@@ -98,21 +78,19 @@ export default function WorkPage() {
           gap: 24,
         }}>
           {oldWork.map((item, i) => (
-            <AnimateIn key={item.title + i} delay={i * 0.08} direction={i % 2 === 0 ? 'left' : 'right'}>
-              <OldWorkCard item={item} />
-            </AnimateIn>
+            <OldWorkCard key={item.title + i} item={item} />
           ))}
         </div>
       </section>
 
-      <WeekendBuilds heading="Experimenting with" highlight="AI." subtext="Smaller builds and experiments." />
-
       <style>{`
-        .proj-card-wrap { height: 100%; }
+        .work-card-wrap { height: 460px; }
         @media (max-width: 880px) {
-          .work-grid { grid-template-columns: 1fr !important; }
           .old-work-grid { grid-template-columns: 1fr !important; }
           .section-subtext { text-align: left !important; }
+        }
+        @media (max-width: 760px) {
+          .work-card-wrap { height: auto; }
         }
       `}</style>
     </article>

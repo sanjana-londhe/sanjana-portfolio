@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { projects } from '@/content/projects'
@@ -6,13 +7,13 @@ import { projects } from '@/content/projects'
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  return projects.map(p => ({ slug: p.slug }))
+  return projects.filter(p => p.caseStudy).map(p => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = projects.find(p => p.slug === slug)
-  if (!project) return {}
+  if (!project || !project.caseStudy) return {}
   return {
     title: `${project.title} — Sanjana Londhe`,
     description: project.caseStudy.hero.summary,
@@ -28,7 +29,7 @@ const HERO_GRADIENTS = [
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params
   const project = projects.find(p => p.slug === slug)
-  if (!project) notFound()
+  if (!project || !project.caseStudy) notFound()
 
   const cs = project.caseStudy
   const next = cs.next ? projects.find(p => p.slug === cs.next) : null
@@ -62,11 +63,10 @@ export default async function CaseStudyPage({ params }: Props) {
           position: 'relative',
           background: 'linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 100%)',
           border: '1px solid var(--line-2)',
-          borderRadius: 2,
+          borderRadius: 12,
           padding: '60px 64px 64px',
           minHeight: 480,
-          boxShadow:
-            '0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(255,255,255,.5) inset, 0 20px 50px -28px rgba(20,20,15,.18)',
+          boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
           display: 'grid',
           gridTemplateColumns: '1.3fr 1fr',
           gap: 48,
@@ -88,8 +88,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <div>
             <div className="eyebrow" style={{ marginBottom: 18 }}>◆ Case study · {project.impact}</div>
-            <h1 className="serif" style={{
-              fontWeight: 400,
+            <h1 className="serif" style={{ fontWeight: 700,
               fontSize: 'clamp(44px, 6.5vw, 84px)',
               lineHeight: 1.0,
               letterSpacing: '-0.025em',
@@ -142,26 +141,38 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <div style={{
             aspectRatio: '4 / 5',
-            background: gradient,
+            background: cs.hero.previewImage ? 'var(--canvas-2)' : gradient,
             position: 'relative',
             display: 'grid',
             placeItems: 'center',
-            borderRadius: 2,
+            borderRadius: 8,
             border: '1px solid var(--line-2)',
             overflow: 'hidden',
           }}>
-            <span className="serif" style={{
-              fontSize: 260, lineHeight: 0.85,
-              fontStyle: 'normal',
-              color: 'rgba(20,20,15,.7)',
-            }}>{initial}</span>
-            <div style={{ position: 'absolute', top: 16, left: 16, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {cs.hero.previewImage ? (
+              <Image
+                src={cs.hero.previewImage}
+                alt={cs.hero.previewImageAlt || `${project.title} preview`}
+                fill
+                style={{ objectFit: 'cover' }}
+                sizes="(max-width: 880px) 100vw, 40vw"
+                priority
+              />
+            ) : (
+              <span className="serif" style={{
+                fontSize: 260, lineHeight: 0.85,
+                fontStyle: 'normal',
+                color: 'rgba(20,20,15,.7)',
+              }}>{initial}</span>
+            )}
+            <div style={{ position: 'absolute', top: 16, left: 16, display: 'flex', gap: 6, flexWrap: 'wrap', zIndex: 1 }}>
               {project.tags.map(tag => (
                 <span key={tag} className="mono" style={{
                   fontSize: 10,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   padding: '4px 10px',
+                  borderRadius: 9999,
                   background: 'rgba(20,20,15,.85)',
                   color: 'var(--paper)',
                 }}>{tag}</span>
@@ -208,7 +219,6 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
               <div>
                 <h3 className="serif" style={{
-                  fontWeight: 400,
                   fontSize: 24,
                   lineHeight: 1.2,
                   letterSpacing: '-0.015em',
@@ -225,6 +235,25 @@ export default async function CaseStudyPage({ params }: Props) {
                 }}>
                   {step.body}
                 </p>
+                {step.image && (
+                  <div style={{
+                    position: 'relative',
+                    marginTop: 20,
+                    aspectRatio: '16 / 10',
+                    maxWidth: 640,
+                    borderRadius: 8,
+                    border: '1px solid var(--line-2)',
+                    overflow: 'hidden',
+                  }}>
+                    <Image
+                      src={step.image}
+                      alt={step.imageAlt || step.heading || `${project.title} process image`}
+                      fill
+                      style={{ objectFit: 'cover' }}
+                      sizes="(max-width: 880px) 100vw, 640px"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           ))}
@@ -236,7 +265,6 @@ export default async function CaseStudyPage({ params }: Props) {
           <div key={i} style={{ marginBottom: 24 }}>
             {s.heading && (
               <h3 className="serif" style={{
-                fontWeight: 400,
                 fontSize: 22,
                 lineHeight: 1.2,
                 letterSpacing: '-0.015em',
@@ -250,6 +278,25 @@ export default async function CaseStudyPage({ params }: Props) {
               color: 'var(--ink-2)',
               maxWidth: '64ch',
             }}>{s.body}</p>
+            {s.image && (
+              <div style={{
+                position: 'relative',
+                marginTop: 20,
+                aspectRatio: '16 / 10',
+                maxWidth: 800,
+                borderRadius: 8,
+                border: '1px solid var(--line-2)',
+                overflow: 'hidden',
+              }}>
+                <Image
+                  src={s.image}
+                  alt={s.imageAlt || s.heading || `${project.title} solution image`}
+                  fill
+                  style={{ objectFit: 'cover' }}
+                  sizes="(max-width: 880px) 100vw, 800px"
+                />
+              </div>
+            )}
           </div>
         ))}
       </Section>
@@ -378,7 +425,6 @@ function Section({
     }}>
       <div className="eyebrow" style={{ marginBottom: 14 }}>{eyebrow}</div>
       <h2 className="serif" style={{
-        fontWeight: 400,
         fontSize: 'clamp(36px, 4.5vw, 60px)',
         lineHeight: 1.02,
         letterSpacing: '-0.025em',

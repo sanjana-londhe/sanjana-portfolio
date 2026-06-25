@@ -19,4 +19,10 @@ export const testimonials: Testimonial[] = [
     title: 'Product Manager',
     company: 'FutureAGI',
   },
+  {
+    quote: 'Sanjana is an exceptional product designer with a keen eye for detail. Her expertise in research not only enriches her designs but also elevates the entire team\'s output. Working with her is a joy; her positive and jolly demeanor creates a fantastic collaborative atmosphere. A true asset to any creative project.',
+    name: 'Shreyansh Sharma',
+    title: 'Product Designer',
+    company: 'The Good Glamm Group',
+  },
 ]

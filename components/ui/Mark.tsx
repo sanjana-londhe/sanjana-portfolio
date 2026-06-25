@@ -1,14 +1,12 @@
-export default function Mark({ children, color, rotate = -1 }: { children: React.ReactNode; color: string; rotate?: number }) {
-  return (
-    <span style={{
-      display: 'inline-block',
-      background: color,
-      padding: '1px 10px',
-      borderRadius: 3,
-      transform: `rotate(${rotate}deg)`,
-      boxShadow: '0 1px 0 rgba(255,255,255,.6) inset',
-    }}>
-      {children}
-    </span>
-  )
+import { cloneElement, isValidElement } from 'react'
+
+export default function Mark({ children }: { children: React.ReactNode; color?: string; rotate?: number }) {
+  let content = children
+  if (isValidElement(content)) {
+    const props = content.props as { style?: React.CSSProperties }
+    if (props.style?.color) {
+      content = cloneElement(content, { style: { ...props.style, color: undefined } } as object)
+    }
+  }
+  return <>{content}</>
 }

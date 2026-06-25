@@ -1,545 +1,419 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sanjana Londhe — Product Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --bg:#ffffff;
-    --ink:#040406;       /* near-black */
-    --gray-12:#1C1D22;   /* dark panel */
-    --gray-20:#2E3038;
-    --gray-40:#5C5F6B;
-    --gray-60:#8B8F9A;
-    --gray-80:#D9D9DD;
-    --gray-90:#E8E8EC;
-    --gray-94:#EFEFF2;
-    --gray-98:#F7F7F8;
-    --accent:#726AFF;
-    --accent-soft:#F0F0FF;
-    --hi:#DCE3FE;        /* highlight blue */
-    --blue-card-a:#ADBFFF;
-    --blue-card-b:#536AF7;
-    --green-card-a:#DEFF73;
-    --green-card-b:#00DE94;
-    --pink-card-a:#FFCBEF;
-    --pink-card-b:#FF3794;
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #17130F;
+    --ink-2: #4A433B;
+    --mute: #8C8377;
+    --mute-2: #B7AEA0;
+    --line: #E7E0D4;
+    --line-2: #D8CEBE;
+    --paper: #FFFFFF;
+    --cream: #FAF7F1;
+    --cream-2: #F2EDE2;
+    --orange: #FA500F;
+    --orange-dark: #C4001D;
+    --nav-h: 48px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
-  a{color:inherit;text-decoration:none}
-  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-  .heading{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
 
-  /* ── Nav ───────────────────────────────────── */
-  .nav-wrap{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
-  .nav{max-width:1240px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:24px}
-  .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
-  .logo .mark{width:18px;height:18px;border-radius:4px;background:var(--ink);position:relative}
-  .logo .mark::after{content:"";position:absolute;inset:4px;border-radius:2px;background:var(--accent)}
-  .nav ul{list-style:none;display:flex;gap:2px}
-  .nav ul a{display:inline-flex;align-items:center;padding:8px 12px;border-radius:6px;font-size:14px;font-weight:500;color:var(--ink);transition:background .15s}
-  .nav ul a:hover{background:var(--gray-94)}
-  .nav .spacer{flex:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
-  .btn.ghost{color:var(--ink);background:transparent}
-  .btn.ghost:hover{color:var(--gray-40)}
-  .btn.outline{color:var(--ink);background:var(--bg);border-color:var(--gray-80)}
-  .btn.outline:hover{border-color:var(--gray-20);background:rgba(46,48,56,.04)}
-  .btn.primary{background:var(--ink);color:#fff}
-  .btn.primary:hover{background:var(--gray-20)}
-  .btn.lg{height:44px;padding:0 20px;font-size:15px}
+  html { scroll-behavior: smooth; }
 
-  /* ── Eyebrow ───────────────────────────────── */
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-20);font-weight:500}
-  .eyebrow svg{width:13px;height:12px;flex-shrink:0}
-
-  /* ── Layout ───────────────────────────────── */
-  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-  section{position:relative}
-
-  /* ── Hero ─────────────────────────────────── */
-  .hero{padding:56px 0 32px;border-bottom:1px solid var(--gray-90)}
-  .hero-grid{display:flex;flex-direction:column;gap:24px}
-  .pill-new{display:inline-flex;align-items:center;gap:0;background:var(--accent-soft);border-radius:999px;padding:4px 10px 4px 4px;font-size:14px;font-weight:500;letter-spacing:-.01em;align-self:flex-start;color:var(--gray-20)}
-  .pill-new .tag{background:var(--accent);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500;margin-right:8px;letter-spacing:0}
-  .pill-new .arrow{margin-left:8px;display:inline-flex;align-items:center;color:var(--gray-40);transition:color .2s}
-  .pill-new:hover .arrow{color:var(--accent)}
-  .hero h1{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(40px,5.6vw,72px);line-height:1.05;color:var(--ink);max-width:14ch;margin-top:8px}
-  .hero p.lead{margin-top:8px;font-size:17px;color:var(--gray-20);max-width:60ch;line-height:1.55}
-  .hero .cta-row{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
-
-  /* Sky-gradient mood image */
-  .mood{margin-top:40px;aspect-ratio:1536/576;border-radius:0;overflow:hidden;position:relative;background:
-    radial-gradient(80% 100% at 50% 0%,
-      #F6EEF5 0%,
-      #F7EDEB 49.91%,
-      #F8E7C6 75.6%,
-      #91BFFB 100%);
-    box-shadow:inset 0 -50px 50px 0 #3083ED;
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.5;
   }
-  .mood::after{content:"";position:absolute;inset:0;background:
-    radial-gradient(ellipse 30% 50% at 20% 30%, rgba(255,255,255,.55), transparent 70%),
-    radial-gradient(ellipse 28% 55% at 78% 38%, rgba(255,255,255,.45), transparent 70%);
-    mix-blend-mode:screen;
+
+  .serif { font-family: 'Crimson Pro', Georgia, serif; }
+  .mono  { font-family: 'Fragment Mono', ui-monospace, monospace; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── NAV ── Mistral-inspired: flush h-12 row, divided, sharp, flat fill ── */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250,247,241,.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .mood .mood-label{position:absolute;top:18px;left:22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(20,20,30,.55)}
-
-  /* Trust strip */
-  .trust{padding:28px 0 4px;border-bottom:1px solid var(--gray-90)}
-  .trust .row{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:center;color:var(--gray-40)}
-  .trust .row span{font-weight:600;letter-spacing:.02em;font-size:15px;opacity:.7;filter:saturate(0)}
-
-  /* ── Section: GPU-style feature header ───── */
-  .feat-1{padding:80px 0 48px}
-  .feat-1 .head{display:flex;flex-direction:column;gap:18px;max-width:760px}
-  .feat-1 h2{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(30px,4vw,52px);line-height:1.08}
-  .feat-1 .meta{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;flex-wrap:wrap}
-  .feat-1 .desc{color:var(--gray-20);font-size:16px;max-width:48ch;line-height:1.6}
-  .feat-1 .desc a{color:var(--ink);font-weight:500;border-bottom:1px solid var(--gray-80);transition:color .2s,border-color .2s}
-  .feat-1 .desc a:hover{color:var(--accent);border-color:var(--accent)}
-  .feat-1 .preview{margin-top:48px;aspect-ratio:16/9.7;background:linear-gradient(180deg,#F6F6F6,#EDEDEF);border:1px solid var(--gray-90);border-radius:0;overflow:hidden;position:relative}
-  .feat-1 .preview::before{
-    content:"";position:absolute;inset:0;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.4) 100%),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.04) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 24px);
+  .nav-row {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
   }
-  .feat-1 .preview-content{position:absolute;inset:32px;display:grid;grid-template-rows:auto 1fr;gap:14px}
-  .preview-toolbar{display:flex;align-items:center;gap:10px}
-  .preview-toolbar .dot{width:9px;height:9px;border-radius:50%;background:#D9D9DD}
-  .preview-toolbar .tab{margin-left:8px;padding:5px 10px;background:#fff;border:1px solid var(--gray-80);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gray-20);border-radius:4px}
-  .flame{display:flex;flex-direction:column;gap:6px;align-content:start}
-  .flame-row{display:grid;grid-template-columns:160px 1fr 80px;gap:14px;align-items:center}
-  .flame-row .k{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gray-40)}
-  .flame-row .bar{height:22px;border-radius:2px;position:relative;overflow:hidden;background:rgba(0,0,0,.04)}
-  .flame-row .bar .fill{position:absolute;inset:0;border-radius:2px}
-  .flame-row .v{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);text-align:right;font-weight:500}
-
-  /* feature pills row */
-  .feat-1 .pills{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}
-  .feat-1 .pills span{font-weight:600;letter-spacing:-.01em;color:var(--gray-20);font-size:15px}
-
-  /* ── 3 KPI grid (after preview) ──────────── */
-  .kpi{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
-  .kpi .item{display:flex;flex-direction:column;gap:18px}
-  .kpi .ico{width:56px;height:56px;border-radius:0;background:var(--gray-98);border:1px solid var(--gray-90);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:18px;color:var(--ink)}
-  .kpi h3{font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
-  .kpi p{color:var(--gray-40);font-size:15px;line-height:1.55}
-  .kpi .strap{margin-top:60px;font-size:21px;font-weight:500;letter-spacing:-.01em;max-width:60ch;color:var(--ink);line-height:1.4}
-
-  /* ── Section: project cards (AI-Integration style) ── */
-  .cards-sec{padding:80px 0}
-  .cards-sec .head{max-width:980px;padding-left:0;display:flex;flex-direction:column;gap:18px}
-  .cards-sec h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.05;letter-spacing:-.02em}
-  .cards-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .pcard{position:relative;aspect-ratio:491/568;background:#F6F6F6;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);transition:transform .25s}
-  .pcard:hover{transform:translateY(-2px)}
-  .pcard .corner{position:absolute;top:0;right:0;width:24px;height:24px;z-index:2}
-  .pcard.c1 .corner{background:linear-gradient(135deg,var(--blue-card-a) 0%,var(--blue-card-b) 100%)}
-  .pcard.c2 .corner{background:linear-gradient(133deg,var(--green-card-a) 0%,var(--green-card-b) 148%)}
-  .pcard.c3 .corner{background:linear-gradient(135deg,var(--pink-card-a) 0%,var(--pink-card-b) 100%)}
-  .pcard .top{padding:28px 28px 0;position:relative;z-index:1}
-  .pcard h3{font-size:22px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
-  .pcard .copy{margin-top:10px;color:var(--gray-20);font-size:15.5px;line-height:1.5}
-  .pcard .visual{position:absolute;bottom:0;left:0;right:0;height:55%;display:grid;place-items:center;padding:24px}
-  .pcard .viz-mock{width:100%;height:100%;border-radius:6px;background:#fff;border:1px solid var(--gray-90);box-shadow:0 24px 50px -28px rgba(0,0,0,.25);position:relative;overflow:hidden}
-  .pcard .viz-mock .vh{padding:10px 12px;border-bottom:1px solid var(--gray-90);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gray-40)}
-  .pcard .viz-mock .vb{padding:14px;display:flex;flex-direction:column;gap:7px}
-  .pcard .viz-mock .vb .row{display:grid;grid-template-columns:60px 1fr 36px;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray-40)}
-  .pcard .viz-mock .vb .b{height:10px;border-radius:2px}
-  .pcard.c1 .viz-mock .vb .b.x1{width:90%;background:linear-gradient(90deg,var(--blue-card-a),var(--blue-card-b))}
-  .pcard.c1 .viz-mock .vb .b.x2{width:62%;background:linear-gradient(90deg,var(--blue-card-a),var(--blue-card-b))}
-  .pcard.c1 .viz-mock .vb .b.x3{width:38%;background:linear-gradient(90deg,var(--blue-card-a),var(--blue-card-b))}
-  .pcard.c2 .viz-mock .vb .b.x1{width:88%;background:linear-gradient(90deg,var(--green-card-a),var(--green-card-b))}
-  .pcard.c2 .viz-mock .vb .b.x2{width:54%;background:linear-gradient(90deg,var(--green-card-a),var(--green-card-b))}
-  .pcard.c2 .viz-mock .vb .b.x3{width:30%;background:linear-gradient(90deg,var(--green-card-a),var(--green-card-b))}
-  .pcard.c3 .viz-mock .vb .b.x1{width:76%;background:linear-gradient(90deg,var(--pink-card-a),var(--pink-card-b))}
-  .pcard.c3 .viz-mock .vb .b.x2{width:48%;background:linear-gradient(90deg,var(--pink-card-a),var(--pink-card-b))}
-  .pcard.c3 .viz-mock .vb .b.x3{width:24%;background:linear-gradient(90deg,var(--pink-card-a),var(--pink-card-b))}
-
-  .cards-sec .divider{margin-top:48px;height:1px;background:var(--gray-80)}
-  .cards-sec .uses{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .cards-sec .uses p{font-size:18px;font-weight:500;color:var(--ink);max-width:36ch}
-  .uses .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .uses .chips span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gray-80);background:rgba(244,244,245,.5);padding:8px 14px;font-weight:500;font-size:14px;color:var(--ink)}
-  .uses .chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
-
-  /* ── Single-command (dark pill) ──────────── */
-  .install{padding:80px 0;text-align:center}
-  .install .lock{max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:48px}
-  .install h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:14ch;color:var(--ink)}
-  .term{width:100%;max-width:640px;background:var(--gray-12);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:0}
-  .term code{font-family:'JetBrains Mono',monospace;color:#F9FAFB;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .term button{background:transparent;border:1px solid #2E3038;color:#C7C9D1;padding:7px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-  .term button:hover{border-color:#C7C9D1;background:#2A2B31}
-
-  /* sky-strip with floating tags */
-  .sky{position:relative;padding:96px 0 140px;overflow:hidden;background:
-    radial-gradient(70% 100% at 50% 0%, #F6EEF5 0%, #F7EDEB 49.91%, #F8E7C6 75.6%, #91BFFB 100%);
-    box-shadow:inset 0 -50px 50px 0 #3083ED;
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 20px;
+    border-right: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    flex-shrink: 0;
   }
-  .sky::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--gray-90)}
-  .sky .copy{max-width:830px;margin:0 auto;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
-  .tag-pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 10px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:var(--gray-20);background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.2) 100%);box-shadow:0 10px 20px 0 rgba(0,0,0,.08);translate:0 2px;letter-spacing:0}
-  .tag-pill .b{width:18px;height:18px;border-radius:4px;background:var(--ink)}
-
-  /* ── Testimonials ───────────────────────── */
-  .testi{padding:96px 0}
-  .testi h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,3.6vw,48px);line-height:1.1;letter-spacing:-.02em;max-width:24ch;margin-top:18px}
-  .testi h2 .muted{color:var(--gray-60)}
-  .testi .grid{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
-  .quote{border-left:1px solid var(--gray-90);padding-left:24px;display:flex;flex-direction:column;gap:20px}
-  .avi{display:flex}
-  .avi .a{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:var(--gray-94);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--gray-40)}
-  .avi .a + .a{margin-left:-10px}
-  .quote p{font-size:15.5px;color:var(--ink);line-height:1.5}
-  .quote p mark{background:var(--hi);color:inherit;padding:0 2px}
-  .quote .who{display:flex;flex-direction:column;gap:3px}
-  .quote .who b{font-size:14px;font-weight:600;color:var(--ink)}
-  .quote .who span{font-size:13px;color:var(--gray-60)}
-
-  /* ── Final CTA ──────────────────────────── */
-  .final{position:relative;padding:88px 0;background:
-      radial-gradient(80% 100% at 50% 100%, #F6EEF5 0%, #F7EDEB 49.91%, #F8E7C6 75.6%, #91BFFB 100%);
-      box-shadow:inset 0 50px 50px 0 #3083ED;
-      overflow:hidden;border-top:1px solid var(--gray-90)
+  .nav-links { display: flex; align-items: stretch; }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 18px;
+    border-right: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    transition: color .15s ease, background .15s ease;
   }
-  .final h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;color:var(--ink)}
-  .final .row{margin-top:80px;display:flex;gap:10px;flex-wrap:wrap}
-
-  /* ── Footer (black) ─────────────────────── */
-  footer{background:#000;color:#8B8F9A;padding:48px 0 56px}
-  footer .ftop{display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
-  footer .brand-block{max-width:280px;display:flex;flex-direction:column;gap:18px}
-  footer .brand-block .logo{color:#fff}
-  footer .brand-block .logo .mark{background:#fff}
-  footer .brand-block .logo .mark::after{background:var(--accent)}
-  footer .brand-block p{font-size:13.5px;color:#A4A8B4;line-height:1.55}
-  footer .brand-block small{color:#5C5F6B;font-size:13px}
-  footer nav{display:grid;grid-template-columns:repeat(4,minmax(120px,160px));gap:32px}
-  footer nav h4{color:#fff;font-size:14px;font-weight:500;margin-bottom:14px;letter-spacing:-.01em}
-  footer nav ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-  footer nav ul a{color:#8B8F9A;font-size:14px;transition:color .15s}
-  footer nav ul a:hover{color:#fff}
-
-  @media (max-width:880px){
-    .nav ul{display:none}
-    .kpi{grid-template-columns:1fr;gap:36px}
-    .cards-grid{grid-template-columns:1fr}
-    .testi .grid{grid-template-columns:1fr 1fr;gap:36px}
-    footer nav{grid-template-columns:repeat(2,1fr)}
-    section{padding-left:0;padding-right:0}
-    .feat-1{padding:56px 0}
-    .install,.testi,.cards-sec{padding:64px 0}
-    .sky{padding:72px 0 96px}
-    .final{padding:64px 0}
-    .flame-row{grid-template-columns:100px 1fr 56px}
+  .nav-links a:hover { color: var(--ink); background: var(--cream-2); }
+  .nav-spacer { flex: 1; }
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 20px;
+    border-left: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: var(--orange);
+    color: #fff;
+    flex-shrink: 0;
+    transition: background .15s ease;
   }
-  @media (max-width:560px){
-    .testi .grid{grid-template-columns:1fr}
+  .nav-cta:hover { background: var(--orange-dark); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border: 1px solid var(--orange);
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: scale(1.02); }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
+
+  /* ── HERO ── Sneha-inspired: airy, editorial, oversized serif, understated ── */
+  .hero {
+    padding: 110px 0 90px;
+  }
+  .hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero .eyebrow::before { content: '◆'; font-size: 9px; }
+  .hero h1 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 500;
+    font-size: clamp(42px, 7vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .hero p.lede {
+    margin-top: 32px;
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+  .hero .actions {
+    margin-top: 44px;
+    display: flex;
+    gap: 14px;
+  }
+
+  /* ── divider rule ── */
+  .rule { border-top: 1px solid var(--line); }
+
+  /* ── LOGO STRIP ── */
+  .logos {
+    padding: 36px 0;
+  }
+  .logos .label {
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 22px;
+  }
+  .logo-row {
+    display: flex;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .logo-cell {
+    flex: 1;
+    background: var(--paper);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    color: var(--mute-2);
+  }
+
+  /* ── WORK ── divided rows, mono numerals, sharp corners ── */
+  .work { padding: 90px 0; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -0.02em;
+  }
+  .section-head h2 em { font-style: italic; color: var(--orange); }
+  .section-head p {
+    font-size: 13.5px;
+    color: var(--mute);
+    max-width: 30ch;
+    text-align: right;
+  }
+
+  .work-list { border-top: 1px solid var(--line); }
+  .work-row {
+    display: grid;
+    grid-template-columns: 60px 1.4fr 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .2s ease;
+  }
+  .work-row:hover { background: var(--cream-2); }
+  .work-num { font-family: 'Fragment Mono', monospace; font-size: 11px; color: var(--mute-2); }
+  .work-title { font-family: 'Crimson Pro', serif; font-size: 24px; font-weight: 500; }
+  .work-tag { font-family: 'Fragment Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+  .work-arrow { font-size: 18px; color: var(--mute); transition: transform .2s ease, color .2s ease; }
+  .work-row:hover .work-arrow { transform: translateX(4px); color: var(--orange); }
+
+  /* ── QUOTE / TESTIMONIAL — Sneha-style minimal text block ── */
+  .quote-block {
+    padding: 100px 0;
+    background: var(--cream-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .quote-block .wrap { max-width: 800px; text-align: center; }
+  .quote-block p {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .quote-block .who {
+    margin-top: 28px;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band { padding: 110px 0; text-align: center; }
+  .cta-band h2 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: -0.02em;
+  }
+  .cta-band h2 em { font-style: italic; color: var(--orange); }
+  .cta-band .actions {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* ── FOOTER ── flush, mono, divided ── */
+  footer { border-top: 1px solid var(--line); }
+  .foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 0;
+  }
+  .foot-links { display: flex; gap: 0; }
+  .foot-links a {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding: 0 16px;
+    border-left: 1px solid var(--line);
+  }
+  .foot-links a:first-child { border-left: none; padding-left: 0; }
+  .foot-links a:hover { color: var(--orange); }
+  .foot-copy {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11px;
+    color: var(--mute-2);
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .work-row { grid-template-columns: 40px 1fr auto; }
+    .work-tag { display: none; }
+    .section-head p { text-align: left; }
+    .logo-row { flex-wrap: wrap; }
+    .logo-cell { flex: 1 1 45%; }
   }
 </style>
 </head>
 <body>
 
-<div class="nav-wrap">
-  <nav class="nav">
-    <a class="logo" href="#"><span class="mark"></span> Sanjana Londhe</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#writing">Writing</a></li>
-    </ul>
-    <div class="spacer"></div>
-    <a class="btn ghost" href="#">Resume</a>
-    <a class="btn outline" href="#">Read.cv</a>
-    <a class="btn primary" href="#contact">Get in touch</a>
-  </nav>
-</div>
-
-<section class="hero">
-  <div class="wrap hero-grid">
-    <a class="pill-new" href="#">
-      <span class="tag">New</span>
-      <span>Now leading design at a stealth fintech</span>
-      <span class="arrow">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6.5 2.708 10.292 6.5 6.5 10.292M2.708 6.5h7.584"/></svg>
-      </span>
-    </a>
-
-    <h1 class="heading">Design that ships and moves the metric that matters.</h1>
-    <p class="lead">I'm Sanjana — a product designer working across B2B SaaS, fintech, and infra tooling. I take ambiguous briefs and turn them into measurable, shipped outcomes.</p>
-
-    <div class="cta-row">
-      <a class="btn primary lg" href="#work">View selected work</a>
-      <a class="btn outline lg" href="#contact">Book a 20-min call</a>
+  <header class="nav">
+    <div class="nav-row">
+      <a href="#" class="nav-logo">Sanjana Londhe</a>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#now">Now</a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <a href="#contact" class="nav-cta">Get in touch</a>
     </div>
+  </header>
 
-    <div class="mood" aria-hidden="true">
-      <div class="mood-label">// Bombay → remote · open to senior IC + design lead roles</div>
-    </div>
-  </div>
-</section>
-
-<section class="trust">
-  <div class="wrap">
-    <div class="row">
-      <span>STRIPE</span><span>RAZORPAY</span><span>FIGMA</span><span>NOTION</span><span>LINEAR</span><span>VERCEL</span><span>POSTHOG</span>
-    </div>
-  </div>
-</section>
-
-<section class="feat-1">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">
-        <svg viewBox="0 0 13 12" fill="none"><path d="M2 6h9M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Impact profile
-      </span>
-      <div class="meta">
-        <h2 class="heading">Deep, continuous visibility into shipped work and what it moved.</h2>
-        <p class="desc">I instrument every project against one primary metric before it ships, then stay through the rollout to read the result. <a href="#work">See the case studies →</a></p>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Product designer · Bangalore</div>
+      <h1>Designing the quiet <em>structure</em> behind AI products.</h1>
+      <p class="lede">
+        I’m Sanjana — a product designer with 4.5+ years building AI, fintech, and consumer products.
+        Currently shaping evaluation and workflow tools at FutureAGI.
+      </p>
+      <div class="actions">
+        <a href="#work" class="btn btn-primary">See my work</a>
+        <a href="#" class="btn btn-secondary">View résumé</a>
       </div>
     </div>
+  </section>
 
-    <div class="preview" aria-hidden="true">
-      <div class="preview-content">
-        <div class="preview-toolbar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="tab">impact-profile.svg</span>
-        </div>
-        <div class="flame">
-          <div class="flame-row"><span class="k">onboarding</span><span class="bar"><span class="fill" style="background:linear-gradient(90deg,#ADBFFF,#536AF7);width:92%"></span></span><span class="v">+34% CR</span></div>
-          <div class="flame-row"><span class="k">design-system</span><span class="bar"><span class="fill" style="background:linear-gradient(90deg,#DEFF73,#00DE94);width:78%"></span></span><span class="v">2M users</span></div>
-          <div class="flame-row"><span class="k">checkout</span><span class="bar"><span class="fill" style="background:linear-gradient(90deg,#FFCBEF,#FF3794);width:64%"></span></span><span class="v">−18% drop</span></div>
-          <div class="flame-row"><span class="k">notifications</span><span class="bar"><span class="fill" style="background:linear-gradient(90deg,#FBE08A,#F59E0B);width:48%"></span></span><span class="v">+22% open</span></div>
-          <div class="flame-row"><span class="k">settings/IA</span><span class="bar"><span class="fill" style="background:linear-gradient(90deg,#B8E1C2,#22C55E);width:30%"></span></span><span class="v">−47% tix</span></div>
-        </div>
+  <section class="logos rule">
+    <div class="wrap">
+      <div class="label">Worked at</div>
+      <div class="logo-row">
+        <div class="logo-cell">FutureAGI</div>
+        <div class="logo-cell">FlyFin AI</div>
+        <div class="logo-cell">Rigi</div>
+        <div class="logo-cell">Good Glamm</div>
       </div>
     </div>
+  </section>
 
-    <h3 style="margin-top:60px;font-size:22px;font-weight:500;letter-spacing:-.01em;max-width:60ch;color:var(--ink)">Six years of senior IC work, measured against the metric the business actually cared about.</h3>
-
-    <ul class="kpi" style="list-style:none">
-      <li class="item">
-        <div class="ico">01</div>
-        <h3>Frame the bet</h3>
-        <p>Every project starts with the outcome we're trying to change and what would falsify our approach — written before any pixel.</p>
-      </li>
-      <li class="item">
-        <div class="ico">02</div>
-        <h3>Reduce surface area</h3>
-        <p>Most flows can lose 40% of their fields. I'll show you which ones, and why, before redesigning the rest.</p>
-      </li>
-      <li class="item">
-        <div class="ico">03</div>
-        <h3>Ship, instrument, iterate</h3>
-        <p>I don't hand off a Figma file and disappear. I stay through the rollout and read the post-launch numbers with the team.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="cards-sec" id="work">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">
-        <svg viewBox="0 0 13 12" fill="none"><path d="M2 6h9M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Selected work
-      </span>
-      <h2 class="heading">Three case studies. One question — did the design actually move the number?</h2>
-    </div>
-
-    <div class="cards-grid">
-      <a class="pcard c1" href="#">
-        <span class="corner" aria-hidden="true"></span>
-        <div class="top">
-          <h3>Onboarding redesign</h3>
-          <p class="copy">Cut a 6-step new-user flow to 3 by deferring everything non-essential until after the first success moment.</p>
-        </div>
-        <div class="visual"><div class="viz-mock">
-          <div class="vh">+34% completion · B2B SaaS · 2025</div>
-          <div class="vb">
-            <div class="row"><span>step 1</span><span class="b x1"></span><span>92%</span></div>
-            <div class="row"><span>step 2</span><span class="b x2"></span><span>62%</span></div>
-            <div class="row"><span>step 3</span><span class="b x3"></span><span>38%</span></div>
-          </div>
-        </div></div>
-      </a>
-
-      <a class="pcard c2" href="#">
-        <span class="corner" aria-hidden="true"></span>
-        <div class="top">
-          <h3>Design system 2.0</h3>
-          <p class="copy">A token-driven library and contribution model adopted by 30+ engineers across 4 product surfaces.</p>
-        </div>
-        <div class="visual"><div class="viz-mock">
-          <div class="vh">2M+ users · Platform · 2024</div>
-          <div class="vb">
-            <div class="row"><span>tokens</span><span class="b x1"></span><span>88%</span></div>
-            <div class="row"><span>comps</span><span class="b x2"></span><span>54%</span></div>
-            <div class="row"><span>docs</span><span class="b x3"></span><span>30%</span></div>
-          </div>
-        </div></div>
-      </a>
-
-      <a class="pcard c3" href="#">
-        <span class="corner" aria-hidden="true"></span>
-        <div class="top">
-          <h3>Checkout trust rebuild</h3>
-          <p class="copy">Re-architected the payment confirmation flow around perceived security cues and progressive disclosure.</p>
-        </div>
-        <div class="visual"><div class="viz-mock">
-          <div class="vh">−18% drop-off · Fintech · 2024</div>
-          <div class="vb">
-            <div class="row"><span>review</span><span class="b x1"></span><span>76%</span></div>
-            <div class="row"><span>confirm</span><span class="b x2"></span><span>48%</span></div>
-            <div class="row"><span>3DS</span><span class="b x3"></span><span>24%</span></div>
-          </div>
-        </div></div>
-      </a>
-    </div>
-
-    <div class="divider" aria-hidden="true"></div>
-    <div class="uses">
-      <p>The tools and surfaces I use day-to-day across these projects</p>
-      <div class="chips">
-        <span>Figma</span><span>Framer</span><span>Linear</span><span>Notion</span><span>Cursor</span>
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected <em>work.</em></h2>
+        <p>A handful of products I’ve helped take from a rough idea to something people rely on.</p>
+      </div>
+      <div class="work-list">
+        <a class="work-row" href="#">
+          <span class="work-num mono">01</span>
+          <span class="work-title">Agent Simulation</span>
+          <span class="work-tag">AI · Evaluation</span>
+          <span class="work-arrow">→</span>
+        </a>
+        <a class="work-row" href="#">
+          <span class="work-num mono">02</span>
+          <span class="work-title">Prompt Workbench</span>
+          <span class="work-tag">AI · Internal tooling</span>
+          <span class="work-arrow">→</span>
+        </a>
+        <a class="work-row" href="#">
+          <span class="work-num mono">03</span>
+          <span class="work-title">Orin</span>
+          <span class="work-tag">Productivity · Build</span>
+          <span class="work-arrow">→</span>
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="install">
-  <div class="wrap lock">
-    <span class="eyebrow">
-      <svg viewBox="0 0 13 12" fill="none"><path d="M2 6h9M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Working with me
-    </span>
-    <h2 class="heading">One email and a 20-min call is usually enough to know if we're a fit.</h2>
-    <div class="term">
-      <code>$ echo "hi sanjana, can you help us ship X?" | mail sanjanalondhe81@gmail.com</code>
-      <button aria-label="Copy">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M10.0625 0.4375H0.4375V10.0625H10.0625V0.4375Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8125 3.9375H13.5625V13.5625H3.9375V11.8125" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+  <section class="quote-block">
+    <div class="wrap">
+      <p>“Sanjana brings a combination of speed and thoughtfulness to her work — she’s the kind of designer who makes the whole team’s work better.”</p>
+      <div class="who">Chintan Shah — Product Manager, FutureAGI</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sky">
-  <div class="wrap">
-    <p class="copy heading">
-      A senior IC who runs on
-      <span class="tag-pill"><span class="b"></span>Figma</span>,
-      ships natively with
-      <span class="tag-pill"><span class="b"></span>Linear</span>,
-      scales across
-      <span class="tag-pill"><span class="b"></span>Notion</span>,
-      and deploys straight to
-      <span class="tag-pill"><span class="b"></span>production</span>
-      — zero handoff drama, full ownership end-to-end.
-    </p>
-  </div>
-</section>
-
-<section class="testi">
-  <div class="wrap">
-    <span class="eyebrow">
-      <svg viewBox="0 0 13 12" fill="none"><path d="M2 6h9M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Testimonials
-    </span>
-    <h2 class="heading">Trusted by PMs and engineers I've shipped with<span class="muted"> across six years.</span></h2>
-
-    <div class="grid">
-      <figure class="quote">
-        <div class="avi"><div class="a">AR</div><div class="a">S</div></div>
-        <p>"Sanjana skipped the usual design-theatre and got us to a <mark>shippable v1 in three weeks</mark>. The redesigned onboarding moved CR by 34% in the first six weeks."</p>
-        <div class="who"><b>Aditi R.</b><span>Head of Product, Stealth SaaS</span></div>
-      </figure>
-
-      <figure class="quote">
-        <div class="avi"><div class="a">JM</div><div class="a">R</div></div>
-        <p>"Most designers hand off a Figma file. Sanjana stayed through the launch, instrumented the flow, and <mark>actually read the analytics</mark> with us."</p>
-        <div class="who"><b>James M.</b><span>Eng Lead, Razorpay</span></div>
-      </figure>
-
-      <figure class="quote">
-        <div class="avi"><div class="a">KP</div><div class="a">F</div></div>
-        <p>"The design system rollout was the cleanest cross-team migration I've seen. <mark>Adopted by 30+ engineers</mark> without a single escalation."</p>
-        <div class="who"><b>Kavya P.</b><span>Staff Engineer, Fintech</span></div>
-      </figure>
-
-      <figure class="quote">
-        <div class="avi"><div class="a">DT</div><div class="a">L</div></div>
-        <p>"Genuinely the highest-leverage IC on our team. <mark>Within 15 minutes of a brief</mark>, she'd reframed the problem in a way that saved us a quarter."</p>
-        <div class="who"><b>Devang T.</b><span>VP Design, Series B SaaS</span></div>
-      </figure>
+  <section class="cta-band" id="contact">
+    <div class="wrap">
+      <h2>Let’s build something <em>worth using.</em></h2>
+      <div class="actions">
+        <a href="mailto:sanjanalondhe81@gmail.com" class="btn btn-primary">Say hello</a>
+        <a href="#" class="btn btn-secondary">View résumé</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="final" id="contact">
-  <div class="wrap">
-    <h2 class="heading">Let's talk about the metric you're trying to move — and the path to it.</h2>
-    <div class="row">
-      <a class="btn primary lg" href="mailto:sanjanalondhe81@gmail.com">sanjanalondhe81@gmail.com</a>
-      <a class="btn outline lg" href="#">Book a 20-min call</a>
+  <footer>
+    <div class="wrap foot-row">
+      <div class="foot-links">
+        <a href="#">Email</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+      <div class="foot-copy">© 2026 SANJANA LONDHE — BANGALORE</div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap ftop">
-    <div class="brand-block">
-      <a class="logo" href="#"><span class="mark"></span> Sanjana Londhe</a>
-      <p>Senior product designer. Six years across B2B SaaS, fintech, and infra tooling.</p>
-      <small>© 2026 Sanjana Londhe. All rights reserved.</small>
-    </div>
-    <nav aria-label="Footer">
-      <div>
-        <h4>Work</h4>
-        <ul>
-          <li><a href="#">Onboarding</a></li>
-          <li><a href="#">Design system</a></li>
-          <li><a href="#">Checkout</a></li>
-          <li><a href="#">Archive</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>About</h4>
-        <ul>
-          <li><a href="#">About me</a></li>
-          <li><a href="#">Resume</a></li>
-          <li><a href="#">Process</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Writing</h4>
-        <ul>
-          <li><a href="#">Notes</a></li>
-          <li><a href="#">Talks</a></li>
-          <li><a href="#">Reading list</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="#">Read.cv</a></li>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">X</a></li>
-          <li><a href="mailto:sanjanalondhe81@gmail.com">Email</a></li>
-        </ul>
-      </div>
-    </nav>
-  </div>
-</footer>
+  </footer>
 
 </body>
 </html>

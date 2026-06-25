@@ -15,110 +15,161 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   const inner = (
     <>
-      <div style={{
-        aspectRatio: '16 / 10',
-        position: 'relative',
-        overflow: 'hidden',
-        borderBottom: '1px solid var(--line-2)',
-        display: 'grid',
-        placeItems: 'center',
-        background: project.thumbnail ? 'var(--canvas)' : gradient,
-      }}>
-        {project.thumbnail ? (
+      <div className="proj-content">
+        {project.tags[0] && (
+          <span className="proj-tag mono">{project.tags[0]}</span>
+        )}
+        <h3 className="serif" style={{
+          fontWeight: 500,
+          fontSize: 'clamp(26px, 4vw, 36px)',
+          lineHeight: 1.1,
+          letterSpacing: '-0.02em',
+          color: 'var(--ink)',
+          margin: '16px 0 14px',
+        }}>
+          {project.title}
+        </h3>
+        {project.businessImpact ? (
+          <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: 0, marginBottom: 20, padding: 0, listStyle: 'none', maxWidth: '40ch' }}>
+            {project.businessImpact.map((point, i) => (
+              <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 15, lineHeight: 1.55, color: 'var(--ink-2)' }}>
+                <span aria-hidden style={{ color: 'var(--paint-g)', flexShrink: 0, fontSize: 10 }}>&#8226;</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--mute)', maxWidth: '40ch', marginBottom: 20 }}>
+            {project.subtext}
+          </p>
+        )}
+        <div className="mono" style={{
+          fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: project.wip ? 'var(--mute)' : '#15803D', fontWeight: 600, marginBottom: 24,
+        }}>
+          {project.wip ? 'Case study coming soon' : `↑ ${project.impact}`}
+        </div>
+        {!project.wip && (
+          <span className="cta-pill proj-cta">View project</span>
+        )}
+      </div>
+
+      <div className="proj-image">
+        {project.thumbnailVideo ? (
+          <video
+            src={project.thumbnailVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        ) : project.thumbnail ? (
           <>
             <Image
               src={project.thumbnail}
               alt={project.thumbnailAlt ?? project.title}
               fill
               style={{ objectFit: 'cover', filter: project.wip ? 'grayscale(0.3) brightness(0.85)' : 'none' }}
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 880px) 100vw, 55vw"
             />
-            <span className="proj-overlay mono">
-              {project.wip ? 'Still working on it ✦' : 'View case study'}
-            </span>
+            {project.thumbnailVideoOverlay && (
+              <video
+                src={project.thumbnailVideoOverlay}
+                autoPlay
+                muted
+                loop
+                playsInline
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  width: '80%',
+                  maxHeight: '80%',
+                  objectFit: 'contain',
+                  transform: 'translate(-50%, -50%)',
+                  borderRadius: 8,
+                  boxShadow: '0 24px 48px -16px rgba(0,0,0,.35)',
+                }}
+              />
+            )}
           </>
         ) : (
-          <span className="serif" style={{ fontSize: 120, lineHeight: 1, color: 'rgba(20,20,15,.65)', fontStyle: 'normal' }}>
-            {initial}
-          </span>
+          <div style={{ position: 'absolute', inset: 0, background: gradient, display: 'grid', placeItems: 'center' }}>
+            <span className="serif" style={{ fontSize: 120, lineHeight: 1, color: 'rgba(20,20,15,.65)', fontStyle: 'normal' }}>
+              {initial}
+            </span>
+          </div>
         )}
         {project.wip && (
           <span className="mono" style={{
-            position: 'absolute', top: 14, right: 14,
+            position: 'absolute', top: 16, right: 16,
             fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase',
             background: 'rgba(20,20,15,.7)', color: '#fff',
-            padding: '3px 8px', zIndex: 3,
+            padding: '3px 8px', zIndex: 2,
           }}>
             WIP
           </span>
         )}
-        <span aria-hidden style={{
-          position: 'absolute', bottom: 14, right: 14,
-          width: 14, height: 14,
-          borderRight: `1px solid ${project.thumbnail ? 'rgba(255,255,255,.5)' : 'rgba(20,20,15,.45)'}`,
-          borderBottom: `1px solid ${project.thumbnail ? 'rgba(255,255,255,.5)' : 'rgba(20,20,15,.45)'}`,
-          zIndex: 1,
-        }} />
-      </div>
-
-      <div style={{ padding: '30px 28px 32px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h3 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(24px, 5.5vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: 12 }}>
-          {project.title}
-        </h3>
-        {project.businessImpact ? (
-          <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 24, padding: 0, listStyle: 'none' }}>
-            {project.businessImpact.map((point, i) => (
-              <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 14, lineHeight: 1.55, color: 'var(--ink-2)', maxWidth: '44ch' }}>
-                <span style={{ color: 'var(--paint-g)', flexShrink: 0, fontSize: 10 }}>•</span>
-                {point}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--mute)', marginBottom: 24, maxWidth: '42ch' }}>
-            {project.subtext}
-          </p>
-        )}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          marginTop: 'auto', paddingTop: 18, borderTop: '1px solid var(--line)',
-          fontFamily: 'var(--font-jetbrains-mono), monospace',
-          fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase',
-        }}>
-          <span style={{ color: 'var(--paint-g)', fontWeight: 500 }}>↑ {project.impact}</span>
-          {!project.wip && (
-            <span style={{ color: 'var(--ink)', fontWeight: 500, display: 'inline-flex', gap: 6, alignItems: 'center' }} className="proj-read">
-              Read
-            </span>
-          )}
-          {project.wip && (
-            <span style={{ color: 'var(--mute)', fontWeight: 500, fontSize: 10 }}>Case study coming soon</span>
-          )}
-        </div>
       </div>
 
       <style>{`
-        .proj-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(20,20,30,.06), 0 32px 56px -24px rgba(20,20,30,.32); }
-        .proj-card:hover .proj-read { gap: 10px; }
-        .proj-card-wip { cursor: default; }
-        .proj-card-wip:hover { transform: none !important; box-shadow: none !important; }
-        .proj-overlay {
-          position: absolute; inset: 0;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-          color: #fff; background: rgba(20,20,15,.52);
-          opacity: 0; transition: opacity .25s ease; z-index: 2; backdrop-filter: blur(2px);
+        .proj-content {
+          flex: 1;
+          min-width: 280px;
+          padding: 44px 40px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
         }
-        .proj-card:hover .proj-overlay { opacity: 1; }
+        .proj-tag {
+          display: inline-block;
+          align-self: flex-start;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--mute);
+          background: var(--canvas-2);
+          border: 1px solid var(--line-2);
+          padding: 6px 12px;
+          border-radius: 9999px;
+        }
+        .proj-cta {
+          align-self: flex-start;
+          height: 40px;
+          padding: 0 18px;
+          font-size: 13px;
+        }
+        .proj-image {
+          position: relative;
+          flex: 1.3;
+          min-height: 320px;
+          overflow: hidden;
+        }
+        .proj-card:hover { transform: translateY(-4px); box-shadow: rgba(0, 0, 0, 0.08) 0px 12px 24px -4px; }
+        @media (max-width: 760px) {
+          .proj-card-row { flex-direction: column-reverse !important; }
+          .proj-image { min-height: 240px; width: 100%; }
+          .proj-content { padding: 28px 20px; min-width: 0; }
+        }
       `}</style>
     </>
   )
 
-  const cardShadow = '0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,20,30,.05), 0 14px 28px -18px rgba(20,20,30,.22)'
+  const cardBase: React.CSSProperties = {
+    position: 'relative',
+    display: 'flex',
+    height: '100%',
+    background: 'var(--canvas)',
+    border: '1px solid var(--hairline-soft, var(--line-2))',
+    borderRadius: 20,
+    overflow: 'hidden',
+    transition: 'transform .2s ease, box-shadow .2s ease',
+  }
 
   if (project.wip) {
     return (
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow }} className="proj-card proj-card-wip">
+      <div style={cardBase} className="proj-card proj-card-wip proj-card-row">
         {inner}
       </div>
     )
@@ -126,14 +177,14 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   if (project.externalLink) {
     return (
-      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow, transition: 'transform .3s ease, box-shadow .3s ease', textDecoration: 'none' }} className="proj-card">
+      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ ...cardBase, textDecoration: 'none' }} className="proj-card proj-card-row">
         {inner}
       </a>
     )
   }
 
   return (
-    <Link href={`/work/${project.slug}`} style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--canvas)', border: '1px solid var(--line-2)', boxShadow: cardShadow, transition: 'transform .3s ease, box-shadow .3s ease' }} className="proj-card">
+    <Link href={`/work/${project.slug}`} style={cardBase} className="proj-card proj-card-row">
       {inner}
     </Link>
   )

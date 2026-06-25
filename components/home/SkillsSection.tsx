@@ -4,8 +4,8 @@ import { Paperclip } from '@/components/ui/Stationery'
 import { FigmaIcon, ClaudeIcon, ChatGPTIcon, FramerIcon, NotionIcon, PencilIcon } from './TechIcons'
 
 const TOOLS = [
-  { name: 'Pencil & paper', Icon: PencilIcon },
   { name: 'Figma',         Icon: FigmaIcon },
+  { name: 'Pencil & paper', Icon: PencilIcon },
   { name: 'Claude Code',   Icon: ClaudeIcon },
   { name: 'ChatGPT',       Icon: ChatGPTIcon },
   { name: 'Framer',        Icon: FramerIcon },
@@ -19,16 +19,11 @@ const SKILLS = {
 
 export default function SkillsSection() {
   return (
-    <section style={{ padding: '40px 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 56, flexWrap: 'wrap' }}>
-        <div style={{ maxWidth: '32ch' }}>
-          <h2 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
-            What I bring to <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>the team.</span></Mark>
-          </h2>
-        </div>
-        <p className="section-subtext" style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--mute)', maxWidth: '32ch', textAlign: 'right' }}>
-          Tools I reach for, methods I rely on, and the domains I know well.
-        </p>
+    <section style={{ padding: '0 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
+      <div style={{ textAlign: 'left', marginBottom: 56 }}>
+        <h2 className="serif" style={{ fontWeight: 700, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
+          What I bring<br />to <Mark color="var(--paint-b)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>the team.</span></Mark>
+        </h2>
       </div>
 
       <div className="skills-grid">
@@ -75,6 +70,8 @@ export default function SkillsSection() {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           border: 1px solid var(--line);
+          border-radius: 12px;
+          overflow: hidden;
           background: var(--porcelain);
         }
         .skill-cell {
