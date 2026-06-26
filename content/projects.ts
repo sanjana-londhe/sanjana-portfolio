@@ -53,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'prompt-management',
+    externalLink: 'https://docs.futureagi.com/docs/prompt',
     title: 'An AI Workbench for Production Teams',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
     businessImpact: [
