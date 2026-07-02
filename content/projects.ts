@@ -117,6 +117,20 @@ export const projects: Project[] = [
     tags: ['Built with Claude Code', 'Productivity'],
   },
   {
+    slug: 'observability',
+    title: 'Observability',
+    subtext: 'Production tracing and monitoring for AI systems — when your AI fails, you can read exactly what it did.',
+    businessImpact: [
+      '30+ framework integrations, one line to instrument.',
+      '5-minute path from zero to first trace in the dashboard.',
+      '70+ eval metrics runnable directly on traced production spans.',
+    ],
+    impact: 'Shipped as a core platform primitive',
+    thumbnail: '',
+    thumbnailAlt: 'FutureAGI Observe — trace explorer interface',
+    tags: ['FutureAGI', 'AI Platform', 'Observability'],
+  },
+  {
     slug: 'nook',
     wip: true,
     title: 'Nook',
