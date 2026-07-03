@@ -74,7 +74,7 @@ export default function IntroStatement() {
 
           <AnimateIn delay={0.24}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-              <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill secondary">
+              <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill secondary" style={{ border: '1px solid rgba(0,0,0,0.05)' }}>
                 Contact now
               </a>
             </div>

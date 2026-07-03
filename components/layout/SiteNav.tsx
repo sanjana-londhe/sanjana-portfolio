@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 const LINKS = [
-  { href: '/',       label: 'Home' },
   { href: '/work',   label: 'Work' },
   { href: '/about',  label: 'About' },
   { href: '/now',    label: 'Now' },
