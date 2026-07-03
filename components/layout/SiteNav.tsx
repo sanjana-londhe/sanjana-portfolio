@@ -84,14 +84,28 @@ export default function SiteNav() {
                 </Link>
               )
             })}
+            <a href="/download/sanjana_londhe_resume.pdf" style={{
+              display: 'flex',
+              alignItems: 'center',
+              height: 60,
+              padding: '0 24px',
+              borderRight: '1px solid var(--line)',
+              fontFamily: 'var(--font-inter), "Inter", sans-serif',
+              fontSize: 14,
+              fontWeight: 500,
+              letterSpacing: 0,
+              textTransform: 'none',
+              color: 'var(--mute)',
+              background: 'transparent',
+              transition: 'color .2s ease, background .2s ease',
+            }}>
+              View resume
+            </a>
           </div>
 
           <div style={{ flex: 1 }} />
 
           <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 28px' }}>
-            <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
-              View resume
-            </a>
             <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
               Get in touch
             </a>

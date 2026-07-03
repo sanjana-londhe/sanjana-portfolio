@@ -33,6 +33,7 @@ export type Project = {
   thumbnailAlt: string
   thumbnailVideo?: string
   thumbnailVideoOverlay?: string
+  thumbnailVideoContain?: boolean
   tags: string[]
   caseStudy?: CaseStudy
 }

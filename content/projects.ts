@@ -3,7 +3,7 @@ import { Project } from '@/lib/types'
 export const projects: Project[] = [
   {
     slug: 'agent-simulation',
-    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Casestudy?node-id=323-4236&p=f&t=q28oNCePdbHQNOPA-1&scaling=scale-down&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
+    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
     title: 'Simulation for Chat and Voice Agents',
     subtext: 'Simulate real-world conversations to uncover failures before deployment.',
     businessImpact: [
@@ -12,9 +12,10 @@ export const projects: Project[] = [
       'Improved issue detection before launch by 2×, enabling faster iterations.',
     ],
     impact: 'Shipped to evaluation teams',
-    thumbnail: '/images/agent-simulation-hero.jpg',
+    thumbnail: '/images/agent-simulation-bg.jpg',
     thumbnailAlt: 'Agent simulation interface',
-    thumbnailVideoOverlay: '/videos/agent-simulation-hero.mp4',
+    thumbnailVideo: '/videos/agent-simulation-hero.mp4',
+    thumbnailVideoContain: true,
     tags: ['FutureAGI', 'Voice & Chat', 'Evaluation'],
     caseStudy: {
       hero: {
@@ -52,8 +53,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'prompt-management',
-    externalLink: 'https://docs.futureagi.com/docs/prompt',
+    slug: 'workbench',
     title: 'An AI Workbench for Production Teams',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
     businessImpact: [
@@ -62,8 +62,10 @@ export const projects: Project[] = [
       'Centralized prompt management and reuse across the platform.',
     ],
     impact: 'Adopted by ML engineering',
-    thumbnail: '/images/projects/prompt-workbench.png',
+    thumbnail: '/images/projects/workbench-hero-preview.jpg',
     thumbnailAlt: 'Prompt workbench interface',
+    thumbnailVideo: '/videos/workbench-hero.mp4',
+    thumbnailVideoContain: true,
     tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
     caseStudy: {
       hero: {
@@ -113,7 +115,8 @@ export const projects: Project[] = [
     impact: 'Shipped as a side project',
     thumbnail: '/images/orin-hero.jpg',
     thumbnailAlt: 'Orin productivity app interface',
-    thumbnailVideoOverlay: '/videos/orin/orin-demo.mp4',
+    thumbnailVideo: '/videos/orin/orin-demo.mp4',
+    thumbnailVideoContain: true,
     tags: ['Built with Claude Code', 'Productivity'],
   },
   {

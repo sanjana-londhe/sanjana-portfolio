@@ -45,7 +45,7 @@ export default function Footer() {
           Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.
         </p>
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 64 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 64, flexWrap: 'wrap' }}>
           <a href="mailto:sanjanalondhe81@gmail.com" className="footer-btn footer-btn-primary">
             Let&rsquo;s talk
           </a>
@@ -92,19 +92,17 @@ export default function Footer() {
           align-items: center;
           height: 44px;
           padding: 0 22px;
-          border-radius: 9999px;
+          border-radius: 8px;
           font-size: 14px;
           font-weight: 500;
         }
         .footer-btn-primary {
-          background: #1E3A8A;
+          background: #2a9d8f;
           color: #fff;
-          box-shadow: inset 0 1px 1px rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.35);
         }
         .footer-btn-secondary {
           background: var(--canvas-2);
           color: var(--ink);
-          box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.1);
         }
         .footer-cols {
           display: flex;

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { Project } from '@/lib/types'
 
 const GRADIENTS = [
@@ -54,42 +53,61 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         )}
       </div>
 
-      <div className="proj-image">
-        {project.thumbnailVideo ? (
+      <div className="proj-image" style={{ position: 'relative' }}>
+        {project.thumbnailVideoContain && project.thumbnailVideo ? (
+          <div style={{
+            position: 'absolute', inset: 0,
+            overflow: 'hidden',
+            borderRadius: 0,
+            border: '1px solid #e5e5e5',
+          }}>
+            <img
+              alt=""
+              src={project.thumbnail}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <video
+              src={project.thumbnailVideo}
+              poster={project.thumbnail}
+              autoPlay muted loop playsInline
+              style={{
+                position: 'absolute', top: '50%', left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: '90%', height: 'auto', objectFit: 'contain',
+                borderRadius: 0, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)',
+              }}
+            />
+          </div>
+        ) : project.thumbnailVideo ? (
           <video
             src={project.thumbnailVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
+            poster={project.thumbnail}
+            autoPlay muted loop playsInline
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : project.thumbnail ? (
           <>
-            <Image
+            <img
               src={project.thumbnail}
               alt={project.thumbnailAlt ?? project.title}
-              fill
-              style={{ objectFit: 'cover', filter: project.wip ? 'grayscale(0.3) brightness(0.85)' : 'none' }}
-              sizes="(max-width: 880px) 100vw, 55vw"
+              style={{
+                position: 'absolute', inset: 0, width: '100%', height: '100%',
+                objectFit: 'cover',
+                filter: project.thumbnailVideoOverlay
+                  ? 'brightness(0.35) blur(6px) saturate(0.8)'
+                  : project.wip ? 'grayscale(0.3) brightness(0.85)' : 'none',
+              }}
             />
             {project.thumbnailVideoOverlay && (
               <video
                 src={project.thumbnailVideoOverlay}
-                autoPlay
-                muted
-                loop
-                playsInline
+                poster={project.thumbnail}
+                autoPlay muted loop playsInline
                 style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  width: '80%',
-                  maxHeight: '80%',
-                  objectFit: 'contain',
+                  position: 'absolute', top: '50%', left: '50%',
+                  height: '90%', width: 'auto', objectFit: 'contain',
                   transform: 'translate(-50%, -50%)',
-                  borderRadius: 8,
-                  boxShadow: '0 24px 48px -16px rgba(0,0,0,.35)',
+                  borderRadius: 8, boxShadow: '0 24px 48px -16px rgba(0,0,0,.35)',
                 }}
               />
             )}
@@ -141,15 +159,16 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           font-size: 13px;
         }
         .proj-image {
-          position: relative;
-          flex: 1.3;
+          flex: 0 0 58%;
           min-height: 320px;
+          align-self: stretch;
+          position: relative;
           overflow: hidden;
         }
         .proj-card:hover { transform: translateY(-4px); box-shadow: rgba(0, 0, 0, 0.08) 0px 12px 24px -4px; }
         @media (max-width: 760px) {
-          .proj-card-row { flex-direction: column-reverse !important; }
-          .proj-image { min-height: 240px; width: 100%; }
+          .proj-card { flex-direction: column !important; }
+          .proj-image { flex: none; width: 100%; min-height: 0; aspect-ratio: 16 / 9; }
           .proj-content { padding: 28px 20px; min-width: 0; }
         }
       `}</style>
@@ -157,9 +176,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   )
 
   const cardBase: React.CSSProperties = {
-    position: 'relative',
     display: 'flex',
-    height: '100%',
+    flexDirection: 'row',
     background: 'var(--canvas)',
     border: '1px solid var(--hairline-soft, var(--line-2))',
     borderRadius: 20,
@@ -169,7 +187,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   if (project.wip) {
     return (
-      <div style={cardBase} className="proj-card proj-card-wip proj-card-row">
+      <div style={cardBase} className="proj-card proj-card-wip proj-card">
         {inner}
       </div>
     )
@@ -177,14 +195,14 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   if (project.externalLink) {
     return (
-      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ ...cardBase, textDecoration: 'none' }} className="proj-card proj-card-row">
+      <a href={project.externalLink} target="_blank" rel="noopener noreferrer" style={{ ...cardBase, textDecoration: 'none' }} className="proj-card proj-card">
         {inner}
       </a>
     )
   }
 
   return (
-    <Link href={`/work/${project.slug}`} style={cardBase} className="proj-card proj-card-row">
+    <Link href={`/work/${project.slug}`} style={cardBase} className="proj-card proj-card">
       {inner}
     </Link>
   )

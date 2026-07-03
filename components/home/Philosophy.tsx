@@ -168,14 +168,12 @@ export default function Philosophy() {
           inset: 0;
           -webkit-backface-visibility: hidden;
           backface-visibility: hidden;
-          -webkit-transform: translateZ(0);
-          transform: translateZ(0);
           padding: 22px;
           display: flex;
           flex-direction: column;
         }
         .principle-back {
-          transform: rotateY(180deg);
+          transform: rotateY(180deg) translateZ(1px);
           align-items: center;
           justify-content: center;
         }

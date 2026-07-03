@@ -15,7 +15,7 @@ export default function WorkSection() {
             letterSpacing: '-0.025em',
             marginBottom: 14,
           }}>
-            Real projects. Shipped and live.
+            Projects shipped and live.
           </h2>
           <p style={{
             fontSize: 16,
@@ -23,12 +23,12 @@ export default function WorkSection() {
             color: 'var(--mute)',
             maxWidth: '46ch',
           }}>
-            A collection of recent projects where clarity, strong design, and real results come together.
+            Clarity, Design and real results together.
           </p>
         </div>
       </AnimateIn>
 
-      <ProjectStack projects={projects} />
+      <ProjectStack projects={projects.filter(p => p.slug !== 'nook')} />
 
       <AnimateIn>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 48 }}>
