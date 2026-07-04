@@ -41,6 +41,7 @@ export default function IntroStatement() {
           muted
           loop
           playsInline
+          poster="/images/hero-bg-poster.jpg"
           style={{
             position: 'absolute',
             inset: 0,
