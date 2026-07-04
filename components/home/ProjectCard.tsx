@@ -14,45 +14,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
   const inner = (
     <>
-      <div className="proj-content">
-        {project.tags[0] && (
-          <span className="proj-tag mono">{project.tags[0]}</span>
-        )}
-        <h3 className="serif" style={{
-          fontWeight: 500,
-          fontSize: 'clamp(26px, 4vw, 36px)',
-          lineHeight: 1.1,
-          letterSpacing: '-0.02em',
-          color: 'var(--ink)',
-          margin: '16px 0 14px',
-        }}>
-          {project.title}
-        </h3>
-        {project.businessImpact ? (
-          <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: 0, marginBottom: 20, padding: 0, listStyle: 'none', maxWidth: '40ch' }}>
-            {project.businessImpact.map((point, i) => (
-              <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 15, lineHeight: 1.55, color: 'var(--ink-2)' }}>
-                <span aria-hidden style={{ color: 'var(--paint-g)', flexShrink: 0, fontSize: 10 }}>&#8226;</span>
-                {point}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--mute)', maxWidth: '40ch', marginBottom: 20 }}>
-            {project.subtext}
-          </p>
-        )}
-        <div className="mono" style={{
-          fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: project.wip ? 'var(--mute)' : '#15803D', fontWeight: 600, marginBottom: 24,
-        }}>
-          {project.wip ? 'Case study coming soon' : `↑ ${project.impact}`}
-        </div>
-        {!project.wip && (
-          <span className="cta-pill proj-cta">View project</span>
-        )}
-      </div>
-
       <div className="proj-image" style={{ position: 'relative' }}>
         {project.thumbnailVideoContain && project.thumbnailVideo ? (
           <div style={{
@@ -128,6 +89,45 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           }}>
             WIP
           </span>
+        )}
+      </div>
+
+      <div className="proj-content">
+        {project.tags[0] && (
+          <span className="proj-tag mono">{project.tags[0]}</span>
+        )}
+        <h3 className="serif" style={{
+          fontWeight: 500,
+          fontSize: 'clamp(26px, 4vw, 36px)',
+          lineHeight: 1.1,
+          letterSpacing: '-0.02em',
+          color: 'var(--ink)',
+          margin: '16px 0 14px',
+        }}>
+          {project.title}
+        </h3>
+        {project.businessImpact ? (
+          <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: 0, marginBottom: 20, padding: 0, listStyle: 'none', maxWidth: '40ch' }}>
+            {project.businessImpact.map((point, i) => (
+              <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 15, lineHeight: 1.55, color: 'var(--ink-2)' }}>
+                <span aria-hidden style={{ color: 'var(--paint-g)', flexShrink: 0, fontSize: 10 }}>&#8226;</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--mute)', maxWidth: '40ch', marginBottom: 20 }}>
+            {project.subtext}
+          </p>
+        )}
+        <div className="mono" style={{
+          fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: project.wip ? 'var(--mute)' : '#15803D', fontWeight: 600, marginBottom: 24,
+        }}>
+          {project.wip ? 'Case study coming soon' : `↑ ${project.impact}`}
+        </div>
+        {!project.wip && (
+          <span className="cta-pill proj-cta">View project</span>
         )}
       </div>
 

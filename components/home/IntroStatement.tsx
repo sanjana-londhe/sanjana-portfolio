@@ -20,7 +20,15 @@ export default function IntroStatement() {
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    if (videoRef.current) videoRef.current.playbackRate = 0.5
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('webkit-playsinline', 'true')
+    video.playbackRate = 0.5
+    const playPromise = video.play()
+    if (playPromise) playPromise.catch(() => {})
   }, [])
 
   return (
@@ -41,6 +49,7 @@ export default function IntroStatement() {
           muted
           loop
           playsInline
+          preload="auto"
           poster="/images/hero-bg-poster.jpg"
           style={{
             position: 'absolute',
