@@ -55,6 +55,7 @@ export default function IntroStatement() {
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
         <div className="hero-scrim" />
+        <div className="hero-bottom-fade" />
 
         <div className="hero-text-wrap" style={{ position: 'relative', zIndex: 1, textAlign: 'center', width: '70%', margin: '0 auto', boxSizing: 'border-box', padding: '0 32px' }}>
           <AnimateIn delay={0}>
@@ -107,6 +108,14 @@ export default function IntroStatement() {
             position: absolute;
             inset: 0;
             background: radial-gradient(55% 50% at 50% 42%, rgba(255,255,255,.5) 0%, rgba(255,255,255,.28) 55%, rgba(255,255,255,.08) 100%);
+          }
+          .hero-bottom-fade {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 22%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--paper) 100%);
           }
           .hero-eyebrow {
             display: inline-flex;
