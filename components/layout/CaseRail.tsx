@@ -123,9 +123,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         }
         .cr-in {
           position: sticky;
-          top: 60px;
+          top: 108px;
           width: var(--cr-width, 219px);
-          height: calc(100vh - 60px);
+          height: calc(100vh - 108px);
           border-right: 1px solid #e5e5e5;
           overflow-y: auto;
           scrollbar-width: none;

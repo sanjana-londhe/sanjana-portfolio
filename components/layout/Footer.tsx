@@ -97,8 +97,8 @@ export default function Footer() {
           font-weight: 500;
         }
         .footer-btn-primary {
-          background: #2a9d8f;
-          color: #fff;
+          background: #fff;
+          color: var(--ink);
         }
         .footer-btn-secondary {
           background: var(--canvas-2);

@@ -2,6 +2,56 @@ import { Project } from '@/lib/types'
 
 export const projects: Project[] = [
   {
+    slug: 'workbench',
+    title: 'An AI Workbench for Production Teams',
+    subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
+    businessImpact: [
+      '2× faster prompt iterations.',
+      'Better cross-functional collaboration.',
+      'Centralized prompt management and reuse across the platform.',
+    ],
+    impact: 'Adopted by ML engineering',
+    thumbnail: '/images/projects/workbench-hero-preview.jpg',
+    thumbnailAlt: 'Prompt workbench interface',
+    thumbnailVideo: '/videos/workbench-hero.mp4',
+    thumbnailVideoContain: true,
+    tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
+    caseStudy: {
+      hero: {
+        summary:
+          'A surface for storing, versioning, and comparing the prompts that quietly drive AI workflows in production, designed so a single engineer can ship a change to a prompt with the same confidence they\'d ship a change to code.',
+        role: 'Product Designer',
+        timeline: '[verify: e.g. 3 months]',
+        platform: 'Web',
+      },
+      context:
+        'Prompts were living in code repos, shared Notion pages, and the chat-history of whoever last edited them. There was no single source of truth, no version history a person could read at a glance, no way to compare two prompts side by side. When a workflow regressed, the team spent a day-plus reconstructing which prompt had changed and why. The brief was less about a new surface and more about pulling a sprawling artefact back into one place.',
+      process: [
+        {
+          heading: 'Audit',
+          body: 'Mapped every place a prompt was currently authored, stored, and consumed. Found three primary surfaces and seven secondary ones. About a third of the prompts in production had no traceable author. That audit became the argument for why a unified surface would not just be a fancier dashboard. It would close a real gap.',
+        },
+        {
+          heading: 'Architecture',
+          body: 'Wrote the information architecture as a single sentence first: "every prompt has a home, a history, and a diff." That framing, present-tense and personal, drove the entire navigation. The library view, the prompt detail page, and the version comparison view all flowed from those three nouns.',
+        },
+        {
+          heading: 'Iteration',
+          body: 'Built and shipped the prompt detail page first as a standalone surface, before the rest of the product existed. Iterated on it for three weeks based on what people actually opened first. The library and version comparison were sequenced around the patterns we learned there.',
+        },
+      ],
+      solution: [
+        {
+          heading: 'Final design',
+          body: 'A library that defaults to the prompts you authored or recently touched; a detail page that reads top-to-bottom (purpose → current version → consumers → history); and a comparison view that surfaces only what changed between two versions. The surface is opinionated about treating prompts as code-shaped artefacts (diff-able, review-able, and ownable) without forcing the team to adopt a heavy code workflow.',
+        },
+      ],
+      impact:
+        'The system became the place ML engineering authored and reviewed prompts before promoting them to production. Time-to-resolve for a prompt-driven regression dropped meaningfully because the diff view made the relevant change visible without anyone having to reconstruct it manually.',
+      next: 'agent-simulation',
+    },
+  },
+  {
     slug: 'agent-simulation',
     externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
     title: 'Simulation for Chat and Voice Agents',
@@ -50,56 +100,6 @@ export const projects: Project[] = [
       impact:
         'The simulation surface became the entry point for evaluation work, replacing the notebooks-and-spreadsheets loop the team had been using. Evaluators reported moving from a single failing run to a working hypothesis in the same sitting, where it had previously taken several sessions.',
       next: 'prompt-management',
-    },
-  },
-  {
-    slug: 'workbench',
-    title: 'An AI Workbench for Production Teams',
-    subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
-    businessImpact: [
-      '2× faster prompt iterations.',
-      'Better cross-functional collaboration.',
-      'Centralized prompt management and reuse across the platform.',
-    ],
-    impact: 'Adopted by ML engineering',
-    thumbnail: '/images/projects/workbench-hero-preview.jpg',
-    thumbnailAlt: 'Prompt workbench interface',
-    thumbnailVideo: '/videos/workbench-hero.mp4',
-    thumbnailVideoContain: true,
-    tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
-    caseStudy: {
-      hero: {
-        summary:
-          'A surface for storing, versioning, and comparing the prompts that quietly drive AI workflows in production, designed so a single engineer can ship a change to a prompt with the same confidence they\'d ship a change to code.',
-        role: 'Product Designer',
-        timeline: '[verify: e.g. 3 months]',
-        platform: 'Web',
-      },
-      context:
-        'Prompts were living in code repos, shared Notion pages, and the chat-history of whoever last edited them. There was no single source of truth, no version history a person could read at a glance, no way to compare two prompts side by side. When a workflow regressed, the team spent a day-plus reconstructing which prompt had changed and why. The brief was less about a new surface and more about pulling a sprawling artefact back into one place.',
-      process: [
-        {
-          heading: 'Audit',
-          body: 'Mapped every place a prompt was currently authored, stored, and consumed. Found three primary surfaces and seven secondary ones. About a third of the prompts in production had no traceable author. That audit became the argument for why a unified surface would not just be a fancier dashboard. It would close a real gap.',
-        },
-        {
-          heading: 'Architecture',
-          body: 'Wrote the information architecture as a single sentence first: "every prompt has a home, a history, and a diff." That framing, present-tense and personal, drove the entire navigation. The library view, the prompt detail page, and the version comparison view all flowed from those three nouns.',
-        },
-        {
-          heading: 'Iteration',
-          body: 'Built and shipped the prompt detail page first as a standalone surface, before the rest of the product existed. Iterated on it for three weeks based on what people actually opened first. The library and version comparison were sequenced around the patterns we learned there.',
-        },
-      ],
-      solution: [
-        {
-          heading: 'Final design',
-          body: 'A library that defaults to the prompts you authored or recently touched; a detail page that reads top-to-bottom (purpose → current version → consumers → history); and a comparison view that surfaces only what changed between two versions. The surface is opinionated about treating prompts as code-shaped artefacts (diff-able, review-able, and ownable) without forcing the team to adopt a heavy code workflow.',
-        },
-      ],
-      impact:
-        'The system became the place ML engineering authored and reviewed prompts before promoting them to production. Time-to-resolve for a prompt-driven regression dropped meaningfully because the diff view made the relevant change visible without anyone having to reconstruct it manually.',
-      next: 'agent-simulation',
     },
   },
   {

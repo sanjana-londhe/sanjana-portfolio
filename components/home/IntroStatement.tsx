@@ -1,4 +1,8 @@
+'use client'
+
 import Image from 'next/image'
+import Link from 'next/link'
+import { useEffect, useRef } from 'react'
 import AnimateIn from '@/components/ui/AnimateIn'
 
 const LOGOS = [
@@ -13,50 +17,62 @@ const LOGOS = [
 ]
 
 export default function IntroStatement() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.playbackRate = 0.5
+  }, [])
+
   return (
     <>
-      <section style={{
-        padding: '84px 32px',
-        maxWidth: 1180,
-        margin: '0 auto',
-        minHeight: 'calc(100vh - 60px)',
+      <section className="hero-full" style={{
+        position: 'relative',
+        marginTop: -108,
+        paddingTop: 108,
+        minHeight: 'calc(88vh + 108px)',
         display: 'flex',
-        flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
       }}>
-        <div className="hero-text" style={{ maxWidth: '80%' }}>
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            filter: 'saturate(1.25) brightness(1.03)',
+          }}
+        >
+          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-scrim" />
+
+        <div className="hero-text-wrap" style={{ position: 'relative', zIndex: 1, textAlign: 'center', width: '70%', margin: '0 auto', boxSizing: 'border-box', padding: '0 32px' }}>
           <AnimateIn delay={0}>
-            <div className="hero-avatar" style={{ position: 'relative', width: 148, height: 100, borderRadius: 8, overflow: 'hidden', marginBottom: 24, border: '1px solid var(--line-2)' }}>
-              <Image
-                src="/images/home-hero-2.jpg"
-                alt="Sanjana"
-                fill
-                priority
-                className="hero-avatar-default"
-                style={{ objectFit: 'cover', objectPosition: 'center' }}
-              />
-              <Image
-                src="/images/hero-hover-rainbow.jpg"
-                alt=""
-                fill
-                className="hero-avatar-hover"
-                style={{ objectFit: 'cover', objectPosition: 'center' }}
-              />
+            <div className="hero-eyebrow">
+              <span aria-hidden>✦</span> Product Designer
             </div>
           </AnimateIn>
 
           <AnimateIn delay={0.08}>
             <h1 className="serif" style={{
               fontWeight: 700,
-              fontSize: 'clamp(30px, 6vw, 52px)',
-              lineHeight: 1.2,
+              fontSize: 'clamp(32px, 6vw, 56px)',
+              lineHeight: 1.15,
               letterSpacing: '-0.025em',
               color: 'var(--ink)',
               margin: 0,
-              marginBottom: 28,
+              marginBottom: 22,
             }}>
-              I&rsquo;m Sanjana, a product designer crafting experiences with{' '}
-              <span style={{ background: 'rgba(100,181,246,0.7)', padding: '0 6px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>intention, clarity and curiosity</span>
+              I&rsquo;m Sanjana,<br />Crafting experiences with intention, clarity, and curiosity
             </h1>
           </AnimateIn>
 
@@ -64,46 +80,73 @@ export default function IntroStatement() {
             <p style={{
               fontSize: 19,
               lineHeight: 1.6,
-              color: 'var(--ink)',
+              color: 'var(--ink-2)',
               maxWidth: '52ch',
-              marginBottom: 28,
+              margin: '0 auto',
+              marginBottom: 36,
             }}>
-              On my journey, I designed AI-native products across SaaS, fintech, and developer tools.
+              5+ years of experience building AI-native products across SaaS, fintech, and ecommerce.
             </p>
           </AnimateIn>
 
           <AnimateIn delay={0.24}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-              <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill secondary" style={{ border: '1px solid rgba(0,0,0,0.05)' }}>
-                Contact now
-              </a>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, flexWrap: 'wrap' }}>
+              <Link href="/work" className="hero-primary-btn">
+                See my work
+              </Link>
             </div>
           </AnimateIn>
         </div>
 
         <style>{`
           @media (max-width: 880px) {
-            .hero-text { max-width: 100% !important; }
+            .hero-text-wrap { width: 100% !important; }
           }
-          .hero-avatar-hover {
+          .hero-scrim {
             position: absolute;
             inset: 0;
-            opacity: 0;
-            transition: opacity .35s ease;
+            background: radial-gradient(55% 50% at 50% 42%, rgba(255,255,255,.5) 0%, rgba(255,255,255,.28) 55%, rgba(255,255,255,.08) 100%);
           }
-          .hero-avatar:hover .hero-avatar-hover {
-            opacity: 1;
+          .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            background: rgba(255,255,255,.7);
+            border: 1px solid rgba(21,35,63,.12);
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+          }
+          .hero-primary-btn {
+            display: inline-flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 26px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: 1px solid rgba(21,35,63,.06);
+            box-shadow: 0 8px 20px rgba(21,35,63,.15);
+            transition: transform .15s ease, box-shadow .15s ease;
+          }
+          .hero-primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(21,35,63,.2);
           }
         `}</style>
       </section>
 
-      <section style={{ padding: '0 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
+      <section style={{ padding: '64px 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
         <AnimateIn>
-          <div className="mono" style={{
-            fontSize: 10.5,
-            fontWeight: 600,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
+          <div style={{
+            fontFamily: 'var(--font-inter), "Inter", sans-serif',
+            fontSize: 15,
+            fontWeight: 400,
             color: 'var(--mute)',
             marginBottom: 24,
           }}>

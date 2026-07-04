@@ -25,87 +25,70 @@ export default function SiteNav() {
     <>
       <nav style={{
         position: 'fixed',
-        top: 0,
+        top: 20,
         left: 0,
         right: 0,
-        zIndex: 40,
-        background: 'rgba(255,255,255,.85)',
-        backdropFilter: 'blur(14px)',
-        borderBottom: '1px solid var(--line)',
+        zIndex: 50,
+        display: 'flex',
+        justifyContent: 'center',
+        padding: '0 20px',
       }}>
-        <div style={{
+        <div className="nav-pill" style={{
+          width: '100%',
           maxWidth: 1180,
-          margin: '0 auto',
+          height: 64,
           display: 'flex',
-          alignItems: 'stretch',
+          alignItems: 'center',
+          background: 'rgba(255,255,255,.85)',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          border: '1px solid rgba(21,35,63,.07)',
+          borderRadius: 18,
+          boxShadow: '0 12px 32px rgba(21,35,63,.14)',
+          padding: '0 10px 0 22px',
         }}>
-          <Link href="/" style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            height: 60,
-            padding: '0 28px',
-            borderRight: '1px solid var(--line)',
-            fontFamily: 'var(--font-serif), sans-serif',
-            fontSize: 20,
-            letterSpacing: '-0.01em',
-            flexShrink: 0,
-          }}>
-            <svg width="36" height="36" viewBox="0 0 128 128" aria-hidden focusable="false">
-              <path fill="#64b5f6" d="M112.53 62.38a20.29 20.29 0 0 0 .3-3.45 21.5 21.5 0 0 0-29.29-19.67A35.32 35.32 0 0 0 54.5 24c-19 0-34.57 15-34.93 33.68a21.19 21.19 0 0 0 2 42.32h87.12a19 19 0 0 0 3.85-37.62Z" />
-              <circle cx="62" cy="58" r="4" fill="#1E3A8A" />
-              <circle cx="86" cy="58" r="4" fill="#1E3A8A" />
-              <path d="M58 72c5 7 21 7 26 0" stroke="#1E3A8A" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-            </svg>
-            <span className="sr-only" style={{ position: 'absolute', left: -9999 }}>Sanjana</span>
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', flex: 1 }}>
+            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+              <svg width="30" height="30" viewBox="0 0 128 128" aria-hidden focusable="false">
+                <path fill="#64b5f6" d="M112.53 62.38a20.29 20.29 0 0 0 .3-3.45 21.5 21.5 0 0 0-29.29-19.67A35.32 35.32 0 0 0 54.5 24c-19 0-34.57 15-34.93 33.68a21.19 21.19 0 0 0 2 42.32h87.12a19 19 0 0 0 3.85-37.62Z" />
+                <circle cx="62" cy="58" r="4" fill="#1E3A8A" />
+                <circle cx="86" cy="58" r="4" fill="#1E3A8A" />
+                <path d="M58 72c5 7 21 7 26 0" stroke="#1E3A8A" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+              </svg>
+              <span className="serif" style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
+                Sanjana
+              </span>
+            </Link>
+          </div>
 
-          <div className="nav-links" style={{ display: 'flex', alignItems: 'stretch' }}>
+          <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
             {LINKS.map(l => {
               const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
               return (
                 <Link key={l.href} href={l.href} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  height: 60,
-                  padding: '0 24px',
-                  borderRight: '1px solid var(--line)',
                   fontFamily: 'var(--font-inter), "Inter", sans-serif',
                   fontSize: 14,
                   fontWeight: 500,
-                  letterSpacing: 0,
-                  textTransform: 'none',
                   color: active ? 'var(--ink)' : 'var(--mute)',
-                  background: active ? 'var(--canvas)' : 'transparent',
-                  transition: 'color .2s ease, background .2s ease',
+                  transition: 'color .2s ease',
                 }}>
                   {l.label}
                 </Link>
               )
             })}
             <a href="/download/sanjana_londhe_resume.pdf" style={{
-              display: 'flex',
-              alignItems: 'center',
-              height: 60,
-              padding: '0 24px',
-              borderRight: '1px solid var(--line)',
               fontFamily: 'var(--font-inter), "Inter", sans-serif',
               fontSize: 14,
               fontWeight: 500,
-              letterSpacing: 0,
-              textTransform: 'none',
               color: 'var(--mute)',
-              background: 'transparent',
-              transition: 'color .2s ease, background .2s ease',
+              transition: 'color .2s ease',
             }}>
               View resume
             </a>
           </div>
 
-          <div style={{ flex: 1 }} />
-
-          <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 28px' }}>
-            <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
+          <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flex: 1 }}>
+            <a href="mailto:sanjanalondhe81@gmail.com" className="nav-cta-btn">
               Get in touch
             </a>
           </div>
@@ -118,13 +101,13 @@ export default function SiteNav() {
             style={{
               background: 'transparent',
               border: 'none',
-              borderLeft: '1px solid var(--line)',
-              width: 60, height: 60,
+              width: 40, height: 40,
               display: 'none',
               alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer',
               padding: 0,
               flexShrink: 0,
+              marginLeft: 8,
             }}
           >
             <span style={{
@@ -177,11 +160,24 @@ export default function SiteNav() {
       </div>
 
       <style>{`
+        .nav-links a:hover { color: var(--ink); }
+        .nav-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          height: 42px;
+          padding: 0 20px;
+          border-radius: 11px;
+          background: var(--ink);
+          color: #fff;
+          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          transition: transform .15s ease, filter .15s ease;
+        }
+        .nav-cta-btn:hover { filter: brightness(1.25); transform: scale(1.02); }
         @media (max-width: 768px) {
           .nav-links, .nav-cta { display: none !important; }
           .nav-burger { display: flex !important; }
-        }
-        @media (max-width: 480px) {
         }
       `}</style>
     </>
