@@ -3,7 +3,7 @@ import { Project } from '@/lib/types'
 export const projects: Project[] = [
   {
     slug: 'workbench',
-    title: 'An AI Workbench for Production Teams',
+    title: 'Workbench: version control for prompt engineering',
     subtext: 'Bringing structure and visibility to the prompts powering production AI systems.',
     businessImpact: [
       '2× faster prompt iterations.',

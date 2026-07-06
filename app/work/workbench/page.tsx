@@ -4,7 +4,7 @@ import Link from 'next/link'
 import CaseRail, { type CaseRailSection } from '@/components/layout/CaseRail'
 
 export const metadata: Metadata = {
-  title: 'Prompt Workbench — Sanjana Londhe',
+  title: 'Workbench: version control for prompt engineering — Sanjana Londhe',
   description: 'Version control for prompt engineering, turning an ad-hoc workflow into a structured, versioned, collaborative system at FutureAGI.',
 }
 
@@ -30,7 +30,7 @@ export default function WorkbenchPage() {
     <div style={{ background: '#fff' }}>
       <div style={{ display: 'flex', background: '#fff' }}>
         <CaseRail
-          title="Prompt Workbench"
+          title="Workbench"
           role="Sole product designer"
           timeline="June 2025 · FutureAGI"
           sections={SECTIONS}

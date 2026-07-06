@@ -302,7 +302,7 @@ export default function AgentSimulationPage() {
                 ← Back to all work
               </Link>
               <Link href="/work/workbench" style={{ fontSize: 14, color: C.muted, textDecoration: 'none' }}>
-                Next: Prompt Workbench <span style={{ color: C.ink, fontWeight: 600 }}>→</span>
+                Next: Workbench <span style={{ color: C.ink, fontWeight: 600 }}>→</span>
               </Link>
             </div>
 
