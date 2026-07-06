@@ -125,28 +125,33 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           position: sticky;
           top: 108px;
           width: var(--cr-width, 219px);
-          height: calc(100vh - 108px);
-          border-right: 1px solid #e5e5e5;
+          height: calc(100vh - 108px - 24px);
           overflow-y: auto;
           scrollbar-width: none;
           display: flex;
           flex-direction: column;
-          padding: 28px 16px 20px 20px;
-          background: #fff;
+          padding: 24px 16px 18px 20px;
+          background: rgba(255,255,255,.85);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(21,35,63,.07);
+          border-radius: 18px;
+          box-shadow: 0 12px 32px rgba(21,35,63,.14);
           z-index: 30;
         }
         .cr-in::-webkit-scrollbar { display: none; }
         .cr-title {
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 15px;
           font-weight: 700;
-          color: #111;
+          color: var(--ink);
           text-decoration: none;
           letter-spacing: -0.02em;
           line-height: 1.25;
           margin-bottom: 20px;
           display: block;
         }
-        .cr-accent { color: #fa520f; }
+        .cr-accent { color: var(--paint-r); }
         .cr-meta { display: flex; flex-direction: column; gap: 8px; }
         .cr-fact {
           display: flex;
@@ -155,17 +160,19 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           flex-wrap: wrap;
         }
         .cr-fact span {
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 10px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.08em;
-          color: #bbb;
+          color: var(--mute-2);
           white-space: nowrap;
           flex-shrink: 0;
         }
         .cr-fact p {
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 12.5px;
-          color: #333;
+          color: var(--ink-2);
           font-style: normal;
           line-height: 1.5;
           margin: 0;
@@ -173,16 +180,17 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         .cr-fact p em {
           display: inline;
           font-style: normal;
-          color: #888;
+          color: var(--mute);
           font-size: 12px;
         }
-        .cr-rule { height: 1px; background: #e5e5e5; margin: 16px 0 14px; }
+        .cr-rule { height: 1px; background: var(--line); margin: 16px 0 14px; }
 
         /* ── Table of contents ── */
         .cr-toc-heading {
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 13px;
           font-weight: 700;
-          color: #111;
+          color: var(--ink);
           letter-spacing: -0.01em;
           margin: 0 0 10px;
         }
@@ -193,8 +201,8 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           display: flex;
           align-items: stretch;
           text-decoration: none;
-          border-bottom: 1px solid #e5e5e5;
-          transition: background 0.12s;
+          border-bottom: 1px solid var(--line);
+          transition: background 0.15s ease, color 0.15s ease;
           min-height: 34px;
         }
         .cr-row:last-child { border-bottom: none; }
@@ -204,30 +212,32 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           display: flex;
           align-items: center;
           justify-content: center;
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 9.5px;
           font-weight: 700;
-          color: #ccc;
+          color: var(--mute-2);
           font-variant-numeric: tabular-nums;
           letter-spacing: 0.03em;
         }
         .cr-row-label {
           flex: 1;
           padding: 8px 9px;
+          font-family: var(--font-inter), 'Inter', sans-serif;
           font-size: 10px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.08em;
-          color: #999;
+          color: var(--mute);
           display: flex;
           align-items: center;
           line-height: 1.3;
         }
-        .cr-row:hover { background: #f8f8f8; }
-        .cr-row:hover .cr-row-label { color: #444; }
-        .cr-row:hover .cr-row-num { color: #999; }
-        .cr-row.cr-on { background: #111; }
+        .cr-row:hover { background: rgba(21,35,63,.04); }
+        .cr-row:hover .cr-row-label { color: var(--ink-2); }
+        .cr-row:hover .cr-row-num { color: var(--mute); }
+        .cr-row.cr-on { background: var(--ink); border-radius: 8px; }
         .cr-row.cr-on .cr-row-num {
-          color: #666;
+          color: rgba(255,255,255,.45);
         }
         .cr-row.cr-on .cr-row-label { color: #fff; }
         .cr-row-up {
@@ -239,19 +249,20 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           border: none;
           background: transparent;
           cursor: pointer;
-          color: #ccc;
+          color: var(--mute-2);
           font-size: 12px;
           letter-spacing: 0.05em;
-          transition: color 0.12s, background 0.12s;
+          border-radius: 8px;
+          transition: color 0.15s ease, background 0.15s ease;
         }
-        .cr-row-up:hover { background: #f8f8f8; color: #555; }
+        .cr-row-up:hover { background: rgba(21,35,63,.04); color: var(--ink-2); }
 
         /* ── Progress ── */
         .cr-spacer { flex: 1; min-height: 16px; }
         .cr-foot { padding-top: 14px; }
         .cr-bar {
           height: 2px;
-          background: #ebebeb;
+          background: var(--line-2);
           border-radius: 1px;
           overflow: hidden;
           margin-bottom: 5px;
@@ -259,11 +270,11 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         .cr-bar i {
           display: block;
           height: 100%;
-          background: #111;
+          background: var(--ink);
           transition: width 0.12s;
           border-radius: 1px;
         }
-        .cr-pct { font-size: 11px; color: #bbb; font-variant-numeric: tabular-nums; }
+        .cr-pct { font-family: var(--font-inter), 'Inter', sans-serif; font-size: 11px; color: var(--mute-2); font-variant-numeric: tabular-nums; }
         @media (max-width: 900px) { .cr { display: none; } }
       `}</style>
     </aside>

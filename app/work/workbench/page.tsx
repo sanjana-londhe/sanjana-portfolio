@@ -256,12 +256,12 @@ export default function WorkbenchPage() {
                 <div className="cs-2col-grid" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
                     <img src="/images/projects/workbench-iteration1-b.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#b2f2bb', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#1b4332', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried keeping prompt, model configuration, and evaluation as different tabs, with output below (inspired by Galileo and PromptLayer). This approach assumed users would primarily iterate on prompts and variables after configuring the model, with evaluations happening at the end.
                       </p>
                     </div>
-                    <div style={{ background: '#ffc9c9', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Outputs differ across models, and side-by-side comparison is essential, and this design restricted the use to one model.
                       </p>
@@ -269,12 +269,12 @@ export default function WorkbenchPage() {
                   </div>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
                     <img src="/images/projects/workbench-iteration1-a.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#b2f2bb', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#1b4332', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried keeping the prompt and model configuration side by side, with output below and evaluations added afterward. This simplified the workflow for iterating on a single prompt and model.
                       </p>
                     </div>
-                    <div style={{ background: '#ffc9c9', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> The design restricted users to one model at a time. Since outputs vary across models and configurations, side-by-side comparison is a core part of prompt iteration, making this approach limiting.
                       </p>
@@ -341,24 +341,32 @@ export default function WorkbenchPage() {
 
               <figure className="cs-img-full">
                 <div className="cs-2col-grid" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                  {[0, 1].map(ci => (
-                    <div key={ci} style={{ background: C.surface, border: `2px dashed ${C.border}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                      <div style={{ width: '100%', aspectRatio: '16/10', background: '#fff', border: `1px solid ${C.border}`, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.dim, fontSize: 13, flexDirection: 'column', gap: 8 }}>
-                        <span style={{ fontSize: 24 }}>🖼️</span>
-                        Add screen here
-                      </div>
-                      <div style={{ background: '#b2f2bb', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#1b4332', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
-                          <strong style={{ fontWeight: 700 }}>What we did:</strong> Add note here.
-                        </p>
-                      </div>
-                      <div style={{ background: '#ffc9c9', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
-                          <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Add note here.
-                        </p>
-                      </div>
+                  <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
+                    <img src="/images/projects/workbench-iteration2-a.png" alt="History log with variable tags per version" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                        <strong style={{ fontWeight: 700 }}>What we did:</strong> Listed every version in the log with its variable values and timestamp shown inline, so users could scan what changed without opening each entry.
+                      </p>
                     </div>
-                  ))}
+                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                        <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> The inline variable tags cluttered the log at a glance and competed with the commit message. That detail mattered only after a version was opened, not before.
+                      </p>
+                    </div>
+                  </div>
+                  <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
+                    <img src="/images/projects/workbench-iteration2-b.png" alt="Log filtered to only committed prompts" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                        <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried filtering the log down to only committed versions, hiding intermediate autosaves so the history stayed short and easy to scan.
+                      </p>
+                    </div>
+                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                      <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                        <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Hiding autosaves meant users occasionally couldn't recover a specific in-progress edit. We kept the full log and used tags to mark what was meaningful instead.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </figure>
 
@@ -403,25 +411,18 @@ export default function WorkbenchPage() {
               <h3 style={h3Style}>side-by-side comparison: <em style={{ fontStyle: 'italic', fontWeight: 400 }}>up to 3 versions at once</em></h3>
 
               <figure className="cs-img-full">
-                <div className="cs-2col-grid" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                  {[0, 1].map(ci => (
-                    <div key={ci} style={{ background: C.surface, border: `2px dashed ${C.border}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                      <div style={{ width: '100%', aspectRatio: '16/10', background: '#fff', border: `1px solid ${C.border}`, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.dim, fontSize: 13, flexDirection: 'column', gap: 8 }}>
-                        <span style={{ fontSize: 24 }}>🖼️</span>
-                        Add screen here
-                      </div>
-                      <div style={{ background: '#b2f2bb', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#1b4332', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
-                          <strong style={{ fontWeight: 700 }}>What we did:</strong> Add note here.
-                        </p>
-                      </div>
-                      <div style={{ background: '#ffc9c9', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
-                        <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
-                          <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Add note here.
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
+                  <img src="/images/projects/workbench-iteration4-a.png" alt="Three-column version comparison with shared run bar and output rows" style={{ width: '100%', maxWidth: 520, height: 'auto', objectFit: 'contain', borderRadius: 8 }} />
+                  <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
+                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                      <strong style={{ fontWeight: 700 }}>What we did:</strong> Laid out each version as its own column with a single shared "Run prompt" action, so all versions executed together and outputs landed in matching rows below.
+                    </p>
+                  </div>
+                  <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
+                    <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
+                      <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> A single run action for all columns meant users couldn't test one version in isolation without re-running the rest, which wasted time and API calls once past 2 versions.
+                    </p>
+                  </div>
                 </div>
               </figure>
 
