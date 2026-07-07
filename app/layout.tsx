@@ -32,6 +32,20 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sanjana Londhe — Product Designer',
     description: 'Crafting interfaces with clarity, ease, and a little bit of delight.',
+    images: [
+      {
+        url: '/images/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Sanjana Londhe',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sanjana Londhe — Product Designer',
+    description: 'Crafting interfaces with clarity, ease, and a little bit of delight.',
+    images: ['/images/og-image.jpg'],
   },
 }
 
