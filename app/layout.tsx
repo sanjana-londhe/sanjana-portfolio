@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono, Caveat } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import SiteNav from '@/components/layout/SiteNav'
 import Footer from '@/components/layout/Footer'
+import DesktopPrompt from '@/components/layout/DesktopPrompt'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -57,9 +59,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only" style={{ position: 'absolute', left: -9999 }}>
           Skip to content
         </a>
+        <DesktopPrompt />
         <SiteNav />
         <main id="main" style={{ paddingTop: 108 }}>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   )
