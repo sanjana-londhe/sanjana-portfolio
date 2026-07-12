@@ -83,7 +83,7 @@ export default function SiteNav() {
               color: 'var(--mute)',
               transition: 'color .2s ease',
             }}>
-              View resume
+              Resume
             </a>
           </div>
 
@@ -154,7 +154,7 @@ export default function SiteNav() {
             Get in touch
           </a>
           <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
-            View resume
+            Resume
           </a>
         </div>
       </div>
