@@ -48,7 +48,7 @@ export default function AgentSimulationPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 28 }}>
             {['Product Design', 'AI Platform', '0 → 1 Feature', 'FutureAGI'].map(t => (
-              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 100 }}>{t}</span>
+              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 0}}>{t}</span>
             ))}
           </div>
 
@@ -64,14 +64,14 @@ export default function AgentSimulationPage() {
             href="https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Casestudy?node-id=323-4236&p=f&t=q28oNCePdbHQNOPA-1&scaling=scale-down&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: 'inline-block', fontSize: 13, fontWeight: 500, color: C.ink, border: `1px solid ${C.border}`, padding: '10px 20px', borderRadius: 6, textDecoration: 'none' }}
+            style={{ display: 'inline-block', fontSize: 13, fontWeight: 500, color: C.ink, border: `1px solid ${C.border}`, padding: '10px 20px', borderRadius: 0, textDecoration: 'none' }}
           >
             View presentation ↗
           </a>
         </div>
 
         <div className="cs-hero-cover">
-          <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden', borderRadius: 12, border: `1px solid ${C.border}` }}>
+          <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden', borderRadius: 0, border: `1px solid ${C.border}` }}>
             <img
               src="/images/agent-simulation-bg.jpg"
               alt=""
@@ -81,7 +81,7 @@ export default function AgentSimulationPage() {
               src="/videos/agent-simulation-hero.mp4"
               poster="/images/agent-simulation-bg.jpg"
               autoPlay muted loop playsInline
-              style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', height: '90%', width: 'auto', objectFit: 'contain', borderRadius: 8, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)' }}
+              style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', height: '90%', width: 'auto', objectFit: 'contain', borderRadius: 0, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)' }}
             />
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function AgentSimulationPage() {
 
             {/* ── Overview ── */}
             <section id="overview" style={{ paddingTop: 48, paddingBottom: 64 }}>
-              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '0 0 40px' }}>
+              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '0 0 40px' }}>
                 {[
                   { num: '3', desc: 'teams running simulations in beta', tag: 'Coverage' },
                   { num: '0', desc: 'edge-case failures leaked to production', tag: 'Impact' },
@@ -144,7 +144,7 @@ export default function AgentSimulationPage() {
                   { icon: '🔁', title: "Can't reproduce bad calls", body: "When something went wrong in production, teams had no way to replay the exact conversation state that caused it — every debug attempt was starting from scratch." },
                   { icon: '🧪', title: '"Tested" meant a few manual chats', body: 'The bar for "done testing" was three or four conversations where the agent happened to work. Nobody called this inadequate — it was just how it was done.' },
                 ].map(c => (
-                  <div key={c.title} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22, background: C.surface }}>
+                  <div key={c.title} style={{ border: `1px solid ${C.border}`, borderRadius: 0, padding: 22, background: C.surface }}>
                     <div style={{ fontSize: 20, marginBottom: 10 }}>{c.icon}</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: C.ink, marginBottom: 6 }}>{c.title}</div>
                     <p style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: 0 }}>{c.body}</p>
@@ -169,7 +169,7 @@ export default function AgentSimulationPage() {
                   { name: 'PromptLayer', focus: 'Prompt Versioning & Analytics', good: 'Version control for prompts, A/B testing across prompt versions, usage analytics and cost monitoring across deployments.', gap: "Prompt management, not agent testing. Tracks what changed between versions but can't simulate how an agent behaves in a real conversation once deployed." },
                   { name: 'Galileo AI', focus: 'LLM Quality & Safety Monitoring', good: 'Hallucination detection, RAG quality evaluation, output scoring across safety and quality dimensions for production traffic.', gap: 'Evaluation-first, production-focused. Monitors quality of outputs that have already been generated — no simulation layer for testing agent behaviour before deployment.' },
                 ].map(c => (
-                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22 }}>
+                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 0, padding: 22 }}>
                     <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{c.name}</div>
                     <div style={{ fontSize: 11, color: C.dim, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>{c.focus}</div>
                     <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>What it does well</div>
@@ -180,7 +180,7 @@ export default function AgentSimulationPage() {
                 ))}
               </div>
 
-              <div style={{ background: C.ink, borderRadius: 12, padding: 32, margin: '28px 0 0' }}>
+              <div style={{ background: C.ink, borderRadius: 0, padding: 32, margin: '28px 0 0' }}>
                 <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)', marginBottom: 12 }}>What we do differently</div>
                 <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 16, lineHeight: 1.65, margin: 0 }}>
                   Every tool in this space answers the question <strong style={{ color: '#fff' }}>"what happened?"</strong> — after deployment, after failures, after users were affected. FutureAGI Simulation answers a different question: <strong style={{ color: '#fff' }}>"what will happen?"</strong> — before a single real call goes live. Synthetic customers, realistic scenarios, pre-production stress testing, and a failure → diagnosis → fix loop that non-technical users can run <strong style={{ color: '#fff' }}>without writing a line of code.</strong>
@@ -205,7 +205,7 @@ export default function AgentSimulationPage() {
               <h2 style={h2Style}>five stages. <em style={{ fontStyle: 'italic', fontWeight: 400 }}>one continuous cycle.</em></h2>
               <p style={pStyle}>The simulation product wasn't a single screen or tool — it was a full workflow. Every stage fed the next, and the whole loop was designed to be repeatable without engineering involvement.</p>
 
-              <div className="cs-loop-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '24px 0' }}>
+              <div className="cs-loop-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '24px 0' }}>
                 {[
                   { num: '01', name: 'Define', desc: 'Set up the agent, its configuration, and the scenarios to test' },
                   { num: '02', name: 'Simulate', desc: 'Run scenarios against personas — real synthetic conversations' },
@@ -285,7 +285,7 @@ export default function AgentSimulationPage() {
               <h2 style={h2Style}>shipped to beta. <em style={{ fontStyle: 'italic', fontWeight: 400 }}>working as intended.</em></h2>
               <p style={pStyle}>The simulation product launched to three internal teams in beta. The early signals confirmed the core design decisions held up under real use.</p>
 
-              <div className="cs-stats-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '24px 0' }}>
+              <div className="cs-stats-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '24px 0' }}>
                 {[
                   { num: '3', label: 'teams running simulations in beta without engineering support', tag: 'Adoption' },
                   { num: '0', label: 'edge-case failures leaked to production after simulation was introduced', tag: 'Reliability' },
@@ -388,7 +388,7 @@ function DecisionLabel({ children }: { children: React.ReactNode }) {
 
 function Pullquote({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#f8f8f8', borderLeft: '3px solid #111', borderRadius: '0 10px 10px 0' }}>
+    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#f8f8f8', borderLeft: '3px solid #111', borderRadius: 0}}>
       <p style={{ fontSize: 17, lineHeight: 1.55, color: '#111', fontStyle: 'italic', margin: 0 }}>{children}</p>
     </div>
   )
@@ -410,7 +410,7 @@ function FList({ items }: { items: Array<{ strong: string; text: string }> }) {
 function Img({ label, emoji, full }: { label: string; emoji: string; full?: boolean }) {
   return (
     <figure className={full ? 'cs-img-full' : undefined} style={full ? undefined : { margin: '36px 0' }}>
-      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: full ? 0 : 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <span style={{ fontSize: 36, opacity: 0.35 }}>{emoji}</span>
       </div>
       <figcaption style={{ fontSize: 12, color: '#aaa', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>{label}</figcaption>
@@ -424,16 +424,16 @@ function IterBlock({ label, tried, changed, last }: { label: string; tried: stri
       <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#bbb', marginBottom: 14, display: 'block' }}>{label}</span>
       <figure className="cs-img-full" style={{ margin: 0 }}>
         <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-          <div style={{ width: '100%', maxWidth: 560, aspectRatio: '16/9', background: '#f8f8f8', border: '2px dashed #e0e0e0', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, color: '#bbb', fontSize: 13 }}>
+          <div style={{ width: '100%', maxWidth: 560, aspectRatio: '16/9', background: '#f8f8f8', border: '2px dashed #e0e0e0', borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, color: '#bbb', fontSize: 13 }}>
             <span style={{ fontSize: 22 }}>🖼️</span>
             Add screens here
           </div>
-          <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
+          <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
             <p style={{ fontFamily: 'var(--font-inter), "Inter", sans-serif', fontSize: 13, lineHeight: 1.55, color: '#3a3110', fontWeight: 400, margin: 0 }}>
               <strong style={{ fontWeight: 700 }}>What we tried:</strong> {tried}
             </p>
           </div>
-          <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
+          <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
             <p style={{ fontFamily: 'var(--font-inter), "Inter", sans-serif', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, margin: 0 }}>
               <strong style={{ fontWeight: 700 }}>Why it changed:</strong> {changed}
             </p>
@@ -446,7 +446,7 @@ function IterBlock({ label, tried, changed, last }: { label: string; tried: stri
 
 function Snapshot({ rows }: { rows: [string, string][] }) {
   return (
-    <div style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden', margin: '0 0 0' }}>
+    <div style={{ border: '1px solid #e5e5e5', borderRadius: 0, overflow: 'hidden', margin: '0 0 0' }}>
       <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#bbb', padding: '14px 22px', background: '#f8f8f8', borderBottom: '1px solid #e5e5e5' }}>Case snapshot</div>
       {rows.map(([k, v], i) => (
         <div key={k} style={{ display: 'grid', gridTemplateColumns: '140px 1fr', borderBottom: i < rows.length - 1 ? '1px solid #e5e5e5' : 'none' }}>

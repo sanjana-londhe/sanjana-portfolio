@@ -47,7 +47,7 @@ export default function ScoopWhoopPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 28 }}>
             {['Mobile Web', 'Product Design', '3-Day Sprint', 'ScoopWhoop'].map(t => (
-              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 100 }}>{t}</span>
+              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 0}}>{t}</span>
             ))}
           </div>
 
@@ -70,7 +70,7 @@ export default function ScoopWhoopPage() {
 
             {/* ── Overview ── */}
             <section id="overview" style={{ paddingTop: 48, paddingBottom: 64 }}>
-              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '0 0 40px' }}>
+              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '0 0 40px' }}>
                 {[
                   { num: '70M↑', desc: 'unique monthly users on platform', tag: 'Reach' },
                   { num: '5', desc: 'design surfaces shipped', tag: 'Scope' },
@@ -114,7 +114,7 @@ export default function ScoopWhoopPage() {
                   { num: '70%', label: 'Aged 16–30', sub: 'Core audience' },
                   { num: '60%', label: 'From social traffic', sub: 'Primary discovery' },
                 ].map(d => (
-                  <div key={d.sub} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22, textAlign: 'center' }}>
+                  <div key={d.sub} style={{ border: `1px solid ${C.border}`, borderRadius: 0, padding: 22, textAlign: 'center' }}>
                     <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', color: C.ink, marginBottom: 5 }}>{d.num}</div>
                     <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 3 }}>{d.label}</div>
                     <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600 }}>{d.sub}</div>
@@ -136,7 +136,7 @@ export default function ScoopWhoopPage() {
                   { name: 'HROne', worked: 'Clean UI, minimal steps, low cognitive load. Fast to complete.', didnt: 'Predictions only before the match. Once a game starts, locked out — missing the live engagement window entirely.' },
                   { name: 'Dream11', worked: 'Rich cricket context, deep engagement, strong rewards loop.', didnt: 'Fantasy teams + real money = high friction and a steep learning curve. Most ScoopWhoop users aren\'t hardcore fantasy players.' },
                 ].map(c => (
-                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22 }}>
+                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 0, padding: 22 }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: C.ink, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 16 }}>{c.name}</div>
                     <div style={{ marginBottom: 14 }}>
                       <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>What worked</div>
@@ -320,7 +320,7 @@ function DecisionLabel({ children }: { children: React.ReactNode }) {
 
 function Pullquote({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#f8f8f8', borderLeft: '3px solid #111', borderRadius: '0 10px 10px 0' }}>
+    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#f8f8f8', borderLeft: '3px solid #111', borderRadius: 0}}>
       <p style={{ fontSize: 17, lineHeight: 1.55, color: '#111', fontStyle: 'italic', margin: 0 }}>{children}</p>
     </div>
   )
@@ -342,7 +342,7 @@ function FList({ items }: { items: Array<{ strong: string; text: string }> }) {
 function Img({ label, emoji, full }: { label: string; emoji: string; full?: boolean }) {
   return (
     <figure className={full ? 'cs-img-full' : undefined} style={full ? undefined : { margin: '0' }}>
-      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: full ? 0 : 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <span style={{ fontSize: 36, opacity: 0.35 }}>{emoji}</span>
       </div>
       <figcaption style={{ fontSize: 12, color: '#aaa', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>{label}</figcaption>
@@ -352,7 +352,7 @@ function Img({ label, emoji, full }: { label: string; emoji: string; full?: bool
 
 function Snapshot({ rows }: { rows: [string, string][] }) {
   return (
-    <div style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden', margin: '0 0 0' }}>
+    <div style={{ border: '1px solid #e5e5e5', borderRadius: 0, overflow: 'hidden', margin: '0 0 0' }}>
       <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#bbb', padding: '14px 22px', background: '#f8f8f8', borderBottom: '1px solid #e5e5e5' }}>Case snapshot</div>
       {rows.map(([k, v], i) => (
         <div key={k} style={{ display: 'grid', gridTemplateColumns: '140px 1fr', borderBottom: i < rows.length - 1 ? '1px solid #e5e5e5' : 'none' }}>

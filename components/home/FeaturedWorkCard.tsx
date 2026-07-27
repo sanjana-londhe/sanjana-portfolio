@@ -40,7 +40,7 @@ export default function FeaturedWorkCard({ project, index }: { project: Project;
       </div>
 
       <style>{`
-        .proj-card-inner { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(10,10,10,.28); transition: transform .2s ease; }
+        .proj-card-inner { background: #fff; border-radius: 0; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(10,10,10,.28); transition: transform .2s ease; }
         .proj-frame:hover .proj-card-inner { transform: translateY(-4px); }
         .proj-media-frame { padding: 6px; }
         .proj-media { overflow: hidden; background: #fff; }
@@ -49,7 +49,7 @@ export default function FeaturedWorkCard({ project, index }: { project: Project;
         .proj-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 16px; flex-wrap: wrap; }
         .proj-head h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); margin: 0; }
         .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .pill { font-size: 14px; font-weight: 600; background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 3px; white-space: nowrap; }
+        .pill { font-size: 14px; font-weight: 600; background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 0; white-space: nowrap; }
         .pill.ghost { background: transparent; color: var(--mute); border: 1px solid var(--line-2); }
         .mini-list { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; }
         .mini-list li { font-size: 16px; color: var(--mute); line-height: 1.55; padding-left: 16px; position: relative; }

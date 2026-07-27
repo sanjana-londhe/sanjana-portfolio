@@ -135,7 +135,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           border: 1px solid rgba(21,35,63,.07);
-          border-radius: 18px;
+          border-radius: 0;
           box-shadow: 0 12px 32px rgba(21,35,63,.14);
           z-index: 30;
         }
@@ -235,7 +235,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         .cr-row:hover { background: rgba(21,35,63,.04); }
         .cr-row:hover .cr-row-label { color: var(--ink-2); }
         .cr-row:hover .cr-row-num { color: var(--mute); }
-        .cr-row.cr-on { background: var(--ink); border-radius: 8px; }
+        .cr-row.cr-on { background: var(--ink); border-radius: 0; }
         .cr-row.cr-on .cr-row-num {
           color: rgba(255,255,255,.45);
         }
@@ -252,7 +252,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           color: var(--mute-2);
           font-size: 12px;
           letter-spacing: 0.05em;
-          border-radius: 8px;
+          border-radius: 0;
           transition: color 0.15s ease, background 0.15s ease;
         }
         .cr-row-up:hover { background: rgba(21,35,63,.04); color: var(--ink-2); }
@@ -263,7 +263,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         .cr-bar {
           height: 2px;
           background: var(--line-2);
-          border-radius: 1px;
+          border-radius: 0;
           overflow: hidden;
           margin-bottom: 5px;
         }
@@ -272,7 +272,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           height: 100%;
           background: var(--ink);
           transition: width 0.12s;
-          border-radius: 1px;
+          border-radius: 0;
         }
         .cr-pct { font-family: var(--font-inter), 'Inter', sans-serif; font-size: 11px; color: var(--mute-2); font-variant-numeric: tabular-nums; }
         @media (max-width: 900px) { .cr { display: none; } }

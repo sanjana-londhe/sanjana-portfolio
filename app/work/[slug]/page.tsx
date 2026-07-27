@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: Props) {
           position: 'relative',
           background: 'linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 100%)',
           border: '1px solid var(--line-2)',
-          borderRadius: 12,
+          borderRadius: 0,
           padding: '60px 64px 64px',
           minHeight: 480,
           boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
@@ -145,7 +145,7 @@ export default async function CaseStudyPage({ params }: Props) {
             position: 'relative',
             display: 'grid',
             placeItems: 'center',
-            borderRadius: 8,
+            borderRadius: 0,
             border: '1px solid var(--line-2)',
             overflow: 'hidden',
           }}>
@@ -172,7 +172,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   padding: '4px 10px',
-                  borderRadius: 9999,
+                  borderRadius: 0,
                   background: 'rgba(20,20,15,.85)',
                   color: 'var(--paper)',
                 }}>{tag}</span>
@@ -241,7 +241,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     marginTop: 20,
                     aspectRatio: '16 / 10',
                     maxWidth: 640,
-                    borderRadius: 8,
+                    borderRadius: 0,
                     border: '1px solid var(--line-2)',
                     overflow: 'hidden',
                   }}>
@@ -284,7 +284,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 marginTop: 20,
                 aspectRatio: '16 / 10',
                 maxWidth: 800,
-                borderRadius: 8,
+                borderRadius: 0,
                 border: '1px solid var(--line-2)',
                 overflow: 'hidden',
               }}>

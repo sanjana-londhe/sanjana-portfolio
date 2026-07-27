@@ -48,7 +48,7 @@ export default function OldWorkCard({ item }: { item: OldWorkItem }) {
     height: '100%',
     background: 'var(--canvas)',
     border: '1px solid var(--line-2)',
-    borderRadius: 12,
+    borderRadius: 0,
     overflow: 'hidden',
     transition: 'transform .2s ease, box-shadow .2s ease',
   }

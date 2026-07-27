@@ -283,7 +283,7 @@ export default function PromptWorkbenchCaseStudy() {
       <style>{`
         .wb-content { max-width: 760px; margin: 0 auto; padding: 0 24px; }
         .wb-label { font-size: 11px; font-weight: 500; color: ${COLORS.textMuted}; letter-spacing: 0.08em; text-transform: uppercase; }
-        .wb-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: ${COLORS.textMuted}; border: 1px solid ${COLORS.border}; padding: 5px 12px; border-radius: 100px; }
+        .wb-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: ${COLORS.textMuted}; border: 1px solid ${COLORS.border}; padding: 5px 12px; border-radius: 0; }
 
         .wb-tldr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: ${COLORS.border}; border: 1px solid ${COLORS.border}; overflow: hidden; margin: 40px 0; }
         .wb-tldr-cell { background: ${COLORS.bg}; padding: 28px 24px; }
@@ -292,12 +292,12 @@ export default function PromptWorkbenchCaseStudy() {
         .wb-tldr-cell strong { color: ${COLORS.ink}; font-weight: 600; }
 
         .wb-insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 32px 0; }
-        .wb-insight-card { background: ${COLORS.surface}; border: 1px solid ${COLORS.border}; border-radius: 10px; padding: 24px; }
+        .wb-insight-card { background: ${COLORS.surface}; border: 1px solid ${COLORS.border}; border-radius: 0; padding: 24px; }
         .wb-insight-icon { font-size: 20px; margin-bottom: 10px; }
         .wb-insight-title { font-size: 14px; font-weight: 600; color: ${COLORS.ink}; margin-bottom: 8px; }
         .wb-insight-card p { font-size: 14px; margin: 0; line-height: 1.6; }
 
-        .wb-goals { display: flex; flex-direction: column; gap: 0; margin: 32px 0; border: 1px solid ${COLORS.border}; border-radius: 12px; overflow: hidden; }
+        .wb-goals { display: flex; flex-direction: column; gap: 0; margin: 32px 0; border: 1px solid ${COLORS.border}; border-radius: 0; overflow: hidden; }
         .wb-goal { display: flex; gap: 20px; align-items: flex-start; padding: 20px 24px; border-bottom: 1px solid ${COLORS.border}; background: ${COLORS.bg}; }
         .wb-goal:last-child { border-bottom: none; }
         .wb-goal-num { font-size: 11px; font-weight: 600; color: ${COLORS.textDim}; min-width: 24px; padding-top: 2px; letter-spacing: 0.04em; }
@@ -308,18 +308,18 @@ export default function PromptWorkbenchCaseStudy() {
         .wb-design-block:first-of-type { margin-top: 32px; }
         .wb-design-block-num { font-size: 11px; font-weight: 500; color: ${COLORS.textDim}; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
 
-        .wb-feature-row { display: flex; gap: 16px; align-items: flex-start; margin: 12px 0; padding: 16px; background: ${COLORS.surface}; border-radius: 8px; border: 1px solid ${COLORS.border}; }
+        .wb-feature-row { display: flex; gap: 16px; align-items: flex-start; margin: 12px 0; padding: 16px; background: ${COLORS.surface}; border-radius: 0; border: 1px solid ${COLORS.border}; }
         .wb-feature-dot { width: 6px; height: 6px; border-radius: 50%; background: ${COLORS.textDim}; margin-top: 8px; flex-shrink: 0; }
         .wb-feature-text { font-size: 15px; color: #555; line-height: 1.6; }
-        .wb-code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; background: #f0f0f0; border: 1px solid #ddd; padding: 2px 8px; border-radius: 4px; color: #444; }
+        .wb-code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; background: #f0f0f0; border: 1px solid #ddd; padding: 2px 8px; border-radius: 0; color: #444; }
 
         .wb-connections { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0; }
-        .wb-connection { display: flex; gap: 14px; padding: 16px; border: 1px solid ${COLORS.border}; border-radius: 8px; align-items: flex-start; }
+        .wb-connection { display: flex; gap: 14px; padding: 16px; border: 1px solid ${COLORS.border}; border-radius: 0; align-items: flex-start; }
         .wb-connection-icon { font-size: 18px; flex-shrink: 0; }
         .wb-connection-name { font-size: 13px; font-weight: 600; color: ${COLORS.ink}; margin-bottom: 4px; }
         .wb-connection p { font-size: 13px; color: #777; margin: 0; line-height: 1.5; }
 
-        .wb-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: ${COLORS.border}; border: 1px solid ${COLORS.border}; border-radius: 12px; overflow: hidden; margin: 32px 0; }
+        .wb-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: ${COLORS.border}; border: 1px solid ${COLORS.border}; border-radius: 0; overflow: hidden; margin: 32px 0; }
         .wb-metric { background: ${COLORS.bg}; padding: 24px 20px; }
         .wb-metric-num { font-size: 28px; font-weight: 500; color: ${COLORS.ink}; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
         .wb-metric-label { font-size: 12px; color: ${COLORS.textMuted}; line-height: 1.4; }
@@ -371,7 +371,7 @@ function Placeholder({ emoji, label, ratio = '16 / 9' }: { emoji: string; label:
       margin: '32px 0',
       aspectRatio: ratio,
       background: COLORS.surface2,
-      borderRadius: 12,
+      borderRadius: 0,
       border: `1px solid ${COLORS.border}`,
       display: 'flex',
       alignItems: 'center',

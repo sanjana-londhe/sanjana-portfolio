@@ -49,7 +49,7 @@ export default function WorkbenchPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 28 }}>
             {['Product Design', 'AI Platform', 'Prompt Engineering', 'FutureAGI'].map(t => (
-              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 100 }}>{t}</span>
+              <span key={t} style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.muted, border: `1px solid ${C.border}`, padding: '5px 14px', borderRadius: 0}}>{t}</span>
             ))}
           </div>
 
@@ -65,7 +65,7 @@ export default function WorkbenchPage() {
             href="https://docs.futureagi.com/docs/prompt"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: 'inline-block', fontSize: 13, fontWeight: 500, color: C.ink, border: `1px solid ${C.border}`, padding: '10px 20px', borderRadius: 6, textDecoration: 'none' }}
+            style={{ display: 'inline-block', fontSize: 13, fontWeight: 500, color: C.ink, border: `1px solid ${C.border}`, padding: '10px 20px', borderRadius: 0, textDecoration: 'none' }}
           >
             View docs ↗
           </a>
@@ -73,14 +73,14 @@ export default function WorkbenchPage() {
 
         <div className="cs-hero-cover">
           <figure style={{ margin: 0 }}>
-            <div style={{ width: '100%', aspectRatio: '16/9', backgroundImage: 'url(/images/projects/workbench-hero-preview.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+            <div style={{ width: '100%', aspectRatio: '16/9', backgroundImage: 'url(/images/projects/workbench-hero-preview.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <video
                 src="/videos/workbench-hero.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
               />
             </div>
             <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>Prompt Workbench: full interface</figcaption>
@@ -93,7 +93,7 @@ export default function WorkbenchPage() {
 
             {/* ── Overview ── */}
             <section id="overview" style={{ paddingTop: 48, paddingBottom: 64 }}>
-              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '0 0 40px' }}>
+              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '0 0 40px' }}>
                 {[
                   { num: '70%↑', desc: 'of beta users adopted version history', tag: 'Adoption' },
                   { num: '50%↓', desc: 'time spent recreating lost prompts', tag: 'Speed' },
@@ -142,7 +142,7 @@ export default function WorkbenchPage() {
                 ].map(c => (
                   <div key={c.title} style={{
                     background: '#ffe066',
-                    borderRadius: 2,
+                    borderRadius: 0,
                     padding: '20px 18px',
                     boxShadow: '3px 6px 12px rgba(0,0,0,0.16)',
                     transform: `rotate(${c.rotate}deg)`,
@@ -189,12 +189,12 @@ export default function WorkbenchPage() {
                     screenshot: '/images/projects/workbench-galileo-2.png',
                   },
                 ].map(c => (
-                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22 }}>
+                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 0, padding: 22 }}>
                     {c.screenshot && (
                       <img
                         src={c.screenshot}
                         alt={`${c.name} interface`}
-                        style={{ width: '100%', borderRadius: 8, border: `1px solid ${C.border}`, display: 'block', marginBottom: 16 }}
+                        style={{ width: '100%', borderRadius: 0, border: `1px solid ${C.border}`, display: 'block', marginBottom: 16 }}
                       />
                     )}
                     <img
@@ -202,7 +202,7 @@ export default function WorkbenchPage() {
                       alt=""
                       width={32}
                       height={32}
-                      style={{ display: 'block', marginBottom: 12, borderRadius: 6 }}
+                      style={{ display: 'block', marginBottom: 12, borderRadius: 0}}
                     />
                     <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 2 }}>{c.name}</div>
                     <div style={{ fontSize: 11, color: C.dim, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>{c.focus}</div>
@@ -214,7 +214,7 @@ export default function WorkbenchPage() {
                 ))}
               </div>
 
-              <div style={{ background: '#dce9fb', borderRadius: 12, padding: 32, marginTop: 28 }}>
+              <div style={{ background: '#dce9fb', borderRadius: 0, padding: 32, marginTop: 28 }}>
                 <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(15,58,87,0.55)', marginBottom: 12 }}>What we did differently</div>
                 <p style={{ color: '#1d3a57', fontSize: 16, lineHeight: 1.65, margin: 0 }}>
                   Every other tool treats the prompt as a static input to something else: a call to route, a trace to log, a score to report. <strong style={{ color: '#0b2036' }}>FutureAGI Workbench treats the prompt as the product.</strong> Version it, commit it, compare up to 3 versions side by side, evaluate outputs against 70+ metrics, then connect directly to Datasets, Simulation, Observability, and the SDK, all <strong style={{ color: '#0b2036' }}>without ever leaving the same interface.</strong>
@@ -227,7 +227,7 @@ export default function WorkbenchPage() {
               <SectionLabel>04 · Design goals</SectionLabel>
               <h2 style={h2Style}>four principles <em style={{ fontStyle: 'italic', fontWeight: 400 }}>to design toward.</em></h2>
 
-              <div className="cs-goals-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '24px 0' }}>
+              <div className="cs-goals-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '24px 0' }}>
                 {[
                   { num: '01', title: 'Clarity', body: 'Visualise prompt and version history so users always know where they are and where they\'ve been.' },
                   { num: '02', title: 'Control', body: 'Let users save, revert, and mark defaults confidently, without fear of destroying something that was working.' },
@@ -255,26 +255,26 @@ export default function WorkbenchPage() {
               <figure className="cs-img-full">
                 <div className="cs-2col-grid" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                    <img src="/images/projects/workbench-iteration1-b.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <img src="/images/projects/workbench-iteration1-b.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 0}} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried keeping prompt, model configuration, and evaluation as different tabs, with output below (inspired by Galileo and PromptLayer). This approach assumed users would primarily iterate on prompts and variables after configuring the model, with evaluations happening at the end.
                       </p>
                     </div>
-                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Outputs differ across models, and side-by-side comparison is essential, and this design restricted the use to one model.
                       </p>
                     </div>
                   </div>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                    <img src="/images/projects/workbench-iteration1-a.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <img src="/images/projects/workbench-iteration1-a.png" alt="Workspace structure" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 0}} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried keeping the prompt and model configuration side by side, with output below and evaluations added afterward. This simplified the workflow for iterating on a single prompt and model.
                       </p>
                     </div>
-                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> The design restricted users to one model at a time. Since outputs vary across models and configurations, side-by-side comparison is a core part of prompt iteration, making this approach limiting.
                       </p>
@@ -294,7 +294,7 @@ export default function WorkbenchPage() {
                   <img
                     src="/images/projects/workbench-editor.jpg"
                     alt="Workbench editor: system / user / assistant with variable support"
-                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
                   />
                 </div>
                 <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>Workbench editor: system / user / assistant with variable support</figcaption>
@@ -307,7 +307,7 @@ export default function WorkbenchPage() {
                   { name: 'Model selection', src: '/images/projects/workbench-models.jpg' },
                 ].map(({ name, src, noHeightCap }) => (
                   <figure key={name} style={{ margin: 0 }}>
-                    <div style={{ width: '100%', aspectRatio: '1/1', background: C.surface, border: src ? `1px solid ${C.border}` : `2px dashed ${C.border}`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, color: C.dim, fontSize: 13, overflow: 'hidden' }}>
+                    <div style={{ width: '100%', aspectRatio: '1/1', background: C.surface, border: src ? `1px solid ${C.border}` : `2px dashed ${C.border}`, borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, color: C.dim, fontSize: 13, overflow: 'hidden' }}>
                       {src ? (
                         <img src={src} alt={name} style={{ width: '80%', height: 'auto', maxHeight: noHeightCap ? undefined : '100%', objectFit: 'contain' }} />
                       ) : (
@@ -330,7 +330,7 @@ export default function WorkbenchPage() {
                     loop
                     muted
                     playsInline
-                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
                   />
                 </div>
                 <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>Run prompt</figcaption>
@@ -342,26 +342,26 @@ export default function WorkbenchPage() {
               <figure className="cs-img-full">
                 <div className="cs-2col-grid" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                    <img src="/images/projects/workbench-iteration2-a.png" alt="History log with variable tags per version" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <img src="/images/projects/workbench-iteration2-a.png" alt="History log with variable tags per version" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 0}} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Listed every version in the log with its variable values and timestamp shown inline, so users could scan what changed without opening each entry.
                       </p>
                     </div>
-                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> The inline variable tags cluttered the log at a glance and competed with the commit message. That detail mattered only after a version was opened, not before.
                       </p>
                     </div>
                   </div>
                   <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                    <img src="/images/projects/workbench-iteration2-b.png" alt="Log filtered to only committed prompts" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 8 }} />
-                    <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <img src="/images/projects/workbench-iteration2-b.png" alt="Log filtered to only committed prompts" style={{ width: '100%', height: 'auto', maxHeight: 280, objectFit: 'contain', borderRadius: 0}} />
+                    <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>What we did:</strong> Tried filtering the log down to only committed versions, hiding intermediate autosaves so the history stayed short and easy to scan.
                       </p>
                     </div>
-                    <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', boxSizing: 'border-box' }}>
                       <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                         <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> Hiding autosaves meant users occasionally couldn't recover a specific in-progress edit. We kept the full log and used tags to mark what was meaningful instead.
                       </p>
@@ -380,7 +380,7 @@ export default function WorkbenchPage() {
                   <img
                     src="/images/projects/workbench-version-history.jpg"
                     alt="Version history landing: chronological prompt evolution"
-                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
                   />
                 </div>
                 <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>Version history landing: chronological prompt evolution</figcaption>
@@ -401,7 +401,7 @@ export default function WorkbenchPage() {
                     loop
                     muted
                     playsInline
-                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
                   />
                 </div>
                 <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>Commit flow: message input, two-path save</figcaption>
@@ -412,13 +412,13 @@ export default function WorkbenchPage() {
 
               <figure className="cs-img-full">
                 <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
-                  <img src="/images/projects/workbench-iteration4-a.png" alt="Three-column version comparison with shared run bar and output rows" style={{ width: '100%', maxWidth: 520, height: 'auto', objectFit: 'contain', borderRadius: 8 }} />
-                  <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
+                  <img src="/images/projects/workbench-iteration4-a.png" alt="Three-column version comparison with shared run bar and output rows" style={{ width: '100%', maxWidth: 520, height: 'auto', objectFit: 'contain', borderRadius: 0}} />
+                  <div style={{ background: '#FFF4D6', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
                     <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2)', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                       <strong style={{ fontWeight: 700 }}>What we did:</strong> Laid out each version as its own column with a single shared "Run prompt" action, so all versions executed together and outputs landed in matching rows below.
                     </p>
                   </div>
-                  <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
+                  <div style={{ background: '#F5DCDC', borderRadius: 0, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 520, boxSizing: 'border-box' }}>
                     <p style={{ fontFamily: 'var(--font-inter)', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, fontStyle: 'normal', margin: 0 }}>
                       <strong style={{ fontWeight: 700 }}>Why we dropped it:</strong> A single run action for all columns meant users couldn't test one version in isolation without re-running the rest, which wasted time and API calls once past 2 versions.
                     </p>
@@ -435,7 +435,7 @@ export default function WorkbenchPage() {
                   <img
                     src="/images/projects/workbench-3-versions-compare.jpg"
                     alt="3-way comparison: output + cost + eval scores per version"
-                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 8 }}
+                    style={{ height: '90%', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: 0}}
                   />
                 </div>
                 <figcaption style={{ fontSize: 12, color: '#111', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>3-way comparison: output + cost + eval scores per version</figcaption>
@@ -458,7 +458,7 @@ export default function WorkbenchPage() {
                   { Icon: IconDeviceDesktop, name: 'Observability', desc: 'Link a prompt to production traces and close the loop between what you write and what you ship.' },
                   { Icon: IconApi, name: 'SDK & API', desc: 'Fetch any versioned prompt programmatically, and deploy an update without touching application code.' },
                 ].map(c => (
-                  <div key={c.name} style={{ padding: 16, border: `1px solid ${C.border}`, borderRadius: 10 }}>
+                  <div key={c.name} style={{ padding: 16, border: `1px solid ${C.border}`, borderRadius: 0}}>
                     <c.Icon style={{ display: 'block', width: 20, height: 20, color: C.ink, marginBottom: 10 }} />
                     <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ink, marginBottom: 3 }}>{c.name}</div>
                     <p style={{ fontSize: 12.5, color: C.muted, margin: 0, lineHeight: 1.5 }}>{c.desc}</p>
@@ -473,7 +473,7 @@ export default function WorkbenchPage() {
               <h2 style={h2Style}>beta results <em style={{ fontStyle: 'italic', fontWeight: 400 }}>across ~150 users.</em></h2>
               <p style={pStyle}>The Workbench shipped to beta. Across the cohort, the metrics showed users weren't just adopting the features. They were changing how they worked.</p>
 
-              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', margin: '24px 0' }}>
+              <div className="cs-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: C.border, border: `1px solid ${C.border}`, borderRadius: 0, overflow: 'hidden', margin: '24px 0' }}>
                 {[
                   { num: '70%', label: 'of users adopted version history in the first week', tag: 'Adoption' },
                   { num: '50%', label: 'reduction in time spent recreating lost prompts', tag: 'Speed' },
@@ -500,7 +500,7 @@ export default function WorkbenchPage() {
                   "Platform integration was a multiplier. A prompt in Workbench can be tested in Datasets, evaluated, used in Simulation, and fetched via SDK. That reusability made Workbench worth maintaining.",
                   "The Sync feature in comparison mode is a good example of balancing power-user precision with everyday usability. Power users needed it for isolation testing. Casual users needed it to be invisible. Both were true at the same time, and the design had to be both things simultaneously.",
                 ].map((l, i) => (
-                  <div key={i} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 10, padding: '20px 22px' }}>
+                  <div key={i} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 0, padding: '20px 22px' }}>
                     <p style={{ fontSize: 14, color: C.text, lineHeight: 1.7, margin: 0 }}>{l}</p>
                   </div>
                 ))}
@@ -590,7 +590,7 @@ function DecisionLabel({ children }: { children: ReactNode }) {
 
 function Pullquote({ children }: { children: ReactNode }) {
   return (
-    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#eaf5f4', borderLeft: '3px solid #0f5f6e', borderRadius: '0 10px 10px 0' }}>
+    <div style={{ margin: '32px 0', padding: '24px 28px', background: '#eaf5f4', borderLeft: '3px solid #0f5f6e', borderRadius: 0}}>
       <p style={{ fontSize: 17, lineHeight: 1.55, color: '#0f5f6e', fontWeight: 700, fontStyle: 'italic', margin: 0 }}>{children}</p>
     </div>
   )
@@ -612,7 +612,7 @@ function FList({ items }: { items: Array<{ strong: string; text: string }> }) {
 function Img({ label, emoji, full, src }: { label: string; emoji: string; full?: boolean; src?: string }) {
   return (
     <figure className={full ? 'cs-img-full' : undefined} style={full ? undefined : { margin: '0' }}>
-      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: full ? 0 : 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', borderLeft: full ? 'none' : undefined, borderRight: full ? 'none' : undefined, borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         {src ? (
           <img src={src} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
@@ -698,7 +698,7 @@ function IconApi({ style }: IconProps) {
 
 function Snapshot({ rows }: { rows: [string, string][] }) {
   return (
-    <div style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden', margin: '0 0 0' }}>
+    <div style={{ border: '1px solid #e5e5e5', borderRadius: 0, overflow: 'hidden', margin: '0 0 0' }}>
       <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#bbb', padding: '14px 22px', background: '#f8f8f8', borderBottom: '1px solid #e5e5e5' }}>Case snapshot</div>
       {rows.map(([k, v], i) => (
         <div key={k} style={{ display: 'grid', gridTemplateColumns: '140px 1fr', borderBottom: i < rows.length - 1 ? '1px solid #e5e5e5' : 'none' }}>

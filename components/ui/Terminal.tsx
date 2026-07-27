@@ -38,7 +38,7 @@ export default function Terminal({ title, branch, children, style }: TerminalPro
       <style>{`
         .term {
           border: 1px solid #3A2E25;
-          border-radius: 8px;
+          border-radius: 0;
           overflow: hidden;
           background: #181210;
           box-shadow: 0 24px 60px -30px rgba(46, 28, 7, 0.4), 0 4px 12px -4px rgba(0, 0, 0, 0.18);

@@ -174,7 +174,7 @@ export default function SideNav() {
           font-size: 13.5px;
           color: var(--ink-2);
           text-decoration: none;
-          border-radius: 4px;
+          border-radius: 0;
           letter-spacing: 0.01em;
           transition: color 0.15s, background 0.15s;
         }
@@ -249,7 +249,7 @@ export default function SideNav() {
           width: 36px; height: 36px;
           font-size: 22px;
           line-height: 1;
-          border-radius: 6px;
+          border-radius: 0;
           cursor: pointer;
         }
         .backdrop {

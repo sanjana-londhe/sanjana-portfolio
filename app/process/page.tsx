@@ -83,7 +83,7 @@ export default function ProcessPage() {
         <div className="wall-calendar" style={{
           background: 'var(--porcelain)',
           border: '1px solid var(--line-2)',
-          borderRadius: 12,
+          borderRadius: 0,
           padding: '36px 36px 32px',
           position: 'relative',
           boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
@@ -110,7 +110,7 @@ export default function ProcessPage() {
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: 0,
             border: '1px solid var(--line-2)',
-            borderRadius: 8,
+            borderRadius: 0,
             overflow: 'hidden',
           }}>
             {WEEKS.map((w, i) => (
@@ -260,7 +260,7 @@ function SpiralNotebook({ children }: { children: React.ReactNode }) {
         background: 'linear-gradient(180deg, var(--porcelain) 0%, var(--canvas-2) 100%)',
         border: '1px solid var(--line-2)',
         borderLeft: '1px dashed rgba(20,20,15,.25)',
-        borderRadius: 12,
+        borderRadius: 0,
         padding: '56px 56px 72px',
         boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
       }}>
@@ -352,7 +352,7 @@ function TracingPaperCard() {
             : 'rgba(252,250,243,.62)',
           backdropFilter: 'blur(.5px)',
           border: '1px solid rgba(20,20,15,.18)',
-          borderRadius: 12,
+          borderRadius: 0,
           padding: '36px 36px 32px',
           boxShadow: 'rgba(0, 0, 0, 0.04) 0px 4px 12px',
           transform: `rotate(${(i - 1) * 1.2}deg)`,

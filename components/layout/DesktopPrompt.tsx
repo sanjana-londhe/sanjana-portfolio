@@ -53,7 +53,7 @@ export default function DesktopPrompt() {
           background: var(--color-surface-cream, #fff8e0);
           color: var(--color-on-cream, #1f1f1f);
           border: 1px solid var(--color-hairline-strong, #c7c7c7);
-          border-radius: var(--radius, 0.625rem);
+          border-radius: 0;
           padding: 28px 24px;
           text-align: center;
           box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
@@ -80,7 +80,7 @@ export default function DesktopPrompt() {
           color: var(--color-on-primary, #fff);
           background: var(--color-primary, #fa520f);
           border: none;
-          border-radius: 999px;
+          border-radius: 0;
           padding: 10px 22px;
           cursor: pointer;
         }

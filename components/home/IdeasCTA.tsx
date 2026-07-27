@@ -7,7 +7,7 @@ export default function IdeasCTA() {
         position: 'relative',
         overflow: 'hidden',
         background: 'var(--canvas-2)',
-        borderRadius: 12,
+        borderRadius: 0,
         padding: '90px 32px 80px',
         textAlign: 'center',
       }}>
