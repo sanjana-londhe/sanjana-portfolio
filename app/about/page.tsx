@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { timeline } from '@/content/timeline'
-import Mark from '@/components/ui/Mark'
-import SkillsSection from '@/components/home/SkillsSection'
 
 export const metadata: Metadata = {
   title: 'About — Sanjana Londhe',
@@ -28,239 +25,150 @@ const GALLERY = [
   '/images/gallery/img_1586.jpg',
 ]
 
-const POLAROIDS = [
-  { caption: 'studio · 2025',     rot: -3,   accent: 'linear-gradient(135deg, #F1D0CB 0%, #B23A2A 100%)', glyph: 'S' },
-  { caption: 'on shipping day',   rot: 1.5,  accent: 'linear-gradient(135deg, #F3E6A1 0%, #6C7A3F 100%)', glyph: 'L' },
-  { caption: 'designerly things', rot: -1.5, accent: 'linear-gradient(135deg, #C9D7DE 0%, #3A4E78 100%)', glyph: '◆' },
-]
+const GIVE = {
+  Tools: ['Figma', 'Pencil & paper', 'Claude Code', 'ChatGPT', 'Framer', 'Notion'],
+  Methods: ['User research', 'Design systems', 'Prototyping', 'Workshop facilitation', 'Funnel analysis', 'IA', '0→1'],
+  Domains: ['B2B SaaS', 'Fintech', 'AI tooling', 'Mobile commerce', 'Internal tooling', 'Evaluation'],
+}
 
+const PRINCIPLES = [
+  { num: '01', title: 'Ask better questions.', body: 'Good design starts with understanding the problem.' },
+  { num: '02', title: 'Learn by shipping.', body: 'I prefer real feedback over assumptions.' },
+  { num: '03', title: 'Make it easy to explain.', body: 'If it’s confusing to describe, it’s probably confusing to use.' },
+  { num: '04', title: 'Notice the small things.', body: 'The details are often what people remember.' },
+]
 
 export default function AboutPage() {
   return (
-    <article>
-
-      {/* ── HERO ── */}
-      <section style={{ padding: '60px 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
-        <div className="about-hero" style={{
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 1fr',
-          gap: 56,
-          alignItems: 'center',
-        }}>
+    <>
+      <section style={{ padding: '56px 32px 0', maxWidth: 1180, margin: '0 auto' }}>
+        <div className="split">
+          <div />
           <div>
-            <div className="mono" style={{ fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--mute)', marginBottom: 20 }}>
-              ◆ Product designer · Bangalore
-            </div>
-            <h1 className="serif" style={{ fontWeight: 700, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
-              Designer.{' '}<em style={{
-                fontStyle: 'normal',
-                backgroundImage: 'url(/images/principle-2.jpg)',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                color: 'transparent',
-                WebkitTextFillColor: 'transparent',
-              }}>Thinker.</em>{' '}Doodler.
-            </h1>
-            <p style={{ marginTop: 24, fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)', maxWidth: '50ch' }}>
-              Hi, I&rsquo;m Sanjana. When I&rsquo;m not pushing pixels, you&rsquo;ll probably find me doodling in a notebook, collecting random stickers, reading fiction, or convincing friends to spend a Sunday morning at Cubbon Park.
+            <p className="hero-copy">
+              Hi, I&rsquo;m Sanjana — a Bangalore-based product designer who believes the best products come from paying attention to people, to details, and to the tiny moments that often go unnoticed.
+              <span className="fade"> When I&rsquo;m not pushing pixels, you&rsquo;ll probably find me doodling in a notebook, collecting random stickers, reading fiction, or convincing friends to spend a Sunday morning at Cubbon Park.</span>
             </p>
-            <p style={{ marginTop: 16, fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)', maxWidth: '50ch' }}>
-              I believe the best products come from paying attention to people, to details, and to the tiny moments that often go unnoticed. That mindset shapes both my work and the way I move through the world.
-            </p>
-            <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill" style={{ marginTop: 32 }}>
-              Get in touch
-            </a>
-          </div>
-
-          <div style={{
-            position: 'relative',
-            width: '100%',
-            aspectRatio: '3 / 4',
-            overflow: 'hidden',
-            border: '1px solid var(--line-2)',
-            borderRadius: 8,
-          }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/about-hero.jpg"
-              alt="Sanjana"
-              style={{ width: '100%', height: '115%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── SKILLS ── */}
-      <SkillsSection />
-
-      {/* ── TIMELINE ── */}
-      <section style={{ padding: '0 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32, marginBottom: 56, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: '32ch' }}>
-            <h2 className="serif" style={{ fontWeight: 700, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
-              Where I&rsquo;ve <Mark color="var(--paint-g)" rotate={1}><span style={{ color: 'var(--paper)' }}>been.</span></Mark>
-            </h2>
-          </div>
-          <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill">Download résumé</a>
-        </div>
-
-        <div style={{
-          background: 'linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 100%)',
-          border: '1px solid var(--line-2)',
-          borderRadius: 12,
-          overflow: 'hidden',
-        }}>
-          {timeline.map((t, i) => (
-            <div key={`${t.company}-${t.role}-${i}`} style={{
-              display: 'grid', gridTemplateColumns: '1fr auto',
-              gap: '4px 40px', padding: '28px 36px',
-              borderBottom: i < timeline.length - 1 ? '1px solid var(--line-2)' : 'none',
-              alignItems: 'start',
-            }} className="tl-row">
-              <div>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 6, flexWrap: 'wrap' }}>
-                  <h3 className="serif" style={{ fontSize: 24, lineHeight: 1.15, letterSpacing: '-0.015em', color: 'var(--ink)' }}>{t.company}</h3>
-                  <span className="mono" style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--paint-r)', fontWeight: 500 }}>{t.role}</span>
-                </div>
-                <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--mute)', maxWidth: '64ch', marginBottom: t.highlights ? 14 : 0 }}>{t.description}</p>
-                {t.highlights && (
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    {t.highlights.map((h, hi) => (
-                      <li key={hi} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 13.5, lineHeight: 1.55, color: 'var(--ink-2)', maxWidth: '64ch' }}>
-                        <span style={{ color: 'var(--paint-r)', flexShrink: 0, fontSize: 10 }}>↑</span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <div className="mono" style={{ fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mute)', fontWeight: 500, whiteSpace: 'nowrap', paddingTop: 4 }}>
-                {t.dateRange}
-              </div>
+            <div className="about-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/about-hero.jpg" alt="Sanjana Londhe" />
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* ── OFF-SCREEN HOURS ── */}
-      <section style={{ padding: '0 32px 80px', maxWidth: 1180, margin: '0 auto' }}>
-        <h2 className="serif" style={{ fontWeight: 700, fontSize: 'clamp(32px, 4.2vw, 58px)', lineHeight: 1.05, letterSpacing: '-0.025em' }}>
-          Off-screen <Mark color="var(--paint-o)" rotate={-1.5}><span style={{ color: 'var(--paper)' }}>hours.</span></Mark>
-        </h2>
-      </section>
-
-      {/* ── IMAGE CAROUSEL ── */}
-      <section style={{ padding: '0 0 100px', overflow: 'hidden',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-        maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-      }}>
-        {[GALLERY.slice(0, 8), GALLERY.slice(8, 16)].map((row, ri) => (
-          <div key={ri} className={`img-track img-track-${ri}`} style={{ display: 'flex', gap: 16, width: 'max-content', marginBottom: ri === 0 ? 16 : 0 }}>
-            {[...row, ...row].map((src, i) => (
-              <div key={i} style={{ width: 300, aspectRatio: '12 / 10', flexShrink: 0, overflow: 'hidden', borderRadius: 12 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <section style={{ padding: '64px 32px', maxWidth: 1180, margin: '0 auto' }}>
+        <div className="split">
+          <div className="label">What I bring<span className="sub">to the team.</span></div>
+          <div className="give-grid">
+            {Object.entries(GIVE).map(([group, items]) => (
+              <div key={group}>
+                <h4>{group}</h4>
+                <ul>{items.map(it => <li key={it}>{it}</li>)}</ul>
               </div>
             ))}
           </div>
-        ))}
-        <style>{`
-          @keyframes scroll-left {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(calc(-300px * 8 - 16px * 8)); }
-          }
-          @keyframes scroll-right {
-            0%   { transform: translateX(calc(-300px * 8 - 16px * 8)); }
-            100% { transform: translateX(0); }
-          }
-          .img-track-0 { animation: scroll-left 38s linear infinite; }
-          .img-track-1 { animation: scroll-right 38s linear infinite; }
-          .img-track:hover { animation-play-state: paused; }
-        `}</style>
+        </div>
+      </section>
+
+      <section style={{ padding: '64px 32px', maxWidth: 1180, margin: '0 auto' }}>
+        <div className="split">
+          <div className="label">How I like to work<span className="sub">A few principles that guide how I think, build, and ship.</span></div>
+          <div className="principle-grid">
+            {PRINCIPLES.map(p => (
+              <div key={p.num} className="principle-cell">
+                <span className="num">{p.num}</span>
+                <h4>{p.title}</h4>
+                <p>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ padding: '64px 32px', maxWidth: 1180, margin: '0 auto' }}>
+        <div className="split">
+          <div className="label">Experience<span className="sub">Mar 2022 — Present</span></div>
+          <div className="exp2">
+            {timeline.map((t, i) => (
+              <div key={`${t.company}-${i}`} className="exp2-row">
+                <div className="exp2-head">
+                  <div>
+                    <div className="exp2-co">{t.company}</div>
+                    <div className="exp2-role">{t.role}</div>
+                  </div>
+                  <div className="exp2-when">{t.dateRange}</div>
+                </div>
+                {t.highlights && (
+                  <ul className="exp2-wins">
+                    {t.highlights.map((h, hi) => <li key={hi}>{h}</li>)}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ padding: '64px 0', maxWidth: 1180, margin: '0 auto' }}>
+        <div style={{ padding: '0 32px' }}>
+          <div className="label">Off-screen hours</div>
+        </div>
+        <div className="photo-marquee">
+          <div className="photo-marquee-track">
+            {[...GALLERY, ...GALLERY].map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={src} alt="" aria-hidden={i >= GALLERY.length || undefined} />
+            ))}
+          </div>
+        </div>
       </section>
 
       <style>{`
-        @media (max-width: 880px) {
-          .about-hero { grid-template-columns: 1fr !important; }
-          .tl-row { grid-template-columns: 1fr !important; }
-          .section-subtext { text-align: left !important; }
+        .split { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+        .split .label { font-size: 17px; color: var(--ink); }
+        .split .label .sub { display: block; margin-top: 4px; color: var(--mute); font-size: 16px; }
+        .hero-copy { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.03em; max-width: 62ch; font-weight: 500; color: var(--ink); }
+        .hero-copy .fade { color: var(--mute); font-weight: 400; }
+        .about-photo { margin-top: 48px; max-width: 640px; border-radius: 12px; overflow: hidden; }
+        .about-photo img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; }
+
+        .give-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+        .give-grid h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--mute); margin: 0 0 14px; }
+        .give-grid ul { list-style: none; display: flex; flex-direction: column; gap: 9px; padding: 0; margin: 0; }
+        .give-grid li { color: var(--ink); font-size: 16.5px; }
+
+        .principle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); }
+        .principle-cell { background: var(--paper); padding: 30px 28px; }
+        .principle-cell .num { display: block; font-size: 15px; color: var(--mute-2); font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+        .principle-cell h4 { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px; color: var(--ink); }
+        .principle-cell p { font-size: 16.5px; color: var(--mute); line-height: 1.55; margin: 0; }
+
+        .exp2 { display: flex; flex-direction: column; }
+        .exp2-row { padding: 22px 0; border-bottom: 1px solid var(--line-2); }
+        .exp2-row:first-child { border-top: 1px solid var(--line-2); }
+        .exp2-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+        .exp2-co { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+        .exp2-role { font-size: 15px; color: var(--mute); margin-top: 3px; }
+        .exp2-when { font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .exp2-wins { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding: 0; }
+        .exp2-wins li { font-size: 14.5px; color: var(--mute-2); line-height: 1.5; padding-left: 15px; position: relative; }
+        .exp2-wins li::before { content: '↑'; position: absolute; left: 0; }
+
+        .photo-marquee { overflow: hidden; margin-top: 24px; width: 100%; }
+        .photo-marquee-track { display: flex; gap: 12px; width: max-content; animation: photoMarquee 45s linear infinite; padding: 0 32px; }
+        .photo-marquee-track:hover { animation-play-state: paused; }
+        .photo-marquee-track img { flex-shrink: 0; width: 200px; height: 260px; object-fit: cover; border-radius: 8px; }
+        @keyframes photoMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) { .photo-marquee-track { animation: none; } }
+
+        @media (max-width: 760px) {
+          .split { grid-template-columns: 1fr; gap: 18px; }
+          .about-photo { max-width: 100%; }
+          .give-grid { grid-template-columns: 1fr 1fr; }
+          .principle-grid { grid-template-columns: 1fr; }
         }
       `}</style>
-    </article>
+    </>
   )
 }
-
-/* ─── POLAROID STACK ─── */
-function PolaroidStack() {
-  return (
-    <div style={{
-      position: 'relative',
-      minHeight: 420,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }}>
-      {POLAROIDS.map((p, i) => (
-        <div key={p.caption} style={{
-          position: 'absolute',
-          width: 240, height: 290,
-          background: 'var(--porcelain)',
-          border: '1px solid rgba(20,20,15,.15)',
-          padding: '14px 14px 0',
-          transform: `rotate(${p.rot}deg) translate(${(i - 1) * 18}px, ${i * 10}px)`,
-          boxShadow: '0 18px 32px -20px rgba(20,20,15,.32), 0 4px 6px rgba(20,20,15,.08)',
-          zIndex: i,
-          transition: 'transform .4s ease',
-        }} className={`pl-${i}`}>
-          {/* photo area */}
-          <div style={{
-            width: '100%',
-            aspectRatio: '1',
-            background: p.accent,
-            position: 'relative',
-            overflow: 'hidden',
-          }}>
-            <span aria-hidden style={{
-              position: 'absolute', inset: 0,
-              background: 'radial-gradient(60% 40% at 40% 25%, rgba(255,255,255,.32), transparent 70%)',
-            }} />
-            <span className="serif" style={{
-              position: 'absolute', inset: 0,
-              display: 'grid', placeItems: 'center',
-              fontSize: 96, fontStyle: 'normal',
-              color: 'rgba(20,20,15,.65)',
-              lineHeight: 1,
-            }}>{p.glyph}</span>
-          </div>
-          {/* caption */}
-          <div className="serif" style={{
-            padding: '12px 4px 0',
-            fontSize: 14, fontStyle: 'normal',
-            color: 'var(--mute)',
-            textAlign: 'center',
-          }}>
-            {p.caption}
-          </div>
-          {/* date stamp */}
-          <div className="mono" style={{
-            position: 'absolute', top: 22, right: 18,
-            fontSize: 8, letterSpacing: '0.06em',
-            color: 'rgba(20,20,15,.45)',
-          }}>
-            · {String(i + 1).padStart(2, '0')} ·
-          </div>
-        </div>
-      ))}
-      <style>{`
-        .pl-0:hover, .pl-1:hover, .pl-2:hover {
-          transform: rotate(0) translate(0,-6px) !important;
-          z-index: 10 !important;
-        }
-      `}</style>
-    </div>
-  )
-}
-
-

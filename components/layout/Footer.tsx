@@ -4,7 +4,7 @@ const PAGES = [
   { label: 'Home',  href: '/' },
   { label: 'Work',  href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Now',   href: '/now' },
+  { label: 'Interests', href: '/now' },
 ]
 
 const CONNECT = [
@@ -20,148 +20,77 @@ const RESOURCES = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-logo mono">Sanjana</div>
-
-        <h2 className="serif" style={{
-          fontWeight: 700,
-          fontSize: 'clamp(32px, 4.5vw, 56px)',
-          lineHeight: 1.15,
-          letterSpacing: '-0.025em',
-          color: '#fff',
-          marginBottom: 24,
-        }}>
-          Let&rsquo;s build something<br /><em style={{ fontStyle: 'italic', fontWeight: 500 }}>worth using.</em>
-        </h2>
-
-        <p style={{
-          fontSize: 16,
-          lineHeight: 1.6,
-          color: 'rgba(214,224,255,.75)',
-          maxWidth: '46ch',
-          margin: '0 auto 32px',
-        }}>
-          Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.
-        </p>
-
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 64, flexWrap: 'wrap' }}>
-          <a href="mailto:sanjanalondhe81@gmail.com" className="footer-btn footer-btn-primary">
-            Let&rsquo;s talk
-          </a>
-          <a href="/download/sanjana_londhe_resume.pdf" className="footer-btn footer-btn-secondary">
-            View resume
-          </a>
+    <>
+      <section className="contact" id="contact">
+        <div className="foot-wrap">
+          <span className="contact-label">Get in touch</span>
+          <h2 className="serif contact-h2">
+            Let&rsquo;s build something<br /><em>worth using.</em>
+          </h2>
+          <p className="contact-sub">Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.</p>
+          <div className="contact-links">
+            <a href="mailto:sanjanalondhe81@gmail.com" className="hero-link-style">Get in touch →</a>
+          </div>
         </div>
+      </section>
 
-        <div className="footer-cols">
-          <FootCol title="Navigation" items={PAGES} />
-          <FootCol title="Connect" items={CONNECT} />
-          <FootCol title="Resources" items={RESOURCES} />
+      <div className="wordmark">SanjanaLondhe</div>
+
+      <footer className="site-footer">
+        <div className="foot-wrap">
+          <div className="foot-cols">
+            <FootCol title="Navigation" items={PAGES} />
+            <FootCol title="Connect" items={CONNECT} />
+            <FootCol title="Resources" items={RESOURCES} />
+          </div>
+          <div className="foot-bottom">
+            <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+            <span>Built with Claude Code, shipped with Vercel</span>
+          </div>
         </div>
-      </div>
-
-      <div className="footer-bottom">
-        <div>© MMXXVI Sanjana Londhe. All rights reserved.</div>
-        <div>Built with Claude Code, shipped with Vercel</div>
-      </div>
+      </footer>
 
       <style>{`
-        .site-footer {
-          background-color: var(--ink);
-          background-image: linear-gradient(rgba(4, 10, 30, .55), rgba(4, 10, 30, .55)), url('/images/cta-primary-bg.jpg');
-          background-size: cover;
-          background-position: center;
-          color: #fff;
-          padding: 80px 32px 0;
-          text-align: center;
+        .foot-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+        .contact { border-top: 1px solid var(--line-2); text-align: center; padding: 90px 0; }
+        .contact-label { display: block; margin-bottom: 18px; color: var(--mute); font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .contact-h2 { font-weight: 600; font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
+        .contact-h2 em { font-style: italic; font-weight: 400; color: var(--mute); }
+        .contact-sub { font-size: 18px; color: var(--mute); max-width: 44ch; margin: 20px auto 0; line-height: 1.6; }
+        .contact-links { display: flex; gap: 28px; margin: 32px auto 0; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .hero-link-style { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+        .hero-link-style:hover { gap: 10px; transition: gap .15s ease; }
+        .wordmark {
+          text-align: center; font-weight: 700; letter-spacing: -0.05em;
+          font-size: clamp(66px, 15vw, 192px); line-height: 1;
+          color: var(--line-2);
+          padding: 40px 0 20px; overflow: hidden; white-space: nowrap;
         }
-        .footer-inner {
-          max-width: 720px;
-          margin: 0 auto;
-        }
-        .footer-logo {
-          font-size: 13px;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: rgba(186,206,255,.65);
-          margin-bottom: 32px;
-        }
-        .footer-btn {
-          display: inline-flex;
-          align-items: center;
-          height: 44px;
-          padding: 0 22px;
-          border-radius: 8px;
-          font-size: 14px;
-          font-weight: 500;
-        }
-        .footer-btn-primary {
-          background: #fff;
-          color: var(--ink);
-        }
-        .footer-btn-secondary {
-          background: var(--canvas-2);
-          color: var(--ink);
-        }
-        .footer-cols {
-          display: flex;
-          justify-content: center;
-          gap: 64px;
-          flex-wrap: wrap;
-          padding-bottom: 72px;
-        }
-        .foot-col-title {
-          font-size: 10.5px;
-          font-weight: 500;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: rgba(186,206,255,.55);
-          margin-bottom: 16px;
-        }
-        .foot-col-link {
-          display: block;
-          font-size: 14px;
-          color: rgba(225,232,255,.82);
-          text-decoration: underline;
-          text-decoration-style: dashed;
-          text-decoration-color: rgba(186,206,255,.35);
-          text-underline-offset: 3px;
-          padding: 5px 0;
-          transition: color .15s ease;
-        }
-        .foot-col-link:hover { color: #fff; }
-        .footer-bottom {
-          display: flex;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 14px;
-          max-width: 1180px;
-          margin: 0 auto;
-          padding: 22px 0;
-          border-top: 1px solid rgba(186,206,255,.18);
-          font-family: var(--font-jetbrains-mono), monospace;
-          font-size: 10.5px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: rgba(186,206,255,.5);
-        }
+        .site-footer { border-top: 1px solid var(--line-2); padding: 44px 0 28px; }
+        .foot-cols { display: grid; grid-template-columns: repeat(3, auto); gap: 56px; justify-content: start; }
+        .foot-cols h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute-2); font-weight: 600; margin-bottom: 14px; }
+        .foot-col { display: flex; flex-direction: column; gap: 9px; }
+        .foot-cols a { font-size: 16px; color: var(--mute); }
+        .foot-cols a:hover { color: var(--ink); }
+        .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 14.5px; color: var(--mute-2); }
         @media (max-width: 600px) {
-          .footer-cols { gap: 36px; }
+          .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
         }
       `}</style>
-    </footer>
+    </>
   )
 }
 
 function FootCol({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div>
-      <div className="foot-col-title">{title}</div>
+    <div className="foot-col">
+      <h5>{title}</h5>
       {items.map(it => (
-        <Link key={it.label} href={it.href} className="foot-col-link">
-          {it.label}
-        </Link>
+        it.href.startsWith('http') || it.href.startsWith('mailto') ? (
+          <a key={it.label} href={it.href}>{it.label}</a>
+        ) : (
+          <Link key={it.label} href={it.href}>{it.label}</Link>
+        )
       ))}
     </div>
   )

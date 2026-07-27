@@ -4,182 +4,78 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
-const LINKS = [
-  { href: '/work',   label: 'Work' },
-  { href: '/about',  label: 'About' },
-  { href: '/now',    label: 'Now' },
-]
+function useClock() {
+  const [time, setTime] = useState('--:--:--')
+  useEffect(() => {
+    const tick = () => setTime(new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }))
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [])
+  return time
+}
 
 export default function SiteNav() {
-  const [open, setOpen] = useState(false)
   const pathname = usePathname()
-
-  useEffect(() => { setOpen(false) }, [pathname])
+  const time = useClock()
+  const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [open])
+    const footer = document.querySelector('footer.site-footer')
+    if (!footer) return
+    const io = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting), { threshold: 0 })
+    io.observe(footer)
+    return () => io.disconnect()
+  }, [pathname])
+
+  const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href))
 
   return (
-    <>
-      <nav style={{
-        position: 'fixed',
-        top: 20,
-        left: 0,
-        right: 0,
-        zIndex: 50,
+    <header className="site-nav" style={{
+      position: 'sticky',
+      top: 0,
+      zIndex: 50,
+      background: 'var(--paper)',
+      transform: hidden ? 'translateY(-100%)' : 'translateY(0)',
+      transition: 'transform .3s ease',
+    }}>
+      <nav className="nav-row" style={{
+        maxWidth: 1180,
+        margin: '0 auto',
+        padding: '14px 32px',
         display: 'flex',
-        justifyContent: 'center',
-        padding: '0 20px',
+        justifyContent: 'space-between',
+        alignItems: 'center',
       }}>
-        <div className="nav-pill" style={{
-          width: '100%',
-          maxWidth: 1180,
-          height: 64,
-          display: 'flex',
-          alignItems: 'center',
-          background: 'rgba(255,255,255,.85)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(21,35,63,.07)',
-          borderRadius: 18,
-          boxShadow: '0 12px 32px rgba(21,35,63,.14)',
-          padding: '0 10px 0 22px',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', flex: 1 }}>
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <svg width="30" height="30" viewBox="0 0 128 128" aria-hidden focusable="false">
-                <path fill="#64b5f6" d="M112.53 62.38a20.29 20.29 0 0 0 .3-3.45 21.5 21.5 0 0 0-29.29-19.67A35.32 35.32 0 0 0 54.5 24c-19 0-34.57 15-34.93 33.68a21.19 21.19 0 0 0 2 42.32h87.12a19 19 0 0 0 3.85-37.62Z" />
-                <circle cx="62" cy="58" r="4" fill="#1E3A8A" />
-                <circle cx="86" cy="58" r="4" fill="#1E3A8A" />
-                <path d="M58 72c5 7 21 7 26 0" stroke="#1E3A8A" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-              </svg>
-              <span className="serif" style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
-                Sanjana
-              </span>
-            </Link>
-          </div>
+        <Link href="/" className="serif" style={{ fontSize: 32, lineHeight: 1, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ink)' }}>
+          Sanjana
+        </Link>
 
-          <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
-            {LINKS.map(l => {
-              const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
-              return (
-                <Link key={l.href} href={l.href} style={{
-                  fontFamily: 'var(--font-inter), "Inter", sans-serif',
-                  fontSize: 14,
-                  fontWeight: 500,
-                  color: active ? 'var(--ink)' : 'var(--mute)',
-                  transition: 'color .2s ease',
-                }}>
-                  {l.label}
-                </Link>
-              )
-            })}
-            <a href="/download/sanjana_londhe_resume.pdf" style={{
-              fontFamily: 'var(--font-inter), "Inter", sans-serif',
-              fontSize: 14,
-              fontWeight: 500,
-              color: 'var(--mute)',
-              transition: 'color .2s ease',
-            }}>
-              Resume
-            </a>
-          </div>
+        <div className="nav-col">
+          <Link href="/work" style={{ color: isActive('/work') ? 'var(--ink)' : 'var(--mute)' }}>Work</Link>
+          <Link href="/about" style={{ color: isActive('/about') ? 'var(--ink)' : 'var(--mute)' }}>About</Link>
+        </div>
 
-          <div className="nav-cta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flex: 1 }}>
-            <a href="mailto:sanjanalondhe81@gmail.com" className="nav-cta-btn">
-              Get in touch
-            </a>
-          </div>
+        <div className="nav-col">
+          <Link href="/now" style={{ color: isActive('/now') ? 'var(--ink)' : 'var(--mute)' }}>Interests</Link>
+          <a href="/download/sanjana_londhe_resume.pdf" style={{ color: 'var(--mute)' }}>Résumé</a>
+        </div>
 
-          <button
-            aria-label="Open menu"
-            aria-expanded={open}
-            onClick={() => setOpen(o => !o)}
-            className="nav-burger"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              width: 40, height: 40,
-              display: 'none',
-              alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer',
-              padding: 0,
-              flexShrink: 0,
-              marginLeft: 8,
-            }}
-          >
-            <span style={{
-              display: 'block',
-              width: 16, height: 1.5,
-              background: 'var(--ink)',
-              boxShadow: open ? 'none' : '0 4px 0 var(--ink), 0 8px 0 var(--ink)',
-              transform: open ? 'rotate(45deg) translateY(0)' : 'translateY(-4px)',
-              position: 'relative',
-            }}>
-              {open && <span style={{
-                display: 'block', width: 16, height: 1.5, background: 'var(--ink)',
-                transform: 'rotate(-90deg)',
-                position: 'absolute', inset: 0,
-              }} />}
-            </span>
-          </button>
+        <div className="nav-col">
+          <span style={{ color: 'var(--ink)' }}>Bangalore, IN</span>
+          <span style={{ color: 'var(--mute)', fontVariantNumeric: 'tabular-nums' }}>{time}</span>
         </div>
       </nav>
-
-      <div style={{
-        position: 'fixed',
-        inset: 0, zIndex: 49,
-        background: 'var(--paper)',
-        display: open ? 'flex' : 'none',
-        flexDirection: 'column',
-        padding: '96px 32px 32px',
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {LINKS.map(l => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="serif" style={{
-              fontSize: 48,
-              lineHeight: 1.05,
-              letterSpacing: '-0.025em',
-              padding: '18px 0',
-              borderBottom: '1px solid var(--line-2)',
-            }}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
-        <div style={{ display: 'flex', gap: 14, marginTop: 40 }}>
-          <a href="mailto:sanjanalondhe81@gmail.com" className="cta-pill">
-            Get in touch
-          </a>
-          <a href="/download/sanjana_londhe_resume.pdf" className="cta-pill secondary">
-            Resume
-          </a>
-        </div>
-      </div>
+      <div style={{ borderTop: '1px solid var(--line-2)' }} />
 
       <style>{`
-        .nav-links a:hover { color: var(--ink); }
-        .nav-cta-btn {
-          display: inline-flex;
-          align-items: center;
-          height: 42px;
-          padding: 0 20px;
-          border-radius: 11px;
-          background: var(--ink);
-          color: #fff;
-          font-family: var(--font-inter), 'Inter', sans-serif;
-          font-size: 14px;
-          font-weight: 500;
-          transition: transform .15s ease, filter .15s ease;
-        }
-        .nav-cta-btn:hover { filter: brightness(1.25); transform: scale(1.02); }
-        @media (max-width: 768px) {
-          .nav-links, .nav-cta { display: none !important; }
-          .nav-burger { display: flex !important; }
+        .nav-col { display: flex; flex-direction: column; gap: 4px; font-size: 15.5px; }
+        .nav-col a:hover { color: var(--ink) !important; }
+        @media (max-width: 760px) {
+          .nav-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 24px; }
+          .nav-col:nth-child(2), .nav-col:nth-child(3) { flex-direction: row; flex-wrap: wrap; gap: 18px; }
         }
       `}</style>
-    </>
+    </header>
   )
 }

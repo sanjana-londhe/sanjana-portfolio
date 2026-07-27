@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <DesktopPrompt />
         <SiteNav />
-        <main id="main" style={{ paddingTop: 108 }}>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <Analytics />
       </body>
