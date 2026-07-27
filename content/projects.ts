@@ -11,7 +11,7 @@ export const projects: Project[] = [
       'Centralized prompt management and reuse across the platform.',
     ],
     impact: 'Adopted by ML engineering',
-    thumbnail: '/images/projects/workbench-hero-preview.jpg',
+    thumbnail: '/images/projects/workbench-thumbnail.jpg',
     thumbnailAlt: 'Prompt workbench interface',
     tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
     caseStudy: {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
       'Improved issue detection before launch by 2×, enabling faster iterations.',
     ],
     impact: 'Shipped to evaluation teams',
-    thumbnail: '/images/agent-simulation-bg.jpg',
+    thumbnail: '/images/projects/agent-simulation-thumbnail.jpg',
     thumbnailAlt: 'Agent simulation interface',
     tags: ['FutureAGI', 'Voice & Chat', 'Evaluation'],
     caseStudy: {
