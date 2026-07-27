@@ -1,10 +1,7 @@
 import Link from 'next/link'
 import type { Project } from '@/lib/types'
 
-const TINTS = ['#F3E9D8', '#DEE6F6', '#DCEEE1', '#F1E3F0']
-
-export default function FeaturedWorkCard({ project, index }: { project: Project; index: number }) {
-  const tint = TINTS[index % TINTS.length]
+export default function FeaturedWorkCard({ project }: { project: Project; index: number }) {
   const isProd = process.env.NODE_ENV === 'production'
   const prodLink = isProd ? project.prodExternalLink : undefined
   const href = project.externalLink ?? prodLink ?? (project.caseStudy ? `/work/${project.slug}` : '/work')
@@ -12,15 +9,13 @@ export default function FeaturedWorkCard({ project, index }: { project: Project;
 
   const inner = (
     <div className="proj-card-inner">
-      <div className="proj-media-frame" style={{ background: tint }}>
-        <div className="proj-media">
-          {project.thumbnailVideo ? (
-            <video src={project.thumbnailVideo} autoPlay muted loop playsInline />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.thumbnail} alt={project.thumbnailAlt} style={{ width: '100%', display: 'block' }} />
-          )}
-        </div>
+      <div className="proj-media">
+        {project.thumbnailVideo ? (
+          <video src={project.thumbnailVideo} autoPlay muted loop playsInline />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={project.thumbnail} alt={project.thumbnailAlt} />
+        )}
       </div>
       <div className="proj-body">
         <div className="proj-head">
@@ -42,9 +37,8 @@ export default function FeaturedWorkCard({ project, index }: { project: Project;
       <style>{`
         .proj-card-inner { background: #fff; border-radius: 0; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(10,10,10,.28); transition: transform .2s ease; }
         .proj-frame:hover .proj-card-inner { transform: translateY(-4px); }
-        .proj-media-frame { padding: 6px; }
-        .proj-media { overflow: hidden; background: #fff; }
-        .proj-media video, .proj-media img { display: block; width: 100%; height: auto; }
+        .proj-media { overflow: hidden; background: #fff; aspect-ratio: 2 / 1.5; }
+        .proj-media video, .proj-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
         .proj-body { padding: 24px 28px 28px; }
         .proj-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 16px; flex-wrap: wrap; }
         .proj-head h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); margin: 0; }

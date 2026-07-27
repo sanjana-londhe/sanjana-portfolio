@@ -13,8 +13,6 @@ export const projects: Project[] = [
     impact: 'Adopted by ML engineering',
     thumbnail: '/images/projects/workbench-hero-preview.jpg',
     thumbnailAlt: 'Prompt workbench interface',
-    thumbnailVideo: '/videos/workbench-hero.mp4',
-    thumbnailVideoContain: true,
     tags: ['FutureAGI', 'Workflows', 'Internal tooling'],
     caseStudy: {
       hero: {
@@ -64,8 +62,6 @@ export const projects: Project[] = [
     impact: 'Shipped to evaluation teams',
     thumbnail: '/images/agent-simulation-bg.jpg',
     thumbnailAlt: 'Agent simulation interface',
-    thumbnailVideo: '/videos/agent-simulation-hero.mp4',
-    thumbnailVideoContain: true,
     tags: ['FutureAGI', 'Voice & Chat', 'Evaluation'],
     caseStudy: {
       hero: {
