@@ -15,8 +15,8 @@ export default function HomePage() {
           <div />
           <div>
             <p className="hero-copy">
-              Sanjana is a Bangalore-based product designer exploring how design and AI shape the way people build and ship.
-              <span className="fade"> Her work blends clarity, structure, and craft — always built on curiosity and care.</span>
+              Sanjana is a Bangalore-based Product Designer exploring how design and AI shape the way people build and ship.
+              <span className="fade"> Her work blends clarity, structure, and craft, built on curiosity and care.</span>
             </p>
             <div className="hero-links">
               <a href="#contact">Get in touch →</a>
