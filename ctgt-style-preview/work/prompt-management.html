@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Workbench: Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .cs-hero .back-link{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--mute); display:inline-block; margin-bottom:28px;
+  }
+  .cs-hero .back-link:hover{color:var(--ink);}
+  .wb-label-row{display:flex; align-items:center; gap:10px; margin-bottom:28px;}
+  .wb-label-row span{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--mute);}
+  .wb-label-row .sep{color:var(--line-2); letter-spacing:0; text-transform:none;}
+  .cs-hero .lede{font-size:16px; color:var(--ink-2); line-height:1.75; border-top:1px solid var(--line); padding-top:36px; margin-top:8px; max-width:66ch;}
+  .cs-hero .lede strong{color:var(--ink);}
+  code.inline-code{font-family:'IBM Plex Mono','SF Mono',monospace; font-size:13px; background:var(--bg-2); border:1px solid var(--line-2); padding:2px 8px; color:var(--ink-2);}
+  .cs-section h2{font-weight:400;}
+  .chapter-label{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:16px; display:block;}
+</style>
+</head>
+<body>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">Work</a>
+  <a href="../about.html">About</a>
+  <a href="../index.html#contact">Contact Me</a>
+</div>
+
+<nav id="siteNav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+      Sanjana Londhe
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="btn on-dark">Contact Me</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="cs-body" style="padding-bottom:0;">
+    <a href="index.html" class="back-link reveal">← All work</a>
+
+    <div class="wb-label-row reveal">
+      <span>FutureAGI</span>
+      <span class="sep">/</span>
+      <span>June 2025</span>
+    </div>
+
+    <h1 class="reveal">Building the Prompt Workbench: version control for AI prompt engineering</h1>
+    <p class="summary reveal">Turning an ad-hoc, overwrite-prone prompt workflow into a structured, versioned, collaborative system, so AI teams can experiment with confidence.</p>
+
+    <div class="cs-tags reveal">
+      <span>Product Design</span>
+      <span>0 → 1 Feature</span>
+      <span>Beta · ~150 Users</span>
+      <span>Prompt Management</span>
+    </div>
+
+    <p class="lede reveal">Led end-to-end design for Prompt Workbench, FutureAGI&rsquo;s dedicated prompt management system, working alongside a PM, 2 engineers, and QA. The product shipped to beta and became the central hub for prompt creation, versioning, comparison, and evaluation across the platform.</p>
+
+    <div class="cs-img reveal">
+      <div class="cs-img-placeholder"><span class="icon">✏️</span>Prompt Workbench: full interface</div>
+    </div>
+  </div>
+</header>
+
+<div class="cs-body">
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">TL;DR</span>
+    <h2>The case study in four lines</h2>
+    <div class="cs-insight-grid">
+      <div class="cs-insight-card">
+        <h4 class="mono" style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:12px;">Situation</h4>
+        <p>Prompts lived hardcoded in application logic. Teams <strong>overwrote working versions accidentally</strong>, had no way to track how a prompt evolved, and couldn&rsquo;t compare iterations before deploying.</p>
+      </div>
+      <div class="cs-insight-card">
+        <h4 class="mono" style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:12px;">My role</h4>
+        <p>Sole product designer. Worked with a PM, 2 engineers, and QA across research, design, and beta rollout, June 2025.</p>
+      </div>
+      <div class="cs-insight-card">
+        <h4 class="mono" style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:12px;">The design</h4>
+        <p>A versioned prompt workspace with <strong>Git-style commits, side-by-side comparison of up to 3 versions, variable support, and integrated evaluation</strong>, all in one continuous flow.</p>
+      </div>
+      <div class="cs-insight-card">
+        <h4 class="mono" style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:12px;">The impact</h4>
+        <p>70% of beta users adopted version history. Teams reported a 50% reduction in time spent recreating lost prompts and a 25% improvement in prompt quality scores.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">Challenge</span>
+    <h2>Prompt engineering without guardrails</h2>
+    <p>As AI-assisted workflows matured at FutureAGI, power users and enterprise teams were iterating heavily on prompt design, tweaking structure, variables, tone, and model parameters to squeeze out better outputs.</p>
+    <p>But there was no systematic way to track that evolution. Prompts ended up hardcoded in application logic, buried in Notion docs, or duplicated across spreadsheets. Changes were hard to track, previous versions were impossible to recover, and there was no consistent way to measure which version actually performed better.</p>
+    <p>The goal: make prompt engineering <strong>repeatable, measurable, and collaborative</strong>, and turn Workbench into the central hub for AI experimentation on the platform.</p>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">Discovery</span>
+    <h2>What user sessions revealed</h2>
+    <p>Through sessions with AI engineers and prompt creators actively using the platform, four sharp patterns emerged that shaped the entire design direction.</p>
+
+    <div class="cs-insight-grid">
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">😬</div>
+        <h4>Accidental overwrites were common</h4>
+        <p>Users regularly destroyed working prompts by editing without saving a copy first. There was no safety net, no undo, no history, no fallback.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">🕳️</div>
+        <h4>No visibility into prompt evolution</h4>
+        <p>Teams had no way to see how a prompt changed over time. The reasoning behind a tweak was gone the moment the page refreshed.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">⚖️</div>
+        <h4>Side-by-side comparison was manual</h4>
+        <p>Comparing two prompt versions meant opening multiple browser tabs and copying outputs into a spreadsheet. Nobody wanted to do it, so most decisions were gut-feel.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">🧑‍💻</div>
+        <h4>Users wanted Git: but simpler</h4>
+        <p>Engineers recognised the pattern immediately: &ldquo;This is just version control for prompts.&rdquo; Non-technical users wanted the same safety, without the Git mental model.</p>
+      </div>
+    </div>
+
+    <p>These four insights locked in the three design pillars: <strong>versioning, comparison, and evaluation.</strong></p>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">Design goals</span>
+    <h2>Four principles to design toward</h2>
+    <div class="cs-goals-grid">
+      <div>
+        <div class="cs-goal-num">01</div>
+        <div class="cs-goal-title">Clarity</div>
+        <p>Visualise prompt evolution and version history so users always know where they are and where they&rsquo;ve been.</p>
+      </div>
+      <div>
+        <div class="cs-goal-num">02</div>
+        <div class="cs-goal-title">Control</div>
+        <p>Let users save, revert, and mark defaults confidently, without fear of destroying something that was working.</p>
+      </div>
+      <div>
+        <div class="cs-goal-num">03</div>
+        <div class="cs-goal-title">Continuity</div>
+        <p>Keep users in flow while editing, testing, and comparing, no context-switching between separate tools or tabs.</p>
+      </div>
+      <div>
+        <div class="cs-goal-num">04</div>
+        <div class="cs-goal-title">Scalability</div>
+        <p>Support models, parameters, tools, and variables within the same workspace so the product grows with advanced users.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="chapter-label">Chapter 01</span>
+    <h2>Five surfaces, one unified workspace</h2>
+    <p>Each design decision maps directly to a pain point from research. Rather than building a feature list, the design was structured as a continuous workflow, from landing on a prompt, to editing, committing, comparing, and evaluating, with no dead ends.</p>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Decision · 01</span>
+      <h3>Prompt landing page: your version history at a glance</h3>
+      <p style="margin-bottom:18px;">The landing page for any prompt shows all versions chronologically, each with a commit message and model details. This directly addressed the &ldquo;no visibility into evolution&rdquo; problem; for the first time, users could see the full arc of a prompt&rsquo;s history in one view.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span>Quick actions via a 3-dot menu per version: Rename, Save, Add Commit, common tasks without navigating away.</span></li>
+        <li><span class="dot">·</span><span>Default versions are visually marked, so there&rsquo;s never ambiguity about which version is live.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">📜</span>Prompt landing page: version history chronology</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Decision · 02</span>
+      <h3>The Workbench: edit, run, and test in one place</h3>
+      <p style="margin-bottom:18px;">The core editing interface supports system, user, and assistant message roles, editable inline with support for media attachments. This mirrors the actual multi-turn structure of real AI conversations, not a simplified single-box editor.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span>Variables via <code class="inline-code">{{variable_name}}</code> syntax, dynamic inputs at runtime without re-opening the editor.</span></li>
+        <li><span class="dot">·</span><span>Dynamic input validation ensures at least one user message before running, preventing silent errors and wasted API calls.</span></li>
+        <li><span class="dot">·</span><span>Multimodal support: image and audio output types can be generated and previewed directly in the Workbench.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">⚡</span>Workbench editor: system / user / assistant message structure with variables</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Decision · 03</span>
+      <h3>Version control and commits: Git, but for everyone</h3>
+      <p style="margin-bottom:18px;">The commit flow was designed to feel familiar to engineers without alienating non-technical users. Every save prompts for a commit message, and users choose between two actions:</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span><strong>Just Commit</strong>: saves the version to history without changing what&rsquo;s live. Safe to use during active iteration.</span></li>
+        <li><span class="dot">·</span><span><strong>Commit &amp; Set as Default</strong>: saves and immediately promotes this version to production. Used when a prompt is ready to ship.</span></li>
+      </ul>
+      <p style="margin-bottom:0;">Visual feedback confirms the save and version tagging, an important trust signal for users who had previously lost work with no warning.</p>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">💾</span>Commit flow: message input, Just Commit vs Commit &amp; Set as Default</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Decision · 04</span>
+      <h3>Side-by-side comparison: up to 3 versions at once</h3>
+      <p style="margin-bottom:18px;">Instead of manually copying outputs to a spreadsheet, users can select up to 3 prompt versions and compare them in a single view. Each column shows output tokens, time taken, and cost, so the comparison is grounded in data, not just text vibes.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span><strong>Sync feature</strong>: mirrors the base prompt structure across comparison columns, so users can isolate the change they&rsquo;re testing without rewriting from scratch.</span></li>
+        <li><span class="dot">·</span><span>Evaluation scores sit inline next to outputs, no separate tab needed to see how each version performed.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">⚖️</span>Version comparison: 3 columns, output + cost + eval scores</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Decision · 05</span>
+      <h3>Prompt evaluation: score before you ship</h3>
+      <p style="margin-bottom:18px;">After running a prompt, users can test it against built-in evaluation metrics: accuracy, relevance, tone, hallucination rate, latency. The eval library is organised into Chat, Audio, and Quality categories so users only see what&rsquo;s relevant to their agent type.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span>Row-level re-runs let users test specific variable combinations without re-running the entire prompt.</span></li>
+        <li><span class="dot">·</span><span>Eval results are comparable across versions, making the decision of &ldquo;which version to promote&rdquo; evidence-based rather than intuition-driven.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">📐</span>Prompt evaluation: metric picker, row-level re-run, results table</div></div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="chapter-label">Chapter 02</span>
+    <h2>Workbench as a platform primitive</h2>
+    <p>The Workbench wasn&rsquo;t designed as a standalone tool, every prompt becomes a reusable asset that connects to the rest of the FutureAGI platform. This was a deliberate architectural decision: if a prompt lives in Workbench, it can be referenced anywhere.</p>
+
+    <div class="cs-platform-grid">
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">📊</div>
+        <h4>Datasets</h4>
+        <p>Run any prompt against dataset rows to generate model outputs at scale, batch testing without leaving the platform.</p>
+      </div>
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">🧪</div>
+        <h4>Experiments</h4>
+        <p>Compare prompt versions side-by-side on the same data to measure which performs better before promoting.</p>
+      </div>
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">🔬</div>
+        <h4>Evaluation</h4>
+        <p>Score prompt outputs with 70+ built-in metrics, accuracy, tone, hallucination, latency, to measure quality systematically.</p>
+      </div>
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">🤖</div>
+        <h4>Simulation</h4>
+        <p>Use prompts directly in agent simulations, test how your prompt behaves when an AI agent runs it against real-world scenarios.</p>
+      </div>
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">📈</div>
+        <h4>Observability</h4>
+        <p>Link a prompt to production traces and see exactly how it performs on real traffic, closing the loop between what you write and what you ship.</p>
+      </div>
+      <div class="cs-platform-card">
+        <div class="cs-platform-icon">⚙️</div>
+        <h4>SDK &amp; API</h4>
+        <p>Fetch any versioned prompt programmatically at runtime, deploy a prompt update without touching application code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">Impact</span>
+    <h2>Beta results across ~150 users</h2>
+    <p>The Prompt Workbench shipped to beta with ~150 users. Across that cohort, the metrics we tracked showed the design was working, users weren&rsquo;t just adopting the features, they were changing their workflow.</p>
+
+    <div class="cs-metrics-grid">
+      <div>
+        <div class="cs-metric-num">70%</div>
+        <div class="cs-metric-label">of users adopted version history</div>
+      </div>
+      <div>
+        <div class="cs-metric-num">50%</div>
+        <div class="cs-metric-label">reduction in time recreating lost prompts</div>
+      </div>
+      <div>
+        <div class="cs-metric-num">30%</div>
+        <div class="cs-metric-label">improvement in prompt experimentation satisfaction</div>
+      </div>
+      <div>
+        <div class="cs-metric-num">25%</div>
+        <div class="cs-metric-label">increase in prompt quality scores via eval ratings</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section reveal">
+    <span class="cs-section-label">Learnings</span>
+    <ul class="cs-reflection-list">
+      <li><span class="dash">·</span><span>The hardest design challenge wasn&rsquo;t the features, it was finding the right abstraction. &ldquo;Git for prompts&rdquo; is correct technically, but the mental model had to be rebuilt for users who don&rsquo;t think in branches and commits. The two-button commit (Just Commit vs Commit &amp; Set as Default) was the simplest version of that abstraction that still gave engineers full control.</span></li>
+      <li><span class="dash">·</span><span>Designing for loss aversion first unlocked adoption. Users didn&rsquo;t start with comparison or evaluation, they started with &ldquo;can I get my old version back?&rdquo; Getting that answer to a confident yes was what made them trust the rest of the system.</span></li>
+      <li><span class="dash">·</span><span>Platform integration was a multiplier, not a feature. A prompt that lives in Workbench can be tested in Datasets, evaluated, fed into Optimization, used in Simulation, and fetched via SDK. That reusability made Workbench worth maintaining, not just worth building.</span></li>
+      <li><span class="dash">·</span><span>Balancing power-user needs with everyday usability was the core tension throughout. The Sync feature in comparison mode is a good example: power users needed it for precision testing, but it had to be invisible enough that casual users weren&rsquo;t confused by it.</span></li>
+    </ul>
+  </section>
+
+  <div style="margin-top:80px; padding-top:32px; border-top:1px solid var(--line);">
+    <a href="index.html" class="mono" style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute);">← Back to all work</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+          Sanjana Londhe
+        </div>
+        <p style="color:var(--on-dark-mute); font-size:14px; max-width:32ch;">Product designer working on AI-native products — SaaS, fintech, and ecommerce.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Work</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="../../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>Design-language study, inspired by ctgt.ai — content and PRD from sanjana.design</div>
+      <div>© 2026 Sanjana Londhe</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

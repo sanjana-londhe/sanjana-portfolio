@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Work — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --bg:#FFFFFF; --ink:#0A0A0A; --ink-2:#8C8C8C; --ink-3:#B8B8B8;
+    --line:rgba(10,10,10,.12); --pill-bg:#111111; --pill-tx:#FFFFFF;
+    --tint-1:#F3E9D8; --tint-2:#DEE6F6; --tint-3:#DCEEE1; --tint-4:#F1E3F0;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Instrument Sans',sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header.nav{ position:sticky; top:0; z-index:50; background:var(--bg); transition:transform .3s ease; }
+  header.nav.nav-hidden{ transform:translateY(-100%); }
+  .nav-row{ max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:46px; line-height:1; font-weight:700; letter-spacing:-0.04em; }
+  .logo sup{ font-size:16px; font-weight:600; }
+  .nav-col{ display:flex; flex-direction:column; gap:4px; font-size:16.5px; }
+  .nav-col a{ color:var(--ink-2); } .nav-col a:hover{ color:var(--ink); }
+  .nav-col a.active{ color:var(--ink); }
+  .nav-col span.loc{ color:var(--ink); }
+  .nav-col span.time{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  header.nav .rule{ border-top:1px solid var(--line); }
+  @media (max-width:760px){ .nav-row{ flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px; } .nav-col:nth-child(2), .nav-col:nth-child(3){ flex-direction:row; flex-wrap:wrap; gap:20px; } }
+
+  section{ padding:64px 0; }
+  .split{ display:grid; grid-template-columns:190px 1fr; gap:40px; align-items:start; }
+  .split .label{ font-size:17px; }
+  .split .label .sub{ display:block; margin-top:4px; color:var(--ink-2); font-size:16px; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:18px; } }
+
+  .hero{ padding-top:56px; padding-bottom:8px; }
+  h1.title{ font-size:clamp(34px,5vw,54px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; }
+
+  .hero-row{ align-items:start; padding-top:56px; }
+  .hero-copy{ font-size:clamp(26px,3.2vw,38px); line-height:1.4; letter-spacing:-0.03em; max-width:56ch; font-weight:500; color:var(--ink); }
+  .hero-copy .fade{ color:var(--ink-2); font-weight:400; }
+  .hero-links{ display:flex; justify-content:space-between; gap:36px; margin-top:28px; font-size:17px; font-weight:500; }
+  .hero-links a{ display:inline-flex; align-items:center; gap:6px; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-links a:hover{ gap:10px; transition:gap .15s ease; }
+  #proj-list{ margin-top:56px; }
+
+  .proj{ margin-top:40px; }
+  .proj-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; gap:16px; flex-wrap:wrap; }
+  .proj-head h3{ font-size:22px; font-weight:600; letter-spacing:-0.03em; }
+  .proj-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pill{ font-size:14px; font-weight:600; background:var(--pill-bg); color:var(--pill-tx); padding:4px 10px; border-radius:3px; white-space:nowrap; }
+  .pill.ghost{ background:transparent; color:var(--ink-2); border:1px solid var(--line); }
+  .pill.wip{ background:transparent; color:#b8860b; border:1px solid #e8d8b0; }
+
+  .proj-frame{ display:block; border-radius:8px; transition:transform .2s ease; }
+  .proj-frame:hover{ transform:translateY(-4px); }
+  .proj-card-inner{ background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 20px 50px -20px rgba(10,10,10,.28); }
+  .proj-media-frame{ padding:6px; }
+  .proj-media-frame.t1{ background:var(--tint-1); } .proj-media-frame.t2{ background:var(--tint-2); }
+  .proj-media-frame.t3{ background:var(--tint-3); } .proj-media-frame.t4{ background:var(--tint-4); }
+  .proj-media{ overflow:hidden; background:#fff; }
+  .proj-media video{ display:block; width:100%; height:auto; }
+  .proj-media img.contain{ display:block; width:60%; margin:40px auto; }
+  .proj-body{ padding:24px 28px 28px; }
+  .mini-list{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .mini-list li{ font-size:16px; color:var(--ink-2); line-height:1.55; padding-left:16px; position:relative; }
+  .mini-list li::before{ content:'•'; position:absolute; left:0; color:var(--ink-3); }
+  .mini-impact{ font-size:13.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink); margin-top:18px; }
+  @media (max-width:760px){ .proj-body{ padding:20px; } }
+
+  /* ── old work ── */
+  .old-list{ display:flex; flex-direction:column; }
+  .old-row{ display:grid; grid-template-columns:280px 1fr; gap:28px; padding:32px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .old-row:first-child{ border-top:1px solid var(--line); }
+  .old-row img{ width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  .old-row h4{ font-size:20px; font-weight:600; letter-spacing:-0.02em; margin-bottom:8px; }
+  .old-row p{ font-size:16px; color:var(--ink-2); line-height:1.6; max-width:60ch; margin-bottom:12px; }
+  .old-row .old-link{ font-size:14.5px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; display:inline-flex; align-items:center; gap:6px; }
+  @media (max-width:700px){ .old-row{ grid-template-columns:1fr; } }
+
+  /* ── ui carousel ── */
+  .ui-marquee{ overflow:hidden; width:100%; }
+  .ui-marquee-track{ display:flex; gap:24px; width:max-content; animation:uiMarquee 34s linear infinite; padding:0 24px; }
+  .ui-marquee-track:hover{ animation-play-state:paused; }
+  .ui-card{ height:412.23px; width:auto; aspect-ratio:14/9; flex-shrink:0; border:none; border-radius:0; background:#FAFAFA; display:flex; align-items:center; justify-content:center; color:var(--ink-3); font-size:13px; overflow:hidden; }
+  .ui-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ui-card img.anchor-bottom{ object-position:center 95%; }
+  .ui-card img.anchor-top-10{ object-position:center 40%; }
+  .ui-card.portrait{ aspect-ratio:9/14; }
+  .ui-card.ratio-12-9{ aspect-ratio:12/9; }
+  .ui-card.ratio-9-12{ aspect-ratio:9/12; }
+  @keyframes uiMarquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .ui-marquee-track{ animation:none; } }
+  @media (max-width:760px){ .ui-card{ height:303.75px; } }
+
+  /* ── custom cursor ── */
+  @media (hover:hover) and (pointer:fine){
+    body{ cursor:none; }
+    a, button{ cursor:none; }
+    .cursor-dot{
+      position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+      background:var(--ink); pointer-events:none; z-index:9999;
+      transform:translate(-50%,-50%); transition:width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1), background .28s ease;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:600; letter-spacing:.01em; color:#fff; text-align:center; line-height:1.35;
+    }
+    .cursor-dot.hover-project{ width:104px; height:104px; }
+  }
+
+  .contact{ border-top:1px solid var(--line); text-align:center; padding:90px 0; }
+  .contact .label{ display:block; margin-bottom:18px; color:var(--ink-2); font-size:15px; text-transform:uppercase; letter-spacing:0.06em; }
+  .contact h2{ font-size:clamp(34px,5vw,54px); font-weight:600; letter-spacing:-0.04em; line-height:1.15; }
+  .contact h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  .contact-sub{ font-size:18px; color:var(--ink-2); max-width:44ch; margin:20px auto 0; line-height:1.6; }
+  .contact-links{ display:flex; gap:28px; margin:32px auto 0; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .hero-link-style{ display:inline-flex; align-items:center; gap:6px; font-size:17px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-link-style:hover{ gap:10px; transition:gap .15s ease; }
+
+  .wordmark{ text-align:center; font-weight:700; letter-spacing:-0.05em; font-size:clamp(66px,15vw,192px); line-height:1; color:var(--ink-3); padding:40px 0 20px; overflow:hidden; white-space:nowrap; }
+
+  footer{ border-top:1px solid var(--line); padding:44px 0 28px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(3,auto); gap:56px; justify-content:start; }
+  .foot-cols h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; margin-bottom:14px; }
+  .foot-cols .col{ display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:16px; color:var(--ink-2); }
+  .foot-cols a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+  .foot-credit{ text-align:center; font-size:14.5px; color:var(--ink-3); padding:18px 32px 0; }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:32px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a class="logo" href="4.html">Sanjana</a>
+    <div class="nav-col">
+      <a href="4-work.html" class="active">Work</a>
+      <a href="4-about.html">About</a>
+    </div>
+    <div class="nav-col">
+      <a href="4-now.html">Interests</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf">Résumé</a>
+    </div>
+    <div class="nav-col">
+      <span class="loc">Bangalore, IN</span>
+      <span class="time" id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="split" id="proj-list" style="padding-top:56px">
+      <div class="label">Featured work<span class="sub">2025 — 2026</span></div>
+      <div>
+
+        <div class="proj">
+          <a class="proj-frame t1" href="4-workbench.html">
+            <div class="proj-card-inner">
+              <div class="proj-media-frame t1">
+                <div class="proj-media">
+                  <video src="../public/videos/workbench-hero.mp4" autoplay muted loop playsinline></video>
+                </div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-head">
+                  <h3>Workbench: version control for prompt engineering</h3>
+                  <div class="proj-tags"><span class="pill">FutureAGI</span><span class="pill ghost">Workflows</span><span class="pill ghost">Internal tooling</span></div>
+                </div>
+                <ul class="mini-list">
+                  <li>2× faster prompt iterations.</li>
+                  <li>Better cross-functional collaboration.</li>
+                  <li>Centralized prompt management and reuse across the platform.</li>
+                </ul>
+                <div class="mini-impact">↑ Adopted by ML engineering</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="proj">
+          <a class="proj-frame t2" href="4-agent-simulation.html">
+            <div class="proj-card-inner">
+              <div class="proj-media-frame t2">
+                <div class="proj-media">
+                  <video src="../public/videos/agent-simulation-hero.mp4" autoplay muted loop playsinline></video>
+                </div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-head">
+                  <h3>Simulation for Chat and Voice Agents</h3>
+                  <div class="proj-tags"><span class="pill">FutureAGI</span><span class="pill ghost">Voice &amp; Chat</span><span class="pill ghost">Evaluation</span></div>
+                </div>
+                <ul class="mini-list">
+                  <li>Reduced testing effort by 60–70% through automated scenario generation.</li>
+                  <li>Cut pre-production validation time by 50%.</li>
+                  <li>Improved issue detection before launch by 2×, enabling faster iterations.</li>
+                </ul>
+                <div class="mini-impact">↑ Shipped to evaluation teams</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="proj">
+          <a class="proj-frame t3" href="https://orin-hazel.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="proj-card-inner">
+              <div class="proj-media-frame t3">
+                <div class="proj-media">
+                  <video src="../public/videos/orin/orin-demo.mp4" autoplay muted loop playsinline></video>
+                </div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-head">
+                  <h3>Orin</h3>
+                  <div class="proj-tags"><span class="pill">Built with Claude Code</span><span class="pill ghost">Productivity</span></div>
+                </div>
+                <ul class="mini-list">
+                  <li>Captures and plans the in-between tasks that never made it onto the big roadmap.</li>
+                  <li>Designed, built, and shipped solo as a live working product.</li>
+                  <li>Used daily to run my own task and project workflow.</li>
+                </ul>
+                <div class="mini-impact">↑ Shipped as a side project</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="label">Old work<span class="sub">Earlier projects and side gigs.</span></div>
+      <div class="old-list">
+        <a class="old-row" href="https://www.figma.com/proto/6IjeovpjwRZpEKU0yhoIPz/GCC-casestudy?node-id=13-206&t=YEgpcQI49Uu0Xk0T-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer">
+          <img src="../public/images/projects/good-creator-co.png" alt="The Good Creator Co. product screens" />
+          <div>
+            <h4>The Good Creator Co.</h4>
+            <p>A SaaS platform connecting influencers with brands and small businesses for barter or paid campaigns.</p>
+            <span class="old-link">View proto ↗</span>
+          </div>
+        </a>
+        <a class="old-row" href="https://www.figma.com/proto/bFiWN5BgMZjCX35EGmYvcV/FlyFin-Casestudy?node-id=3-83&t=U7qUFLvJXMs30Cin-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A83" target="_blank" rel="noopener noreferrer">
+          <img src="../public/images/projects/flyfin-membership.png" alt="FlyFin membership program app screen" />
+          <div>
+            <h4>FlyFin Membership Program</h4>
+            <p>Helping freelancers in their financial journey by providing premium services. Nov 2023 – Jan 2024.</p>
+            <span class="old-link">View proto ↗</span>
+          </div>
+        </a>
+        <a class="old-row" href="https://app.notion.com/p/sanjanaa/ScoopWhoop-Live-on-31st-March-3f5e5fd8f6d945859abfd10da7178d81?source=copy_link" target="_blank" rel="noopener noreferrer">
+          <img src="../public/images/projects/sw-premier-league.png" alt="SW Premier League prediction game screens" />
+          <div>
+            <h4>SW Premier League</h4>
+            <p>A cricket prediction game for ScoopWhoop, letting fans predict IPL match outcomes, climb a live leaderboard, and win prizes through the season.</p>
+            <span class="old-link">View notes ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="ui-marquee">
+    <div class="ui-marquee-track">
+      <div class="ui-card"><img class="anchor-bottom" src="../public/images/projects/website-mockup.png" alt="Website mockup UI" /></div>
+      <div class="ui-card"><img src="../public/images/projects/appstore.png" alt="App Store listing UI" /></div>
+      <div class="ui-card"><img class="anchor-top-10" src="../public/images/projects/trace.png" alt="Trace UI" /></div>
+      <div class="ui-card ratio-12-9"><img src="../public/images/projects/graphs.png" alt="Analytics dashboard UI" /></div>
+      <div class="ui-card ratio-12-9"><img src="../public/images/projects/popxo.png" alt="PopXo UI" /></div>
+      <div class="ui-card ratio-9-12"><img src="../public/images/projects/partnership.png" alt="Partnership UI" /></div>
+      <div class="ui-card portrait"><img src="../public/images/projects/download-screen.png" alt="Download screen UI" /></div>
+      <div class="ui-card portrait"><img src="../public/images/projects/bigboss.png" alt="Bigg Boss Squad campaign UI" /></div>
+      <div class="ui-card" aria-hidden="true"><img class="anchor-bottom" src="../public/images/projects/website-mockup.png" alt="" /></div>
+      <div class="ui-card" aria-hidden="true"><img src="../public/images/projects/appstore.png" alt="" /></div>
+      <div class="ui-card" aria-hidden="true"><img class="anchor-top-10" src="../public/images/projects/trace.png" alt="" /></div>
+      <div class="ui-card ratio-12-9" aria-hidden="true"><img src="../public/images/projects/graphs.png" alt="" /></div>
+      <div class="ui-card ratio-12-9" aria-hidden="true"><img src="../public/images/projects/popxo.png" alt="" /></div>
+      <div class="ui-card ratio-9-12" aria-hidden="true"><img src="../public/images/projects/partnership.png" alt="" /></div>
+      <div class="ui-card portrait" aria-hidden="true"><img src="../public/images/projects/download-screen.png" alt="" /></div>
+      <div class="ui-card portrait" aria-hidden="true"><img src="../public/images/projects/bigboss.png" alt="" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">Get in touch</span>
+    <h2>Let&rsquo;s build something<br><em>worth using.</em></h2>
+    <p class="contact-sub">Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.</p>
+    <div class="contact-links">
+      <a class="hero-link-style" href="mailto:sanjanalondhe81@gmail.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wordmark">SanjanaLondhe</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="col">
+        <h5>Navigation</h5>
+        <a href="4.html">Home</a>
+        <a href="4-work.html">Work</a>
+        <a href="4-about.html">About</a>
+        <a href="4-now.html">Interests</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">X (Twitter)</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="col">
+        <h5>Resources</h5>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+      <span>Built with Claude Code, shipped with Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    var now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12:false });
+    el.textContent = now;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.addEventListener('mousemove', function(e){
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.proj-frame').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        cursor.classList.add('hover-project');
+        cursor.innerHTML = 'View<br>case study';
+      });
+      el.addEventListener('mouseleave', function(){
+        cursor.classList.remove('hover-project');
+        cursor.textContent = '';
+      });
+    });
+  })();
+
+  (function(){
+    var nav = document.querySelector('header.nav');
+    var footer = document.querySelector('footer');
+    if(!nav || !footer) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        nav.classList.toggle('nav-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    io.observe(footer);
+  })();
+</script>
+
+</body>
+</html>

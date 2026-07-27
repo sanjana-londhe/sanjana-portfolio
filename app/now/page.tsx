@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Mark from '@/components/ui/Mark'
+import CraftCarousel from '@/components/ui/CraftCarousel'
+import BookCarousel from '@/components/ui/BookCarousel'
 
 export const metadata: Metadata = {
   title: 'Now — Sanjana Londhe',
@@ -151,6 +153,9 @@ export default function NowPage() {
           </div>
         </div>
       </section>
+
+      <BookCarousel />
+      <CraftCarousel />
 
       <style>{`
         @media (max-width: 880px) {

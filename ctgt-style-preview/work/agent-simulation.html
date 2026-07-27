@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Simulation — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="cursor-follow" id="cursorFollow">View Study</div>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">Work</a>
+  <a href="../about.html">About</a>
+  <a href="../index.html#contact">Contact Me</a>
+</div>
+
+<nav id="siteNav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+      Sanjana Londhe
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="btn on-dark">Contact Me</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="cs-body" style="padding-bottom:0;">
+    <a href="index.html" class="breadcrumb reveal" style="margin-bottom:20px;"><span>← All work</span></a>
+
+    <div class="cs-tags reveal">
+      <span>Product Design</span><span>AI Platform</span><span>0 → 1 Feature</span><span>FutureAGI</span>
+    </div>
+
+    <h1 class="reveal">a simulation loop for AI agents.</h1>
+
+    <p class="summary reveal">Designing a test harness that lets teams <strong>stress-test AI agents before they hit production</strong> — catching the failures no one knew to look for, before real users found them.</p>
+
+    <a href="https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Casestudy?node-id=323-4236&p=f&t=q28oNCePdbHQNOPA-1&scaling=scale-down&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236" target="_blank" rel="noopener noreferrer" class="btn btn-sm reveal">View presentation ↗</a>
+
+    <div class="cs-hero-media reveal">
+      <video autoplay muted loop playsinline poster="../../public/images/agent-simulation-bg.jpg">
+        <source src="../../public/videos/agent-simulation-hero.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</header>
+
+<article class="cs-body">
+
+  <!-- Overview -->
+  <section>
+    <div class="cs-stats-grid reveal">
+      <div>
+        <div class="cs-stat-num">3</div>
+        <div class="cs-stat-desc">teams running simulations in beta</div>
+        <div class="cs-stat-tag">Coverage</div>
+      </div>
+      <div>
+        <div class="cs-stat-num">0</div>
+        <div class="cs-stat-desc">edge-case failures leaked to production</div>
+        <div class="cs-stat-tag">Impact</div>
+      </div>
+      <div>
+        <div class="cs-stat-num">5</div>
+        <div class="cs-stat-desc">stage simulation loop designed</div>
+        <div class="cs-stat-tag">The loop</div>
+      </div>
+      <div>
+        <div class="cs-stat-num">2mo</div>
+        <div class="cs-stat-desc">concept to beta rollout</div>
+        <div class="cs-stat-tag">Timeline</div>
+      </div>
+    </div>
+
+    <div class="cs-snapshot reveal">
+      <div class="cs-snapshot-head">Case snapshot</div>
+      <div class="cs-snapshot-row"><div class="k">Role</div><div class="v">Sole product designer</div></div>
+      <div class="cs-snapshot-row"><div class="k">Team</div><div class="v">1 designer (me) + 2 ML engineers + 1 PM</div></div>
+      <div class="cs-snapshot-row"><div class="k">Timeline</div><div class="v">Dec 2025 – Jan 2026</div></div>
+      <div class="cs-snapshot-row"><div class="k">Platform</div><div class="v">FutureAGI (web app)</div></div>
+      <div class="cs-snapshot-row"><div class="k">What I did</div><div class="v">End-to-end design for the full simulation product: agent definition, scenario creation, persona library, run flow, and evaluation results</div></div>
+      <div class="cs-snapshot-row"><div class="k">Impact</div><div class="v">3 teams testing in beta; edge-case failures caught pre-production; PMs and QA can now simulate without writing code</div></div>
+    </div>
+  </section>
+
+  <!-- 01 The gap -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">01 · The gap</span>
+    <h2>AI agents were shipping <em>untested.</em></h2>
+    <p>Teams building AI agents on FutureAGI had no systematic way to test them before going live. They ran a few manual chats, declared the agent &ldquo;tested,&rdquo; and shipped — hoping production traffic wouldn&rsquo;t surface something they&rsquo;d missed.</p>
+    <p>It always did. Edge cases hit users first. By the time a failure was caught, it had already happened in production, and there was no way to reproduce the exact conditions that caused it.</p>
+    <p>Three gaps defined the problem space:</p>
+    <ul class="cs-feature-list">
+      <li><span class="dot">·</span><span><strong>Only the happy path was tested.</strong> Teams validated the scenario where everything worked. The moments where things went wrong — ambiguous input, unexpected tool calls, mid-conversation failures — never got tested.</span></li>
+      <li><span class="dot">·</span><span><strong>Only the final answer was graded.</strong> If the agent&rsquo;s last response was correct, it passed. Nobody was looking at what happened in between.</span></li>
+      <li><span class="dot">·</span><span><strong>Failures hit production before they were caught.</strong> There was no pre-production environment for agent behaviour, only real users experiencing real failures.</span></li>
+    </ul>
+  </section>
+
+  <!-- 02 Discovery -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">02 · Discovery</span>
+    <h2>four things we learned <em>from the research.</em></h2>
+    <p>Sessions with ML engineers, PMs, and QA teams who built and maintained agents revealed four patterns that shaped every design decision that followed.</p>
+
+    <div class="cs-insight-grid">
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">🤖</div>
+        <h4>Agents aren&rsquo;t chatbots</h4>
+        <p>An agent makes tool calls, branches on intermediate outputs, and handles multi-turn logic. Testing it like a chatbot — one input, one output — misses 90% of what can go wrong.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">💀</div>
+        <h4>Failure lives in the messy middle</h4>
+        <p>The final answer could be correct even when the reasoning path was broken. Grading only the output let entire categories of failure go undetected.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">🔁</div>
+        <h4>Can&rsquo;t reproduce bad calls</h4>
+        <p>When something went wrong in production, teams had no way to replay the exact conversation state that caused it — every debug attempt was starting from scratch.</p>
+      </div>
+      <div class="cs-insight-card">
+        <div class="cs-insight-icon">🧪</div>
+        <h4>&ldquo;Tested&rdquo; meant a few manual chats</h4>
+        <p>The bar for &ldquo;done testing&rdquo; was three or four conversations where the agent happened to work. Nobody called this inadequate — it was just how it was done.</p>
+      </div>
+    </div>
+
+    <div class="cs-pullquote"><p>The insight that unlocked the design: testing an agent isn&rsquo;t testing a response — it&rsquo;s testing a decision tree. The tool had to reflect that.</p></div>
+  </section>
+
+  <!-- 03 Competitive landscape -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">03 · Competitive landscape</span>
+    <h2>five tools. <em>all missing the same thing.</em></h2>
+    <p>We audited five products with the closest overlap to what we were building. Each solved a real problem — but every one of them stopped at the boundary where pre-production simulation should have started.</p>
+
+    <div class="cs-competitor-grid">
+      <div class="cs-competitor-card">
+        <div class="cs-competitor-name">Portkey</div>
+        <div class="cs-competitor-focus">LLM Gateway &amp; Observability</div>
+        <div class="cs-competitor-label">What it does well</div>
+        <p>Routes LLM calls across providers, handles caching and load balancing, logs production traffic with cost tracking.</p>
+        <div class="cs-competitor-label">The gap</div>
+        <p>Infrastructure-layer tool. Tells you what happened in production — not what will happen before you ship. No simulation, no synthetic conversations, no pre-deployment testing.</p>
+      </div>
+      <div class="cs-competitor-card">
+        <div class="cs-competitor-name">Claude Workbench</div>
+        <div class="cs-competitor-focus">Prompt Playground (Anthropic)</div>
+        <div class="cs-competitor-label">What it does well</div>
+        <p>Side-by-side prompt comparison, parameter tuning, model switching. Excellent for iterating on a single prompt quickly.</p>
+        <div class="cs-competitor-label">The gap</div>
+        <p>Single-turn, single-prompt focus. No way to test multi-turn agent behaviour, branching logic, or realistic customer conversations at scale.</p>
+      </div>
+      <div class="cs-competitor-card">
+        <div class="cs-competitor-name">Braintrust</div>
+        <div class="cs-competitor-focus">Eval, Tracing &amp; Logging</div>
+        <div class="cs-competitor-label">What it does well</div>
+        <p>Strong tracing and logging for post-hoc analysis. Dataset management and eval scoring for captured production data.</p>
+        <div class="cs-competitor-label">The gap</div>
+        <p>Observability-first, not simulation-first. Catches failures after they&rsquo;ve hit users — not before. No synthetic persona system, no pre-production test runs.</p>
+      </div>
+      <div class="cs-competitor-card">
+        <div class="cs-competitor-name">PromptLayer</div>
+        <div class="cs-competitor-focus">Prompt Versioning &amp; Analytics</div>
+        <div class="cs-competitor-label">What it does well</div>
+        <p>Version control for prompts, A/B testing across prompt versions, usage analytics and cost monitoring across deployments.</p>
+        <div class="cs-competitor-label">The gap</div>
+        <p>Prompt management, not agent testing. Tracks what changed between versions but can&rsquo;t simulate how an agent behaves in a real conversation once deployed.</p>
+      </div>
+      <div class="cs-competitor-card">
+        <div class="cs-competitor-name">Galileo AI</div>
+        <div class="cs-competitor-focus">LLM Quality &amp; Safety Monitoring</div>
+        <div class="cs-competitor-label">What it does well</div>
+        <p>Hallucination detection, RAG quality evaluation, output scoring across safety and quality dimensions for production traffic.</p>
+        <div class="cs-competitor-label">The gap</div>
+        <p>Evaluation-first, production-focused. Monitors quality of outputs that have already been generated — no simulation layer for testing agent behaviour before deployment.</p>
+      </div>
+    </div>
+
+    <div class="cs-callout">
+      <div class="cs-callout-label">What we do differently</div>
+      <p>Every tool in this space answers the question <strong>&ldquo;what happened?&rdquo;</strong> — after deployment, after failures, after users were affected. FutureAGI Simulation answers a different question: <strong>&ldquo;what will happen?&rdquo;</strong> — before a single real call goes live. Synthetic customers, realistic scenarios, pre-production stress testing, and a failure → diagnosis → fix loop that non-technical users can run <strong>without writing a line of code.</strong></p>
+    </div>
+  </section>
+
+  <!-- 04 The big call -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">04 · The big call</span>
+    <h2>scenarios as a graph, <em>not a flat list.</em></h2>
+    <p>The most important design decision came early: how should a scenario be structured?</p>
+    <p>The obvious answer was a flat list of test cases. Simple, familiar, easy to build. But a flat list assumes every test starts from the same place — and agent behaviour doesn&rsquo;t work that way. Real conversations branch. An ambiguous user input in step 2 changes everything that happens in steps 3 through 7.</p>
+    <div class="cs-pullquote"><p>A flat list of scenarios treats an agent like a function. A scenario graph treats it like what it actually is — a decision tree with branching paths and compounding failures.</p></div>
+    <p>We chose the scenario graph as the core object. Each node is a conversation state. Edges represent branches — what the agent does next, depending on what happened before. This let teams model the full shape of an agent&rsquo;s behaviour, not just a checklist of expected inputs and outputs.</p>
+    <p>The second big call: global nodes. Some scenarios need to be reachable from anywhere in a conversation — error handling, unexpected input, emergency exits. Rather than duplicating them in every branch, global nodes could be defined once and referenced everywhere.</p>
+  </section>
+
+  <!-- 05 The loop -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">05 · The loop</span>
+    <h2>five stages. <em>one continuous cycle.</em></h2>
+    <p>The simulation product wasn&rsquo;t a single screen or tool — it was a full workflow. Every stage fed the next, and the whole loop was designed to be repeatable without engineering involvement.</p>
+
+    <div class="cs-loop-grid">
+      <div><div class="cs-loop-num">01</div><div class="cs-loop-name">Define</div><div class="cs-loop-desc">Set up the agent, its configuration, and the scenarios to test</div></div>
+      <div><div class="cs-loop-num">02</div><div class="cs-loop-name">Simulate</div><div class="cs-loop-desc">Run scenarios against personas — real synthetic conversations</div></div>
+      <div><div class="cs-loop-num">03</div><div class="cs-loop-name">Evaluate</div><div class="cs-loop-desc">Score outcomes against defined metrics — not just the final answer</div></div>
+      <div><div class="cs-loop-num">04</div><div class="cs-loop-name">Diagnose</div><div class="cs-loop-desc">Trace exactly where and why the agent failed</div></div>
+      <div><div class="cs-loop-num">05</div><div class="cs-loop-name">Iterate</div><div class="cs-loop-desc">Fix the agent, re-run the same scenario, confirm the patch held</div></div>
+    </div>
+  </section>
+
+  <!-- 06 Iterations and Design -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">06 · Iterations and Design</span>
+    <h2>three rounds, <em>five screens.</em></h2>
+    <p>The design went through three distinct rounds before the beta build. Each round surfaced something the previous one couldn&rsquo;t — from structure to legibility to the failure-to-fix handoff. What follows is where those rounds landed: the five screens that made up the full simulation experience.</p>
+
+    <div class="cs-iter">
+      <span class="cs-iter-label">Round 01 — Structural exploration</span>
+      <div class="cs-iter-box tried"><strong>What we tried:</strong> Flat list of test cases as the primary scenario structure — one input, one expected output per row. Familiar format borrowed from unit testing.</div>
+      <div class="cs-iter-box changed"><strong>Why it changed:</strong> Teams couldn&rsquo;t model branching conversations. A single ambiguous input in step 2 changed everything after — the list couldn&rsquo;t capture that. Moved to a scenario graph.</div>
+    </div>
+    <div class="cs-iter">
+      <span class="cs-iter-label">Round 02 — Graph + persona pairing</span>
+      <div class="cs-iter-box tried"><strong>What we tried:</strong> Scenario graph as a standalone visualisation, with personas selected separately before running. Two-step flow: build graph, then pick who runs it.</div>
+      <div class="cs-iter-box changed"><strong>Why it changed:</strong> Users lost the connection between who the persona was and how the graph read. Merged persona context into the run configuration so the agent&rsquo;s &ldquo;audience&rdquo; was always visible alongside the scenarios.</div>
+    </div>
+    <div class="cs-iter">
+      <span class="cs-iter-label">Round 03 — Failure to fix handoff</span>
+      <div class="cs-iter-box tried"><strong>What we tried:</strong> Eval results page showed pass/fail scores with trace logs accessible via a side panel. Users could read what failed, then manually navigate back to agent config to fix it.</div>
+      <div class="cs-iter-box changed"><strong>Why it changed:</strong> The gap between diagnosis and action was too wide. Added the &ldquo;Fix my agent&rdquo; CTA — one click from a failed run to the exact config field that caused the failure. Became the most-loved feature in beta.</div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Screen · 01</span>
+      <h3>agent definition — two-step modal, one clear mental model</h3>
+      <p>Setting up an agent for simulation required two distinct types of information: what the agent is (basic info) and how it runs (configuration). These were split into a two-step modal to reduce cognitive overload on a first-time setup.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span><strong>Step 1 · Basic Info:</strong> agent name, description, and the system prompt that defines its behaviour.</span></li>
+        <li><span class="dot">·</span><span><strong>Step 2 · Configuration:</strong> voice provider selection — ElevenLabs, Retell AI, Vapi, or Custom — with provider-specific fields revealed dynamically.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">🧱</span>Agent definition — basic info + configuration modal</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Screen · 02</span>
+      <h3>scenario creation — upload or build, persona library always on hand</h3>
+      <p>Teams could either upload existing scenario files or build from scratch. The persona library — with controls for gender, age, accent, and personality type — was accessible at every point in scenario creation so teams could assign the right synthetic user to each branch.</p>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">🗺️</span>Scenario builder + persona library</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Screen · 03</span>
+      <h3>review flow — the graph before you run it</h3>
+      <p>Before launching a simulation, teams saw a full-page review: the scenario graph visualised as a flow, and a table mapping each persona to the situation it would encounter. This screen served a critical function — it made implicit assumptions explicit before they ran 200 synthetic conversations on a broken setup.</p>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">🔍</span>Review screen — scenario graph + persona-situation table</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Screen · 04</span>
+      <h3>run simulation — named, tracked, repeatable</h3>
+      <p>Every simulation run was given a name and linked to a saved evaluation set. That made runs referenceable — not just &ldquo;the run we did on Tuesday&rdquo; but a named, versioned artifact you could return to, compare against, and discuss with the team.</p>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">▶️</span>Run simulation — name input + evaluation picker</div></div>
+    </div>
+
+    <div class="cs-decision">
+      <span class="cs-decision-label">Screen · 05</span>
+      <h3>results &amp; eval library — from score to fix in one view</h3>
+      <p>Results surfaced a distribution bar showing how runs performed across the full score range — not just an average that hid the outliers. The eval library organised metrics into Chat, Audio, and Quality categories so teams only saw what was relevant to their agent type.</p>
+      <ul class="cs-feature-list">
+        <li><span class="dot">·</span><span><strong>Distribution bar:</strong> shows the shape of results across all runs, making outliers visible without burying them in a mean.</span></li>
+        <li><span class="dot">·</span><span><strong>Fix my agent CTA:</strong> from any failed run, one click surfaces the exact conversation state that caused the failure and jumps directly to the relevant agent config.</span></li>
+      </ul>
+      <div class="cs-img"><div class="cs-img-placeholder"><span class="icon">📊</span>Eval results — run distribution + Fix my agent</div></div>
+    </div>
+  </section>
+
+  <!-- 07 Impact -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">07 · Impact</span>
+    <h2>shipped to beta. <em>working as intended.</em></h2>
+    <p>The simulation product launched to three internal teams in beta. The early signals confirmed the core design decisions held up under real use.</p>
+
+    <div class="cs-metrics-grid cols-3">
+      <div><div class="cs-metric-num">3</div><div class="cs-metric-label">teams running simulations in beta without engineering support</div><div class="cs-metric-tag">Adoption</div></div>
+      <div><div class="cs-metric-num">0</div><div class="cs-metric-label">edge-case failures leaked to production after simulation was introduced</div><div class="cs-metric-tag">Reliability</div></div>
+      <div><div class="cs-metric-num">100%</div><div class="cs-metric-label">of beta testers — PMs and QA — could run simulations without code</div><div class="cs-metric-tag">Accessibility</div></div>
+    </div>
+  </section>
+
+  <!-- 08 Reflection -->
+  <section class="cs-section reveal">
+    <span class="cs-section-label">08 · Reflection</span>
+    <h2>what designing for AI taught me <em>about design.</em></h2>
+    <ul class="cs-reflection-list">
+      <li><span class="dash">—</span><span>The hardest part wasn&rsquo;t the UI — it was the mental model. Before a single screen could be designed, there had to be agreement on what a &ldquo;scenario&rdquo; actually was. Getting to &ldquo;a scenario is a graph, not a list&rdquo; took three rounds of working sessions with the ML team. The design only worked because the model did.</span></li>
+      <li><span class="dash">—</span><span>Designing for failure is different from designing for success. Most product design is about making the happy path fast and clear. Simulation design is the opposite — every surface has to make failure legible, reproducible, and actionable. That requires different instincts.</span></li>
+      <li><span class="dash">—</span><span>The &ldquo;Fix my agent&rdquo; CTA was the most-loved feature in beta — and it wasn&rsquo;t in the original brief. It came from watching a PM try to action a failed result and realising there was no clear next step. Sometimes the most impactful design work is noticing what&rsquo;s missing from the spec.</span></li>
+      <li><span class="dash">—</span><span>Non-technical users were the unlock. The brief was for ML engineers. But the beta success came from PMs and QA running simulations independently — because the graph visualisation made the agent&rsquo;s behaviour understandable without reading the code. Designing for the person who doesn&rsquo;t have the context is harder, and more valuable.</span></li>
+    </ul>
+  </section>
+
+  <div class="cs-nextprev reveal">
+    <a href="index.html" class="back">← Back to all work</a>
+    <a href="workbench.html" class="next">
+      <span class="next-label">Next case study</span>
+      <span class="next-title">Workbench</span>
+    </a>
+  </div>
+
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+          Sanjana Londhe
+        </div>
+        <p style="color:var(--on-dark-mute); font-size:14px; max-width:32ch;">Product designer working on AI-native products — SaaS, fintech, and ecommerce.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Work</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="../../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>Design-language study, inspired by ctgt.ai — content and PRD from sanjana.design</div>
+      <div>© 2026 Sanjana Londhe</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

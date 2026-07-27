@@ -53,7 +53,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'agent-simulation',
-    externalLink: 'https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Design_claude?node-id=323-4236&t=UzNKnAXKLRanRzwD-1&scaling=contain&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236',
     title: 'Simulation for Chat and Voice Agents',
     subtext: 'Simulate real-world conversations to uncover failures before deployment.',
     businessImpact: [

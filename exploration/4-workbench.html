@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Workbench: version control for prompt engineering — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --bg:#FFFFFF; --ink:#0A0A0A; --ink-2:#8C8C8C; --ink-3:#B8B8B8;
+    --line:rgba(10,10,10,.12); --pill-bg:#111111; --pill-tx:#FFFFFF;
+    --tint:#F3E9D8; --tint-deep:#E7D6B4;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Instrument Sans',sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  img,video{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header.nav{ position:sticky; top:0; z-index:50; background:var(--bg); transition:transform .3s ease; }
+  header.nav.nav-hidden{ transform:translateY(-100%); }
+  .nav-row{ max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:46px; line-height:1; font-weight:700; letter-spacing:-0.04em; }
+  .logo sup{ font-size:16px; font-weight:600; }
+  .nav-col{ display:flex; flex-direction:column; gap:4px; font-size:16.5px; }
+  .nav-col a{ color:var(--ink-2); } .nav-col a:hover{ color:var(--ink); }
+  .nav-col span.loc{ color:var(--ink); }
+  .nav-col span.time{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  header.nav .rule{ border-top:1px solid var(--line); }
+  @media (max-width:760px){ .nav-row{ flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px; } .nav-col:nth-child(2), .nav-col:nth-child(3){ flex-direction:row; flex-wrap:wrap; gap:20px; } }
+
+  .split{ display:grid; grid-template-columns:190px 1fr; gap:40px; align-items:start; }
+  .split .label{ font-size:17px; }
+  .split .label .sub{ display:block; margin-top:4px; color:var(--ink-2); font-size:16px; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:16px; } }
+
+  .breadcrumb{ font-size:15px; color:var(--ink-2); padding:36px 0 0; }
+  .breadcrumb:hover{ color:var(--ink); }
+
+  .case-hero{ padding:22px 0 0; }
+
+  .case-rail{
+    position:fixed; left:28px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:11px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+    z-index:40;
+  }
+  .case-rail.visible{ opacity:1; pointer-events:auto; }
+  .case-rail a{ font-size:12.5px; color:var(--ink-3); white-space:nowrap; padding:2px 0 2px 12px; border-left:2px solid var(--line); transition:color .2s ease, border-color .2s ease; }
+  .case-rail a:hover{ color:var(--ink-2); }
+  .case-rail a.active{ color:var(--ink); border-left-color:var(--ink); font-weight:600; }
+  @media (max-width:1300px){ .case-rail{ display:none; } }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .pill{ font-size:14px; font-weight:600; color:var(--ink-2); border:1px solid var(--line); padding:5px 12px; border-radius:999px; }
+  h1.title{ font-size:clamp(32px,4.6vw,52px); font-weight:700; letter-spacing:-0.04em; line-height:1.08; max-width:20ch; margin-bottom:20px; }
+  .summary{ font-size:20px; line-height:1.65; color:var(--ink-2); max-width:64ch; margin-bottom:28px; }
+  .summary strong{ color:var(--ink); font-weight:600; }
+  .doclink{ display:inline-flex; align-items:center; font-size:16.5px; font-weight:600; border:1px solid var(--line); padding:12px 26px; border-radius:6px; color:var(--ink); }
+  .doclink:hover{ border-color:var(--ink); }
+
+  .hero-media{ margin-top:40px; border-radius:10px; overflow:hidden; background:var(--tint); padding:6px; }
+  .hero-media video, .hero-media img{ width:100%; border-radius:6px; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:56px 0 0; }
+  .stat{ padding:24px 20px; border-right:1px solid var(--line); }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-size:30px; font-weight:700; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; margin-bottom:8px; }
+  .stat .desc{ font-size:14.5px; color:var(--ink-2); line-height:1.45; margin-bottom:8px; }
+  .stat .tag{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; }
+  @media (max-width:700px){ .stats{ grid-template-columns:1fr 1fr; } .stat:nth-child(2n){ border-right:none; } }
+
+  .snap{ border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:20px; }
+  .snap-row{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line); }
+  .snap-row:first-child{ border-top:none; }
+  .snap-k{ font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-2); padding:14px 20px; background:#FAFAFA; border-right:1px solid var(--line); }
+  .snap-v{ font-size:15.5px; color:var(--ink); padding:14px 20px; line-height:1.6; }
+  @media (max-width:700px){ .snap-row{ grid-template-columns:1fr; } .snap-k{ border-right:none; } }
+
+  section.cs{ padding:70px 0; border-top:1px solid var(--line); }
+  .num-label{ font-size:15px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  h2.h2{ font-size:clamp(26px,3.4vw,38px); font-weight:700; letter-spacing:-0.04em; line-height:1.15; margin-bottom:22px; }
+  h2.h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  h3.h3{ font-size:20px; font-weight:700; letter-spacing:-0.03em; margin:0 0 12px; }
+  p.p{ font-size:17.5px; color:var(--ink-2); line-height:1.75; margin-bottom:18px; max-width:70ch; }
+  p.p strong{ color:var(--ink); font-weight:600; }
+
+  .flist{ list-style:none; margin:16px 0 24px; border-top:1px solid var(--line); }
+  .flist li{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:16px; color:var(--ink-2); line-height:1.6; }
+  .flist li::before{ content:'·'; color:var(--ink-3); font-size:22px; line-height:1; flex-shrink:0; }
+  .flist strong{ color:var(--ink); font-weight:600; }
+
+  .insight-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0; }
+  .insight{ border:1px solid var(--line); border-radius:8px; padding:22px; }
+  .insight .t{ font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .insight p{ font-size:15px; color:var(--ink-2); line-height:1.6; }
+  @media (max-width:700px){ .insight-grid{ grid-template-columns:1fr; } }
+
+  .pullquote{ margin:30px 0; padding:22px 26px; border-left:3px solid var(--ink); background:#FAFAFA; }
+  .pullquote p{ font-size:18.5px; line-height:1.5; font-style:italic; color:var(--ink); }
+
+  .comp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+  .comp{ border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .comp img{ width:100%; border-radius:6px; border:1px solid var(--line); margin-bottom:14px; }
+  .comp .name{ font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+  .comp .focus{ font-size:13px; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:14px; }
+  .comp .lbl{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-3); margin-bottom:4px; }
+  .comp p.body{ font-size:14.5px; color:var(--ink-2); line-height:1.6; margin-bottom:14px; }
+  @media (max-width:700px){ .comp-grid{ grid-template-columns:1fr; } }
+
+  .callout{ background:var(--tint); border-radius:10px; padding:30px; margin-top:26px; }
+  .callout .lbl{ font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#8a7647; margin-bottom:12px; }
+  .callout p{ font-size:17.5px; line-height:1.65; color:#3d3216; }
+  .callout p strong{ color:#211b0c; }
+
+  .goals-grid{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:24px 0; }
+  .goal{ padding:24px 22px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .goal:nth-child(2n){ border-right:none; }
+  .goal:nth-last-child(-n+2){ border-bottom:none; }
+  .goal .n{ font-size:13px; font-weight:700; color:var(--ink-3); margin-bottom:10px; }
+  .goal .t{ font-size:17px; font-weight:700; margin-bottom:6px; }
+  .goal p{ font-size:15.5px; color:var(--ink-2); line-height:1.6; }
+  @media (max-width:600px){ .goals-grid{ grid-template-columns:1fr; } .goal{ border-right:none; border-bottom:1px solid var(--line) !important; } }
+
+  .decision-label{ display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); margin:48px 0 12px; }
+
+  .iter-block{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0 28px; }
+  .iter-col{ border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .iter-col img{ width:100%; display:block; }
+  .iter-note{ padding:14px 16px; font-size:14.5px; line-height:1.6; color:var(--ink-2); border-top:1px solid var(--line); }
+  .iter-note.tried{ border-left:3px solid var(--tint-deep); }
+  .iter-note.dropped{ border-left:3px solid var(--ink-3); }
+  .iter-note strong{ color:var(--ink); font-weight:600; }
+  @media (max-width:700px){ .iter-block{ grid-template-columns:1fr; } }
+
+  figure.shot{ margin:28px 0; }
+  figure.shot img, figure.shot video{ width:100%; border-radius:8px; border:1px solid var(--line); }
+  figcaption{ font-size:14.5px; color:var(--ink-2); font-style:italic; text-align:center; margin-top:10px; }
+
+  .trio{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:24px 0; }
+  .trio figure{ margin:0; }
+  .trio img{ width:100%; border-radius:8px; border:1px solid var(--line); aspect-ratio:1/1; object-fit:cover; }
+  @media (max-width:700px){ .trio{ grid-template-columns:1fr; } }
+
+  .platform-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+  .plat{ border:1px solid var(--line); border-radius:8px; padding:18px; }
+  .plat .t{ font-size:15px; font-weight:700; margin-bottom:5px; }
+  .plat p{ font-size:14.5px; color:var(--ink-2); line-height:1.55; }
+  @media (max-width:700px){ .platform-grid{ grid-template-columns:1fr 1fr; } }
+
+  .impact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:24px 0; }
+  .impact-cell{ background:#fff; padding:24px 18px; }
+  .impact-cell .num{ font-size:34px; font-weight:700; letter-spacing:-0.05em; font-variant-numeric:tabular-nums; margin-bottom:8px; }
+  .impact-cell .label{ font-size:14px; color:var(--ink-2); line-height:1.45; margin-bottom:8px; }
+  .impact-cell .tag{ font-size:12px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; }
+  @media (max-width:700px){ .impact-grid{ grid-template-columns:1fr 1fr; } }
+
+  .reflect{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+  .reflect-row{ border:1px solid var(--line); border-radius:8px; padding:20px 22px; font-size:16px; color:var(--ink-2); line-height:1.7; }
+
+  .case-foot{ margin-top:60px; padding-top:26px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .case-foot a{ font-size:15px; color:var(--ink-2); }
+  .case-foot .next{ font-size:16.5px; }
+  .case-foot .next span{ color:var(--ink); font-weight:600; }
+
+  footer.site-foot{ border-top:1px solid var(--line); padding:44px 0 28px; margin-top:20px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(3,auto); gap:56px; justify-content:start; }
+  .foot-cols h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; margin-bottom:14px; }
+  .foot-cols .col{ display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:16px; color:var(--ink-2); }
+  .foot-cols a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+  .foot-credit{ text-align:center; font-size:14.5px; color:var(--ink-3); padding:18px 32px 0; }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:32px; } }
+
+  /* ── custom cursor ── */
+  @media (hover:hover) and (pointer:fine){
+    body{ cursor:none; }
+    a, button{ cursor:none; }
+    .cursor-dot{
+      position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+      background:var(--ink); pointer-events:none; z-index:9999;
+      transform:translate(-50%,-50%); transition:width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1), background .28s ease;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:600; letter-spacing:.01em; color:#fff; text-align:center; line-height:1.35;
+    }
+    .cursor-dot.hover-project{ width:104px; height:104px; }
+  }
+
+  .contact{ border-top:1px solid var(--line); text-align:center; padding:90px 0; }
+  .contact .label{ display:block; margin-bottom:18px; color:var(--ink-2); font-size:15px; text-transform:uppercase; letter-spacing:0.06em; }
+  .contact h2{ font-size:clamp(34px,5vw,54px); font-weight:600; letter-spacing:-0.04em; line-height:1.15; }
+  .contact h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  .contact-sub{ font-size:18px; color:var(--ink-2); max-width:44ch; margin:20px auto 0; line-height:1.6; }
+  .contact-links{ display:flex; gap:28px; margin:32px auto 0; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .hero-link-style{ display:inline-flex; align-items:center; gap:6px; font-size:17px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-link-style:hover{ gap:10px; transition:gap .15s ease; }
+
+  .wordmark{ text-align:center; font-weight:700; letter-spacing:-0.05em; font-size:clamp(66px,15vw,192px); line-height:1; color:var(--ink-3); padding:40px 0 20px; overflow:hidden; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a class="logo" href="4.html">Sanjana</a>
+    <div class="nav-col">
+      <a href="4-work.html">Work</a>
+      <a href="4-about.html">About</a>
+    </div>
+    <div class="nav-col">
+      <a href="4-now.html">Interests</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf">Résumé</a>
+    </div>
+    <div class="nav-col">
+      <span class="loc">Bangalore, IN</span>
+      <span class="time" id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<nav class="case-rail" id="caseRail">
+  <a href="#overview" data-rail>Overview</a>
+  <a href="#sec-1" data-rail>01 · Context</a>
+  <a href="#sec-2" data-rail>02 · Discovery</a>
+  <a href="#sec-3" data-rail>03 · Competitive</a>
+  <a href="#sec-4" data-rail>04 · Design goals</a>
+  <a href="#sec-5" data-rail>05 · Iterations</a>
+  <a href="#sec-6" data-rail>06 · Platform</a>
+  <a href="#sec-7" data-rail>07 · Impact</a>
+  <a href="#sec-8" data-rail>08 · Reflection</a>
+</nav>
+
+<div class="wrap">
+  <a class="breadcrumb" href="4-work.html">← All work</a>
+
+  <div class="case-hero">
+    <div class="tags">
+      <span class="pill">Product Design</span>
+      <span class="pill">AI Platform</span>
+      <span class="pill">Prompt Engineering</span>
+      <span class="pill">FutureAGI</span>
+    </div>
+    <h1 class="title">Workbench: version control for prompt engineering.</h1>
+    <p class="summary">Turning an ad hoc, overwritten prompt workflow into a <strong>structured, versioned, collaborative system</strong> so AI teams could experiment with prompts without losing what was working.</p>
+    <a class="doclink" href="https://docs.futureagi.com/docs/prompt" target="_blank" rel="noopener noreferrer">View docs ↗</a>
+
+    <div class="hero-media">
+      <video src="../public/videos/workbench-hero.mp4" poster="../public/images/projects/workbench-hero-preview.jpg" autoplay loop muted playsinline></video>
+    </div>
+    <figcaption>Prompt Workbench: full interface</figcaption>
+  </div>
+
+  <div class="stats" id="overview">
+    <div class="stat"><div class="num">70%↑</div><div class="desc">of beta users adopted version history</div><div class="tag">Adoption</div></div>
+    <div class="stat"><div class="num">50%↓</div><div class="desc">time spent recreating lost prompts</div><div class="tag">Speed</div></div>
+    <div class="stat"><div class="num">~150</div><div class="desc">users in the beta cohort</div><div class="tag">Scale</div></div>
+    <div class="stat"><div class="num">25%↑</div><div class="desc">improvement in prompt quality scores</div><div class="tag">Quality</div></div>
+  </div>
+
+  <div class="snap">
+    <div class="snap-row"><div class="snap-k">Role</div><div class="snap-v">Sole product designer</div></div>
+    <div class="snap-row"><div class="snap-k">Team</div><div class="snap-v">1 designer (me) + PM + 2 engineers + QA</div></div>
+    <div class="snap-row"><div class="snap-k">Timeline</div><div class="snap-v">June 2025</div></div>
+    <div class="snap-row"><div class="snap-k">Platform</div><div class="snap-v">FutureAGI (web app)</div></div>
+    <div class="snap-row"><div class="snap-k">What I did</div><div class="snap-v">End-to-end design for the Prompt Workbench: version history, editor, Git-style commits, 3-way comparison, and prompt evaluation</div></div>
+    <div class="snap-row"><div class="snap-k">Impact</div><div class="snap-v">70% version history adoption, 50% less time recreating lost prompts, 25% quality increase across ~150 beta users</div></div>
+  </div>
+
+  <section class="cs" id="sec-1">
+    <div class="split">
+      <div class="num-label">01 · Context</div>
+      <div>
+        <h2 class="h2">prompt engineering <em>without guardrails.</em></h2>
+        <p class="p">As AI-assisted workflows matured at FutureAGI, power users and enterprise teams were iterating heavily on prompts, tweaking structure, variables, tone, and model parameters to improve outputs.</p>
+        <p class="p">But there was no systematic way to track that iterative process. Prompts ended up hardcoded in application logic, buried in Notion docs, or duplicated across spreadsheets. Changes were untraceable, previous versions were unrecoverable, and there was no consistent way to measure which version actually performed better.</p>
+        <p class="p">The goal: make prompt engineering <strong>repeatable, measurable, and collaborative</strong>, and turn Workbench into the canvas for AI experimentation on the platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-2">
+    <div class="split">
+      <div class="num-label">02 · Discovery</div>
+      <div>
+        <h2 class="h2">what user sessions <em>actually revealed.</em></h2>
+        <p class="p">Through interviews with AI engineers and tech teams actively using the platform, four patterns stood out and shaped the design direction.</p>
+        <div class="insight-grid">
+          <div class="insight"><div class="t">Accidental overwrites were common</div><p>Users regularly destroyed working prompts by editing without saving a copy first. No undo, no history, no fallback: whatever was there before was gone.</p></div>
+          <div class="insight"><div class="t">No visibility into prompt evolution</div><p>Teams had no way to see how a prompt changed over time. The reasoning behind an iteration disappeared the moment the page refreshed.</p></div>
+          <div class="insight"><div class="t">Comparison was manual and painful</div><p>Comparing two versions meant multiple browser tabs and a spreadsheet. Nobody wanted to do it, so most decisions were gut-feel rather than evidence.</p></div>
+          <div class="insight"><div class="t">Users wanted Git, but simpler</div><p>Engineers recognised the pattern immediately: &ldquo;This is just version control for prompts.&rdquo; Non-technical users wanted the same safety, without the Git mental model.</p></div>
+        </div>
+        <div class="pullquote"><p>These four patterns locked in the three design pillars: versioning, comparison, and evaluation. Every screen that followed was in service of one of those three things.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-3">
+    <div class="split">
+      <div class="num-label">03 · Competitive landscape</div>
+      <div>
+        <h2 class="h2">4 tools <em>stopping at the same wall.</em></h2>
+        <p class="p">We mapped the four products with the closest surface overlap. Each does something right, but every one of them treats the prompt as a static artefact, not a living, versioned object that needs to be compared, evaluated, and connected to production.</p>
+
+        <div class="comp-grid">
+          <div class="comp">
+            <img src="../public/images/projects/workbench-portkey.png" alt="Portkey interface" />
+            <div class="name">Portkey</div><div class="focus">LLM Gateway &amp; Observability</div>
+            <div class="lbl">What it does well</div><p class="body">Routes LLM calls across providers with caching, load balancing, and cost tracking. Excellent infrastructure layer for production deployments.</p>
+            <div class="lbl">The gap</div><p class="body" style="margin-bottom:0">Not a prompt editor. You can log and route calls, but you can&rsquo;t build, version, or compare the prompts that generate them. The prompt stays opaque.</p>
+          </div>
+          <div class="comp">
+            <img src="../public/images/projects/workbench-braintrust.png" alt="Braintrust interface" />
+            <div class="name">Braintrust</div><div class="focus">Eval, Tracing &amp; Logging</div>
+            <div class="lbl">What it does well</div><p class="body">Strong post-hoc evaluation and dataset management. Captures production traces and scores output quality across defined metrics.</p>
+            <div class="lbl">The gap</div><p class="body" style="margin-bottom:0">Evaluation-heavy, editing-light. You can score a prompt&rsquo;s output but you can&rsquo;t edit, commit, or compare prompt versions in the same interface. The creation and evaluation loops stay separate.</p>
+          </div>
+          <div class="comp">
+            <img src="../public/images/projects/workbench-promptlayer.png" alt="PromptLayer interface" />
+            <div class="name">PromptLayer</div><div class="focus">Prompt Versioning &amp; Analytics</div>
+            <div class="lbl">What it does well</div><p class="body">Closest to what we were building. Prompt versioning, usage analytics, and A/B testing across deployed prompt versions.</p>
+            <div class="lbl">The gap</div><p class="body" style="margin-bottom:0">Weak on side-by-side comparison and no native evaluation library. Versioning is there, but there&rsquo;s no integrated way to answer &ldquo;which version is actually better?&rdquo; before you ship it.</p>
+          </div>
+          <div class="comp">
+            <img src="../public/images/projects/workbench-galileo-2.png" alt="Galileo AI interface" />
+            <div class="name">Galileo AI</div><div class="focus">LLM Quality &amp; Safety Monitoring</div>
+            <div class="lbl">What it does well</div><p class="body">Deep output quality monitoring: hallucination detection, RAG scoring, safety classification. Strong for teams who need to audit production outputs at scale.</p>
+            <div class="lbl">The gap</div><p class="body" style="margin-bottom:0">Pure monitoring, not authoring. Galileo sees what prompts produce in production, but it doesn&rsquo;t help you build, version, or iterate on the prompts themselves.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="lbl">What we did differently</div>
+          <p>Every other tool treats the prompt as a static input to something else: a call to route, a trace to log, a score to report. <strong>FutureAGI Workbench treats the prompt as the product.</strong> Version it, commit it, compare up to 3 versions side by side, evaluate outputs against 70+ metrics, then connect directly to Datasets, Simulation, Observability, and the SDK, all <strong>without ever leaving the same interface.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-4">
+    <div class="split">
+      <div class="num-label">04 · Design goals</div>
+      <div>
+        <h2 class="h2">four principles <em>to design toward.</em></h2>
+        <div class="goals-grid">
+          <div class="goal"><div class="n">01</div><div class="t">Clarity</div><p>Visualise prompt and version history so users always know where they are and where they&rsquo;ve been.</p></div>
+          <div class="goal"><div class="n">02</div><div class="t">Control</div><p>Let users save, revert, and mark defaults confidently, without fear of destroying something that was working.</p></div>
+          <div class="goal"><div class="n">03</div><div class="t">Continuity</div><p>Keep users in flow while editing, testing, and comparing, with no context-switching between separate tools or browser tabs.</p></div>
+          <div class="goal"><div class="n">04</div><div class="t">Scalability</div><p>Support models, parameters, tools, and variables within the same workspace so the product grows with advanced users.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-5">
+    <div class="split">
+      <div class="num-label">05 · Iterations and design</div>
+      <div>
+        <h2 class="h2">four decisions, <em>one unified workspace.</em></h2>
+        <p class="p">This is where the four rounds landed. Each decision maps to a pain point from research. Rather than a feature list, the design is a continuous workflow, from landing on a prompt, to editing, committing, comparing, and evaluating, with no dead ends.</p>
+
+        <span class="decision-label">Decision · 01</span>
+        <h3 class="h3">The workbench editor: edit, run, and test in one place</h3>
+
+        <div class="iter-block">
+          <div class="iter-col">
+            <img src="../public/images/projects/workbench-iteration1-b.png" alt="Workspace structure — tabs approach" />
+            <div class="iter-note tried"><strong>What we did:</strong> Tried keeping prompt, model configuration, and evaluation as different tabs, with output below (inspired by Galileo and PromptLayer). This approach assumed users would primarily iterate on prompts and variables after configuring the model, with evaluations happening at the end.</div>
+            <div class="iter-note dropped"><strong>Why we dropped it:</strong> Outputs differ across models, and side-by-side comparison is essential, and this design restricted the use to one model.</div>
+          </div>
+          <div class="iter-col">
+            <img src="../public/images/projects/workbench-iteration1-a.png" alt="Workspace structure — side by side approach" />
+            <div class="iter-note tried"><strong>What we did:</strong> Tried keeping the prompt and model configuration side by side, with output below and evaluations added afterward. This simplified the workflow for iterating on a single prompt and model.</div>
+            <div class="iter-note dropped"><strong>Why we dropped it:</strong> The design restricted users to one model at a time. Since outputs vary across models and configurations, side-by-side comparison is a core part of prompt iteration, making this approach limiting.</div>
+          </div>
+        </div>
+
+        <p class="p">The core editing interface supports system, user, and assistant message roles, editable inline with support for media attachments. This mirrors the actual multi-turn structure of real AI conversations, not a simplified single-box editor.</p>
+        <ul class="flist">
+          <li><span><strong>Variables via {{variable_name}} syntax:</strong> dynamic runtime inputs without re-opening the editor.</span></li>
+          <li><span><strong>Validation:</strong> at least one user message required before running, so there are no silent errors or wasted API calls.</span></li>
+          <li><span><strong>Multimodal:</strong> image and audio output types can be generated and previewed directly in the editor.</span></li>
+        </ul>
+
+        <figure class="shot">
+          <img src="../public/images/projects/workbench-editor.jpg" alt="Workbench editor: system / user / assistant with variable support" />
+          <figcaption>Workbench editor: system / user / assistant with variable support</figcaption>
+        </figure>
+
+        <div class="trio">
+          <figure><img src="../public/images/projects/workbench-variables-3.jpg" alt="Variables" /><figcaption>Variables</figcaption></figure>
+          <figure><img src="../public/images/projects/workbench-media-2.jpg" alt="Media output" /><figcaption>Media output</figcaption></figure>
+          <figure><img src="../public/images/projects/workbench-models.jpg" alt="Model selection" /><figcaption>Model selection</figcaption></figure>
+        </div>
+
+        <figure class="shot">
+          <video src="../public/videos/workbench-runprompt.mp4" autoplay loop muted playsinline></video>
+          <figcaption>Run prompt</figcaption>
+        </figure>
+
+        <span class="decision-label">Decision · 02</span>
+        <h3 class="h3">Version history landing page: <em style="font-style:italic;font-weight:400;color:var(--ink-2)">your prompt&rsquo;s full arc at a glance</em></h3>
+
+        <div class="iter-block">
+          <div class="iter-col">
+            <img src="../public/images/projects/workbench-iteration2-a.png" alt="History log with variable tags per version" />
+            <div class="iter-note tried"><strong>What we did:</strong> Listed every version in the log with its variable values and timestamp shown inline, so users could scan what changed without opening each entry.</div>
+            <div class="iter-note dropped"><strong>Why we dropped it:</strong> The inline variable tags cluttered the log at a glance and competed with the commit message. That detail mattered only after a version was opened, not before.</div>
+          </div>
+          <div class="iter-col">
+            <img src="../public/images/projects/workbench-iteration2-b.png" alt="Log filtered to only committed prompts" />
+            <div class="iter-note tried"><strong>What we did:</strong> Tried filtering the log down to only committed versions, hiding intermediate autosaves so the history stayed short and easy to scan.</div>
+            <div class="iter-note dropped"><strong>Why we dropped it:</strong> Hiding autosaves meant users occasionally couldn&rsquo;t recover a specific in-progress edit. We kept the full log and used tags to mark what was meaningful instead.</div>
+          </div>
+        </div>
+
+        <p class="p">The landing page for any prompt shows all versions chronologically, each with a commit message and model details. For the first time, users could see how a prompt had evolved, and jump back to any point in that history.</p>
+        <ul class="flist">
+          <li><span><strong>3-dot menu per version:</strong> Add/Edit tag, Edit Commit: common actions without navigating away.</span></li>
+          <li><span><strong>Default version always marked:</strong> no ambiguity about which version is live in production.</span></li>
+        </ul>
+        <figure class="shot">
+          <img src="../public/images/projects/workbench-version-history.jpg" alt="Version history landing: chronological prompt evolution" />
+          <figcaption>Version history landing: chronological prompt evolution</figcaption>
+        </figure>
+
+        <span class="decision-label">Decision · 03</span>
+        <h3 class="h3">Git-style commits: <em style="font-style:italic;font-weight:400;color:var(--ink-2)">version control for people who don&rsquo;t use Git</em></h3>
+        <p class="p">Every save prompts for a commit message, and users choose between two paths, designed to feel familiar to engineers without confusing everyone else.</p>
+        <ul class="flist">
+          <li><span><strong>Just Commit:</strong> saves the version to history without changing what&rsquo;s live. Safe during active iteration.</span></li>
+          <li><span><strong>Commit &amp; Add tag:</strong> saves and promotes the default version to production. Used when a prompt is ready to ship.</span></li>
+        </ul>
+        <figure class="shot">
+          <video src="../public/videos/workbench-saveprompt.mp4" autoplay loop muted playsinline></video>
+          <figcaption>Commit flow: message input, two-path save</figcaption>
+        </figure>
+
+        <span class="decision-label">Decision · 04</span>
+        <h3 class="h3">Side-by-side comparison: <em style="font-style:italic;font-weight:400;color:var(--ink-2)">up to 3 versions at once</em></h3>
+
+        <div class="iter-block" style="grid-template-columns:1fr;max-width:560px">
+          <div class="iter-col">
+            <img src="../public/images/projects/workbench-iteration4-a.png" alt="Three-column version comparison with shared run bar and output rows" />
+            <div class="iter-note tried"><strong>What we did:</strong> Laid out each version as its own column with a single shared &ldquo;Run prompt&rdquo; action, so all versions executed together and outputs landed in matching rows below.</div>
+            <div class="iter-note dropped"><strong>Why we dropped it:</strong> A single run action for all columns meant users couldn&rsquo;t test one version in isolation without re-running the rest, which wasted time and API calls once past 2 versions.</div>
+          </div>
+        </div>
+
+        <p class="p">Instead of browser tabs and spreadsheets, users select up to 3 prompt versions and compare them in a single view. Each column shows output tokens, time taken, and cost, so the comparison is grounded in data.</p>
+        <ul class="flist">
+          <li><span><strong>Sync:</strong> mirrors the base prompt structure across comparison columns, so users can isolate the change they&rsquo;re testing without rewriting from scratch.</span></li>
+        </ul>
+        <figure class="shot">
+          <img src="../public/images/projects/workbench-3-versions-compare.jpg" alt="3-way comparison: output + cost + eval scores per version" />
+          <figcaption>3-way comparison: output + cost + eval scores per version</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-6">
+    <div class="split">
+      <div class="num-label">06 · Platform</div>
+      <div>
+        <h2 class="h2">workbench as <em>a platform primitive.</em></h2>
+        <p class="p">The Workbench wasn&rsquo;t designed as a standalone tool. Every prompt becomes a reusable asset that connects to the rest of the FutureAGI platform, so a prompt in Workbench can be used anywhere.</p>
+        <div class="platform-grid">
+          <div class="plat"><div class="t">Datasets</div><p>Run any prompt against dataset rows to generate model outputs at scale.</p></div>
+          <div class="plat"><div class="t">Experiments</div><p>Compare prompt versions on the same data before promoting to production.</p></div>
+          <div class="plat"><div class="t">Evaluation</div><p>Score outputs with 70+ built-in metrics: accuracy, tone, hallucination, latency.</p></div>
+          <div class="plat"><div class="t">Simulation</div><p>Use prompts directly in agent simulations to test real-world scenario behaviour.</p></div>
+          <div class="plat"><div class="t">Observability</div><p>Link a prompt to production traces and close the loop between what you write and what you ship.</p></div>
+          <div class="plat"><div class="t">SDK &amp; API</div><p>Fetch any versioned prompt programmatically, and deploy an update without touching application code.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-7">
+    <div class="split">
+      <div class="num-label">07 · Impact</div>
+      <div>
+        <h2 class="h2">beta results <em>across ~150 users.</em></h2>
+        <p class="p">The Workbench shipped to beta. Across the cohort, the metrics showed users weren&rsquo;t just adopting the features. They were changing how they worked.</p>
+        <div class="impact-grid">
+          <div class="impact-cell"><div class="num">70%</div><div class="label">of users adopted version history in the first week</div><div class="tag">Adoption</div></div>
+          <div class="impact-cell"><div class="num">50%</div><div class="label">reduction in time spent recreating lost prompts</div><div class="tag">Speed</div></div>
+          <div class="impact-cell"><div class="num">30%</div><div class="label">improvement in prompt experimentation satisfaction</div><div class="tag">Satisfaction</div></div>
+          <div class="impact-cell"><div class="num">25%</div><div class="label">increase in prompt quality scores via eval ratings</div><div class="tag">Quality</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-8">
+    <div class="split">
+      <div class="num-label">08 · Reflection</div>
+      <div>
+        <h2 class="h2">what this taught me <em>about abstraction.</em></h2>
+        <div class="reflect">
+          <div class="reflect-row">&ldquo;Git for prompts&rdquo; is correct technically, but the mental model had to be rebuilt for users who don&rsquo;t think in branches and commits. The two-button commit was the simplest version that still gave engineers full control.</div>
+          <div class="reflect-row">Users started with &ldquo;can I get my old version back?&rdquo; Getting that answer to a confident yes was what made them trust the rest of the system.</div>
+          <div class="reflect-row">Platform integration was a multiplier. A prompt in Workbench can be tested in Datasets, evaluated, used in Simulation, and fetched via SDK. That reusability made Workbench worth maintaining.</div>
+          <div class="reflect-row">The Sync feature in comparison mode is a good example of balancing power-user precision with everyday usability. Power users needed it for isolation testing. Casual users needed it to be invisible. Both were true at the same time, and the design had to be both things simultaneously.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-foot">
+    <a href="4-work.html">← Back to all work</a>
+    <a class="next" href="4-agent-simulation.html">Next: Agent Simulation <span>→</span></a>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">Get in touch</span>
+    <h2>Let&rsquo;s build something<br><em>worth using.</em></h2>
+    <p class="contact-sub">Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.</p>
+    <div class="contact-links">
+      <a class="hero-link-style" href="mailto:sanjanalondhe81@gmail.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wordmark">SanjanaLondhe</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="col">
+        <h5>Navigation</h5>
+        <a href="4.html">Home</a>
+        <a href="4-work.html">Work</a>
+        <a href="4-about.html">About</a>
+        <a href="4-now.html">Interests</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">X (Twitter)</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="col">
+        <h5>Resources</h5>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+      <span>Built with Claude Code, shipped with Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    var now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12:false });
+    el.textContent = now;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  (function(){
+    var nav = document.querySelector('header.nav');
+    var footer = document.querySelector('footer');
+    if(!nav || !footer) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        nav.classList.toggle('nav-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    io.observe(footer);
+  })();
+
+  (function(){
+    var rail = document.getElementById('caseRail');
+    var hero = document.querySelector('.case-hero');
+    if(!rail || !hero) return;
+
+    var heroIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        rail.classList.toggle('visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    heroIo.observe(hero);
+
+    var links = rail.querySelectorAll('a[data-rail]');
+    var sectionIds = Array.prototype.map.call(links, function(a){ return a.getAttribute('href').slice(1); });
+    var sections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+
+    var sectionIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ sectionIo.observe(s); });
+  })();
+
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.addEventListener('mousemove', function(e){
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.proj-frame').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        cursor.classList.add('hover-project');
+        cursor.innerHTML = 'View<br>case study';
+      });
+      el.addEventListener('mouseleave', function(){
+        cursor.classList.remove('hover-project');
+        cursor.textContent = '';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

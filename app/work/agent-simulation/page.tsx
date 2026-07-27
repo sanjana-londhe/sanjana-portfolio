@@ -11,12 +11,12 @@ const SECTIONS: CaseRailSection[] = [
   { id: 'overview', label: 'overview' },
   { id: 'sec-1', num: '01', label: 'the gap' },
   { id: 'sec-2', num: '02', label: 'discovery' },
-  { id: 'sec-3', num: '03', label: 'research' },
+  { id: 'sec-3', num: '03', label: 'competitive' },
   { id: 'sec-4', num: '04', label: 'the big call' },
   { id: 'sec-5', num: '05', label: 'the loop' },
-  { id: 'sec-6', num: '06', label: 'design' },
-  { id: 'sec-7', num: '07', label: 'impact' },
-  { id: 'sec-8', num: '08', label: 'reflection' },
+  { id: 'sec-6', num: '06', label: 'iterations and design' },
+  { id: 'sec-8', num: '07', label: 'impact' },
+  { id: 'sec-9', num: '08', label: 'reflection' },
 ]
 
 const C = {
@@ -155,33 +155,37 @@ export default function AgentSimulationPage() {
               <Pullquote>The insight that unlocked the design: testing an agent isn't testing a response — it's testing a decision tree. The tool had to reflect that.</Pullquote>
             </section>
 
-            {/* ── 03 Research ── */}
+            {/* ── 03 Competitive landscape ── */}
             <section id="sec-3" style={sectionStyle}>
-              <SectionLabel>03 · Research</SectionLabel>
-              <h2 style={h2Style}>what the market already offered.</h2>
-              <p style={pStyle}>Three tools had the clearest overlap with what we were building. Each had something worth learning from — and a gap that confirmed our direction.</p>
+              <SectionLabel>03 · Competitive landscape</SectionLabel>
+              <h2 style={h2Style}>five tools. <em style={{ fontStyle: 'italic', fontWeight: 400 }}>all missing the same thing.</em></h2>
+              <p style={pStyle}>We audited five products with the closest overlap to what we were building. Each solved a real problem — but every one of them stopped at the boundary where pre-production simulation should have started.</p>
 
-              <div className="cs-comp-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, margin: '24px 0' }}>
+              <div className="cs-comp-grid-wide" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, margin: '24px 0' }}>
                 {[
-                  { name: 'Cekura', strength: 'Strongest in the category. Scenario-based testing with structured evaluation.', missing: 'No clear path from a detected failure to a filed bug. The loop ended at the result.' },
-                  { name: 'Maxim', strength: 'Good evaluation tooling and metric depth for output quality.', missing: 'No simulation layer — testing was still manual prompt-response, not scenario-driven.' },
-                  { name: 'Braintrust', strength: 'Strong tracing and logging — great for post-hoc analysis of production failures.', missing: "Observability-first, not simulation-first. Catches failures after they've happened." },
+                  { name: 'Portkey', focus: 'LLM Gateway & Observability', good: 'Routes LLM calls across providers, handles caching and load balancing, logs production traffic with cost tracking.', gap: 'Infrastructure-layer tool. Tells you what happened in production — not what will happen before you ship. No simulation, no synthetic conversations, no pre-deployment testing.' },
+                  { name: 'Claude Workbench', focus: 'Prompt Playground (Anthropic)', good: 'Side-by-side prompt comparison, parameter tuning, model switching. Excellent for iterating on a single prompt quickly.', gap: 'Single-turn, single-prompt focus. No way to test multi-turn agent behaviour, branching logic, or realistic customer conversations at scale.' },
+                  { name: 'Braintrust', focus: 'Eval, Tracing & Logging', good: 'Strong tracing and logging for post-hoc analysis. Dataset management and eval scoring for captured production data.', gap: "Observability-first, not simulation-first. Catches failures after they've hit users — not before. No synthetic persona system, no pre-production test runs." },
+                  { name: 'PromptLayer', focus: 'Prompt Versioning & Analytics', good: 'Version control for prompts, A/B testing across prompt versions, usage analytics and cost monitoring across deployments.', gap: "Prompt management, not agent testing. Tracks what changed between versions but can't simulate how an agent behaves in a real conversation once deployed." },
+                  { name: 'Galileo AI', focus: 'LLM Quality & Safety Monitoring', good: 'Hallucination detection, RAG quality evaluation, output scoring across safety and quality dimensions for production traffic.', gap: 'Evaluation-first, production-focused. Monitors quality of outputs that have already been generated — no simulation layer for testing agent behaviour before deployment.' },
                 ].map(c => (
-                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: C.ink, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 14 }}>{c.name}</div>
-                    <div style={{ marginBottom: 12 }}>
-                      <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>Strength</div>
-                      <p style={{ fontSize: 13, color: C.muted, margin: 0, lineHeight: 1.6 }}>{c.strength}</p>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>Missing</div>
-                      <p style={{ fontSize: 13, color: C.muted, margin: 0, lineHeight: 1.6 }}>{c.missing}</p>
-                    </div>
+                  <div key={c.name} style={{ border: `1px solid ${C.border}`, borderRadius: 10, padding: 22 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{c.name}</div>
+                    <div style={{ fontSize: 11, color: C.dim, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>{c.focus}</div>
+                    <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>What it does well</div>
+                    <p style={{ fontSize: 13, color: C.muted, margin: 0, marginBottom: 14, lineHeight: 1.6 }}>{c.good}</p>
+                    <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: C.dim, fontWeight: 600, marginBottom: 4 }}>The gap</div>
+                    <p style={{ fontSize: 13, color: C.muted, margin: 0, lineHeight: 1.6 }}>{c.gap}</p>
                   </div>
                 ))}
               </div>
 
-              <p style={{ ...pStyle, marginBottom: 0 }}>The gap none of them closed: a <strong style={{ color: C.ink, fontWeight: 600 }}>failure → diagnosis → fix loop</strong> that didn't require engineering involvement at every step.</p>
+              <div style={{ background: C.ink, borderRadius: 12, padding: 32, margin: '28px 0 0' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)', marginBottom: 12 }}>What we do differently</div>
+                <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 16, lineHeight: 1.65, margin: 0 }}>
+                  Every tool in this space answers the question <strong style={{ color: '#fff' }}>"what happened?"</strong> — after deployment, after failures, after users were affected. FutureAGI Simulation answers a different question: <strong style={{ color: '#fff' }}>"what will happen?"</strong> — before a single real call goes live. Synthetic customers, realistic scenarios, pre-production stress testing, and a failure → diagnosis → fix loop that non-technical users can run <strong style={{ color: '#fff' }}>without writing a line of code.</strong>
+                </p>
+              </div>
             </section>
 
             {/* ── 04 The big call ── */}
@@ -218,10 +222,28 @@ export default function AgentSimulationPage() {
               </div>
             </section>
 
-            {/* ── 06 Design ── */}
+            {/* ── 06 Iterations and Design ── */}
             <section id="sec-6" style={sectionStyle}>
-              <SectionLabel>06 · Design</SectionLabel>
-              <h2 style={h2Style}>five screens, <em style={{ fontStyle: 'italic', fontWeight: 400 }}>the full simulation experience.</em></h2>
+              <SectionLabel>06 · Iterations and Design</SectionLabel>
+              <h2 style={h2Style}>three rounds, <em style={{ fontStyle: 'italic', fontWeight: 400 }}>five screens.</em></h2>
+              <p style={pStyle}>The design went through three distinct rounds before the beta build. Each round surfaced something the previous one couldn't — from structure to legibility to the failure-to-fix handoff. What follows is where those rounds landed: the five screens that made up the full simulation experience.</p>
+
+              <IterBlock
+                label="Round 01 — Structural exploration"
+                tried="Flat list of test cases as the primary scenario structure — one input, one expected output per row. Familiar format borrowed from unit testing."
+                changed="Teams couldn't model branching conversations. A single ambiguous input in step 2 changed everything after — the list couldn't capture that. Moved to a scenario graph."
+              />
+              <IterBlock
+                label="Round 02 — Graph + persona pairing"
+                tried="Scenario graph as a standalone visualisation, with personas selected separately before running. Two-step flow: build graph, then pick who runs it."
+                changed={"Users lost the connection between who the persona was and how the graph read. Merged persona context into the run configuration so the agent's \"audience\" was always visible alongside the scenarios."}
+              />
+              <IterBlock
+                label="Round 03 — Failure to fix handoff"
+                tried="Eval results page showed pass/fail scores with trace logs accessible via a side panel. Users could read what failed, then manually navigate back to agent config to fix it."
+                changed={'The gap between diagnosis and action was too wide. Added the "Fix my agent" CTA — one click from a failed run to the exact config field that caused the failure. Became the most-loved feature in beta.'}
+                last
+              />
 
               <DecisionLabel>Screen · 01</DecisionLabel>
               <h3 style={h3Style}>agent definition — two-step modal, one clear mental model</h3>
@@ -258,7 +280,7 @@ export default function AgentSimulationPage() {
             </section>
 
             {/* ── 07 Impact ── */}
-            <section id="sec-7" style={sectionStyle}>
+            <section id="sec-8" style={sectionStyle}>
               <SectionLabel>07 · Impact</SectionLabel>
               <h2 style={h2Style}>shipped to beta. <em style={{ fontStyle: 'italic', fontWeight: 400 }}>working as intended.</em></h2>
               <p style={pStyle}>The simulation product launched to three internal teams in beta. The early signals confirmed the core design decisions held up under real use.</p>
@@ -279,7 +301,7 @@ export default function AgentSimulationPage() {
             </section>
 
             {/* ── 08 Reflection ── */}
-            <section id="sec-8" style={sectionStyle}>
+            <section id="sec-9" style={sectionStyle}>
               <SectionLabel>08 · Reflection</SectionLabel>
               <h2 style={h2Style}>what designing for AI taught me <em style={{ fontStyle: 'italic', fontWeight: 400 }}>about design.</em></h2>
               <ul style={{ listStyle: 'none', marginTop: 8 }}>
@@ -335,6 +357,7 @@ export default function AgentSimulationPage() {
         @media (max-width: 700px) {
           .cs-loop-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .cs-comp-grid { grid-template-columns: 1fr !important; }
+          .cs-comp-grid-wide { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 600px) {
           .cs-stats-grid { grid-template-columns: 1fr 1fr !important; }
@@ -392,6 +415,32 @@ function Img({ label, emoji, full }: { label: string; emoji: string; full?: bool
       </div>
       <figcaption style={{ fontSize: 12, color: '#aaa', marginTop: 10, lineHeight: 1.5, textAlign: 'center', fontStyle: 'italic' }}>{label}</figcaption>
     </figure>
+  )
+}
+
+function IterBlock({ label, tried, changed, last }: { label: string; tried: string; changed: string; last?: boolean }) {
+  return (
+    <div style={{ marginBottom: last ? 0 : 48, paddingBottom: last ? 0 : 48, borderBottom: last ? 'none' : '1px solid #e5e5e5' }}>
+      <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#bbb', marginBottom: 14, display: 'block' }}>{label}</span>
+      <figure className="cs-img-full" style={{ margin: 0 }}>
+        <div style={{ backgroundImage: 'url(/images/projects/workbench-bg-iteration.png)', backgroundSize: 'cover', backgroundPosition: 'center', border: '1px solid #e8e8e8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 16, padding: '28px 20px' }}>
+          <div style={{ width: '100%', maxWidth: 560, aspectRatio: '16/9', background: '#f8f8f8', border: '2px dashed #e0e0e0', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, color: '#bbb', fontSize: 13 }}>
+            <span style={{ fontSize: 22 }}>🖼️</span>
+            Add screens here
+          </div>
+          <div style={{ background: '#FFF4D6', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(-1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
+            <p style={{ fontFamily: 'var(--font-inter), "Inter", sans-serif', fontSize: 13, lineHeight: 1.55, color: '#3a3110', fontWeight: 400, margin: 0 }}>
+              <strong style={{ fontWeight: 700 }}>What we tried:</strong> {tried}
+            </p>
+          </div>
+          <div style={{ background: '#F5DCDC', borderRadius: 2, padding: '12px 16px', boxShadow: '3px 6px 12px rgba(0,0,0,0.16)', transform: 'rotate(1.5deg)', width: '100%', maxWidth: 560, boxSizing: 'border-box' }}>
+            <p style={{ fontFamily: 'var(--font-inter), "Inter", sans-serif', fontSize: 13, lineHeight: 1.55, color: '#7d1a1a', fontWeight: 400, margin: 0 }}>
+              <strong style={{ fontWeight: 700 }}>Why it changed:</strong> {changed}
+            </p>
+          </div>
+        </div>
+      </figure>
+    </div>
   )
 }
 

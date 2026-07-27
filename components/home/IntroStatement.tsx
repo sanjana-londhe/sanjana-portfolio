@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import AnimateIn from '@/components/ui/AnimateIn'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 
 const LOGOS = [
   { src: '/images/logos/futureagi.png', alt: 'FutureAGI', width: 101, height: 53 },
@@ -18,10 +19,11 @@ const LOGOS = [
 
 export default function IntroStatement() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     const video = videoRef.current
-    if (!video) return
+    if (!video || isMobile) return
     video.muted = true
     video.defaultMuted = true
     video.setAttribute('muted', '')
@@ -29,7 +31,7 @@ export default function IntroStatement() {
     video.playbackRate = 0.5
     const playPromise = video.play()
     if (playPromise) playPromise.catch(() => {})
-  }, [])
+  }, [isMobile])
 
   return (
     <>
@@ -43,26 +45,42 @@ export default function IntroStatement() {
         justifyContent: 'center',
         overflow: 'hidden',
       }}>
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/images/hero-bg-poster.jpg"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
-            filter: 'saturate(1.25) brightness(1.03)',
-          }}
-        >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
+        {isMobile ? (
+          <img
+            alt=""
+            src="/images/hero-bg-poster.jpg"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              filter: 'saturate(1.25) brightness(1.03)',
+            }}
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero-bg-poster.jpg"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              filter: 'saturate(1.25) brightness(1.03)',
+            }}
+          >
+            <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="hero-scrim" />
         <div className="hero-bottom-fade" />
 

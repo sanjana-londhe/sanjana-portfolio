@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Simulation — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --bg:#FFFFFF; --ink:#0A0A0A; --ink-2:#8C8C8C; --ink-3:#B8B8B8;
+    --line:rgba(10,10,10,.12); --pill-bg:#111111; --pill-tx:#FFFFFF;
+    --tint:#DEE6F6; --tint-deep:#B9CBEA;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Instrument Sans',sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  img,video{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header.nav{ position:sticky; top:0; z-index:50; background:var(--bg); transition:transform .3s ease; }
+  header.nav.nav-hidden{ transform:translateY(-100%); }
+  .nav-row{ max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:46px; line-height:1; font-weight:700; letter-spacing:-0.04em; }
+  .logo sup{ font-size:16px; font-weight:600; }
+  .nav-col{ display:flex; flex-direction:column; gap:4px; font-size:16.5px; }
+  .nav-col a{ color:var(--ink-2); } .nav-col a:hover{ color:var(--ink); }
+  .nav-col span.loc{ color:var(--ink); }
+  .nav-col span.time{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  header.nav .rule{ border-top:1px solid var(--line); }
+  @media (max-width:760px){ .nav-row{ flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px; } .nav-col:nth-child(2), .nav-col:nth-child(3){ flex-direction:row; flex-wrap:wrap; gap:20px; } }
+
+  .split{ display:grid; grid-template-columns:190px 1fr; gap:40px; align-items:start; }
+  .split .label{ font-size:17px; }
+  .split .label .sub{ display:block; margin-top:4px; color:var(--ink-2); font-size:16px; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:16px; } }
+
+  .breadcrumb{ font-size:15px; color:var(--ink-2); padding:36px 0 0; display:inline-block; }
+  .breadcrumb:hover{ color:var(--ink); }
+
+  .case-hero{ padding:22px 0 0; }
+
+  .case-rail{
+    position:fixed; left:28px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:11px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+    z-index:40;
+  }
+  .case-rail.visible{ opacity:1; pointer-events:auto; }
+  .case-rail a{ font-size:12.5px; color:var(--ink-3); white-space:nowrap; padding:2px 0 2px 12px; border-left:2px solid var(--line); transition:color .2s ease, border-color .2s ease; }
+  .case-rail a:hover{ color:var(--ink-2); }
+  .case-rail a.active{ color:var(--ink); border-left-color:var(--ink); font-weight:600; }
+  @media (max-width:1300px){ .case-rail{ display:none; } }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .pill{ font-size:14px; font-weight:600; color:var(--ink-2); border:1px solid var(--line); padding:5px 12px; border-radius:999px; }
+  h1.title{ font-size:clamp(32px,4.6vw,52px); font-weight:700; letter-spacing:-0.04em; line-height:1.08; max-width:20ch; margin-bottom:20px; }
+  .summary{ font-size:20px; line-height:1.65; color:var(--ink-2); max-width:64ch; margin-bottom:28px; }
+  .summary strong{ color:var(--ink); font-weight:600; }
+  .doclink{ display:inline-flex; align-items:center; font-size:16.5px; font-weight:600; border:1px solid var(--line); padding:12px 26px; border-radius:6px; color:var(--ink); }
+  .doclink:hover{ border-color:var(--ink); }
+
+  .hero-media{ margin-top:40px; border-radius:10px; overflow:hidden; background:var(--tint); padding:6px; position:relative; }
+  .hero-media .frame{ position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; }
+  .hero-media .frame img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-media .frame video{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:88%; width:auto; border-radius:6px; box-shadow:0 24px 48px -16px rgba(0,0,0,.4); }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:56px 0 0; }
+  .stat{ padding:24px 20px; border-right:1px solid var(--line); }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-size:30px; font-weight:700; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; margin-bottom:8px; }
+  .stat .desc{ font-size:14.5px; color:var(--ink-2); line-height:1.45; margin-bottom:8px; }
+  .stat .tag{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; }
+  @media (max-width:700px){ .stats{ grid-template-columns:1fr 1fr; } .stat:nth-child(2n){ border-right:none; } }
+
+  .snap{ border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:20px; }
+  .snap-row{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line); }
+  .snap-row:first-child{ border-top:none; }
+  .snap-k{ font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-2); padding:14px 20px; background:#FAFAFA; border-right:1px solid var(--line); }
+  .snap-v{ font-size:15.5px; color:var(--ink); padding:14px 20px; line-height:1.6; }
+  @media (max-width:700px){ .snap-row{ grid-template-columns:1fr; } .snap-k{ border-right:none; } }
+
+  section.cs{ padding:70px 0; border-top:1px solid var(--line); }
+  .num-label{ font-size:15px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  h2.h2{ font-size:clamp(26px,3.4vw,38px); font-weight:700; letter-spacing:-0.04em; line-height:1.15; margin-bottom:22px; }
+  h2.h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  h3.h3{ font-size:20px; font-weight:700; letter-spacing:-0.03em; margin:0 0 12px; }
+  p.p{ font-size:17.5px; color:var(--ink-2); line-height:1.75; margin-bottom:18px; max-width:70ch; }
+  p.p strong{ color:var(--ink); font-weight:600; }
+
+  .flist{ list-style:none; margin:16px 0 24px; border-top:1px solid var(--line); }
+  .flist li{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:16px; color:var(--ink-2); line-height:1.6; }
+  .flist li::before{ content:'·'; color:var(--ink-3); font-size:22px; line-height:1; flex-shrink:0; }
+  .flist strong{ color:var(--ink); font-weight:600; }
+
+  .insight-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0; }
+  .insight{ border:1px solid var(--line); border-radius:8px; padding:22px; }
+  .insight .icon{ font-size:21px; margin-bottom:10px; }
+  .insight .t{ font-size:15.5px; font-weight:700; margin-bottom:8px; }
+  .insight p{ font-size:15px; color:var(--ink-2); line-height:1.6; }
+  @media (max-width:700px){ .insight-grid{ grid-template-columns:1fr; } }
+
+  .pullquote{ margin:30px 0; padding:22px 26px; border-left:3px solid var(--ink); background:#FAFAFA; }
+  .pullquote p{ font-size:18.5px; line-height:1.5; font-style:italic; color:var(--ink); }
+
+  .comp-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:24px 0; }
+  .comp{ border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .comp .name{ font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+  .comp .lbl{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-3); margin:12px 0 4px; }
+  .comp p.body{ font-size:14.5px; color:var(--ink-2); line-height:1.6; }
+  @media (max-width:760px){ .comp-grid{ grid-template-columns:1fr; } }
+
+  .callout{ background:var(--ink); border-radius:10px; padding:30px; margin-top:26px; }
+  .callout .lbl{ font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:rgba(255,255,255,.45); margin-bottom:12px; }
+  .callout p{ font-size:17.5px; line-height:1.65; color:rgba(255,255,255,.82); }
+  .callout p strong{ color:#fff; }
+
+  .loop-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:24px 0; }
+  .loop-cell{ background:#fff; padding:20px 14px; text-align:center; }
+  .loop-cell .n{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); margin-bottom:8px; }
+  .loop-cell .t{ font-size:15px; font-weight:600; margin-bottom:6px; }
+  .loop-cell p{ font-size:13.5px; color:var(--ink-2); line-height:1.5; }
+  @media (max-width:700px){ .loop-grid{ grid-template-columns:1fr 1fr; } }
+
+  .decision-label{ display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); margin:44px 0 12px; }
+
+  .iter-block{ border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:20px 0 28px; }
+  .iter-note{ padding:16px 18px; font-size:15px; line-height:1.65; color:var(--ink-2); border-top:1px solid var(--line); }
+  .iter-note:first-child{ border-top:none; }
+  .iter-note.tried{ border-left:3px solid var(--tint-deep); }
+  .iter-note.dropped{ border-left:3px solid var(--ink-3); }
+  .iter-note strong{ color:var(--ink); font-weight:600; }
+
+  .screen-block{ border:1px dashed var(--line); border-radius:8px; padding:44px 24px; text-align:center; margin:20px 0 28px; background:#FAFAFA; }
+  .screen-block .emoji{ font-size:28px; margin-bottom:10px; opacity:.5; }
+  .screen-block .cap{ font-size:14.5px; color:var(--ink-2); font-style:italic; }
+
+  .impact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:24px 0; }
+  .impact-cell{ background:#fff; padding:24px 20px; }
+  .impact-cell .num{ font-size:34px; font-weight:700; letter-spacing:-0.05em; font-variant-numeric:tabular-nums; margin-bottom:8px; }
+  .impact-cell .label{ font-size:14px; color:var(--ink-2); line-height:1.45; margin-bottom:8px; }
+  .impact-cell .tag{ font-size:12px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; }
+  @media (max-width:700px){ .impact-grid{ grid-template-columns:1fr; } }
+
+  .reflect{ display:flex; flex-direction:column; margin-top:8px; }
+  .reflect-row{ display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); font-size:16.5px; color:var(--ink-2); line-height:1.7; }
+  .reflect-row span{ color:var(--ink-3); flex-shrink:0; }
+  .reflect-row:last-child{ border-bottom:none; }
+
+  .case-foot{ margin-top:60px; padding-top:26px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .case-foot a{ font-size:15px; color:var(--ink-2); }
+  .case-foot .next{ font-size:16.5px; }
+  .case-foot .next span{ color:var(--ink); font-weight:600; }
+
+  footer.site-foot{ border-top:1px solid var(--line); padding:44px 0 28px; margin-top:20px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(3,auto); gap:56px; justify-content:start; }
+  .foot-cols h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; margin-bottom:14px; }
+  .foot-cols .col{ display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:16px; color:var(--ink-2); }
+  .foot-cols a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+  .foot-credit{ text-align:center; font-size:14.5px; color:var(--ink-3); padding:18px 32px 0; }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:32px; } }
+
+  /* ── custom cursor ── */
+  @media (hover:hover) and (pointer:fine){
+    body{ cursor:none; }
+    a, button{ cursor:none; }
+    .cursor-dot{
+      position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+      background:var(--ink); pointer-events:none; z-index:9999;
+      transform:translate(-50%,-50%); transition:width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1), background .28s ease;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:600; letter-spacing:.01em; color:#fff; text-align:center; line-height:1.35;
+    }
+    .cursor-dot.hover-project{ width:104px; height:104px; }
+  }
+
+  .contact{ border-top:1px solid var(--line); text-align:center; padding:90px 0; }
+  .contact .label{ display:block; margin-bottom:18px; color:var(--ink-2); font-size:15px; text-transform:uppercase; letter-spacing:0.06em; }
+  .contact h2{ font-size:clamp(34px,5vw,54px); font-weight:600; letter-spacing:-0.04em; line-height:1.15; }
+  .contact h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  .contact-sub{ font-size:18px; color:var(--ink-2); max-width:44ch; margin:20px auto 0; line-height:1.6; }
+  .contact-links{ display:flex; gap:28px; margin:32px auto 0; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .hero-link-style{ display:inline-flex; align-items:center; gap:6px; font-size:17px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-link-style:hover{ gap:10px; transition:gap .15s ease; }
+
+  .wordmark{ text-align:center; font-weight:700; letter-spacing:-0.05em; font-size:clamp(66px,15vw,192px); line-height:1; color:var(--ink-3); padding:40px 0 20px; overflow:hidden; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a class="logo" href="4.html">Sanjana</a>
+    <div class="nav-col">
+      <a href="4-work.html">Work</a>
+      <a href="4-about.html">About</a>
+    </div>
+    <div class="nav-col">
+      <a href="4-now.html">Interests</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf">Résumé</a>
+    </div>
+    <div class="nav-col">
+      <span class="loc">Bangalore, IN</span>
+      <span class="time" id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<nav class="case-rail" id="caseRail">
+  <a href="#overview" data-rail>Overview</a>
+  <a href="#sec-1" data-rail>01 · The gap</a>
+  <a href="#sec-2" data-rail>02 · Discovery</a>
+  <a href="#sec-3" data-rail>03 · Research</a>
+  <a href="#sec-4" data-rail>04 · The big call</a>
+  <a href="#sec-5" data-rail>05 · The loop</a>
+  <a href="#sec-6" data-rail>06 · Design</a>
+  <a href="#sec-7" data-rail>07 · Impact</a>
+  <a href="#sec-8" data-rail>08 · Reflection</a>
+</nav>
+
+<div class="wrap">
+  <a class="breadcrumb" href="4-work.html">← All work</a>
+
+  <div class="case-hero">
+    <div class="tags">
+      <span class="pill">Product Design</span>
+      <span class="pill">AI Platform</span>
+      <span class="pill">0 → 1 Feature</span>
+      <span class="pill">FutureAGI</span>
+    </div>
+    <h1 class="title">a simulation loop for AI agents.</h1>
+    <p class="summary">Designing a test harness that lets teams <strong>stress-test AI agents before they hit production</strong> — catching the failures no one knew to look for, before real users found them.</p>
+    <a class="doclink" href="https://www.figma.com/proto/t9nTxfQXrWF9OhKFj6hsSw/Casestudy?node-id=323-4236&p=f&t=q28oNCePdbHQNOPA-1&scaling=scale-down&content-scaling=fixed&page-id=323%3A4131&starting-point-node-id=323%3A4236" target="_blank" rel="noopener noreferrer">View presentation ↗</a>
+
+    <div class="hero-media">
+      <div class="frame">
+        <img class="bg" src="../public/images/agent-simulation-bg.jpg" alt="" />
+        <video src="../public/videos/agent-simulation-hero.mp4" poster="../public/images/agent-simulation-bg.jpg" autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" id="overview">
+    <div class="stat"><div class="num">3</div><div class="desc">teams running simulations in beta</div><div class="tag">Coverage</div></div>
+    <div class="stat"><div class="num">0</div><div class="desc">edge-case failures leaked to production</div><div class="tag">Impact</div></div>
+    <div class="stat"><div class="num">5</div><div class="desc">stage simulation loop designed</div><div class="tag">The loop</div></div>
+    <div class="stat"><div class="num">2mo</div><div class="desc">concept to beta rollout</div><div class="tag">Timeline</div></div>
+  </div>
+
+  <div class="snap">
+    <div class="snap-row"><div class="snap-k">Role</div><div class="snap-v">Sole product designer</div></div>
+    <div class="snap-row"><div class="snap-k">Team</div><div class="snap-v">1 designer (me) + 2 ML engineers + 1 PM</div></div>
+    <div class="snap-row"><div class="snap-k">Timeline</div><div class="snap-v">Dec 2025 – Jan 2026</div></div>
+    <div class="snap-row"><div class="snap-k">Platform</div><div class="snap-v">FutureAGI (web app)</div></div>
+    <div class="snap-row"><div class="snap-k">What I did</div><div class="snap-v">End-to-end design for the full simulation product: agent definition, scenario creation, persona library, run flow, and evaluation results</div></div>
+    <div class="snap-row"><div class="snap-k">Impact</div><div class="snap-v">3 teams testing in beta; edge-case failures caught pre-production; PMs and QA can now simulate without writing code</div></div>
+  </div>
+
+  <section class="cs" id="sec-1">
+    <div class="split">
+      <div class="num-label">01 · The gap</div>
+      <div>
+        <h2 class="h2">AI agents were shipping <em>untested.</em></h2>
+        <p class="p">Teams building AI agents on FutureAGI had no systematic way to test them before going live. They ran a few manual chats, declared the agent &ldquo;tested,&rdquo; and shipped — hoping production traffic wouldn&rsquo;t surface something they&rsquo;d missed.</p>
+        <p class="p">It always did. Edge cases hit users first. By the time a failure was caught, it had already happened in production, and there was no way to reproduce the exact conditions that caused it.</p>
+        <p class="p" style="margin-bottom:12px">Three gaps defined the problem space:</p>
+        <ul class="flist">
+          <li><span><strong>Only the happy path was tested.</strong> Teams validated the scenario where everything worked. The moments where things went wrong — ambiguous input, unexpected tool calls, mid-conversation failures — never got tested.</span></li>
+          <li><span><strong>Only the final answer was graded.</strong> If the agent&rsquo;s last response was correct, it passed. Nobody was looking at what happened in between.</span></li>
+          <li><span><strong>Failures hit production before they were caught.</strong> There was no pre-production environment for agent behaviour, only real users experiencing real failures.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-2">
+    <div class="split">
+      <div class="num-label">02 · Discovery</div>
+      <div>
+        <h2 class="h2">four things we learned <em>from the research.</em></h2>
+        <p class="p">Sessions with ML engineers, PMs, and QA teams who built and maintained agents revealed four patterns that shaped every design decision that followed.</p>
+        <div class="insight-grid">
+          <div class="insight"><div class="icon">🤖</div><div class="t">Agents aren&rsquo;t chatbots</div><p>An agent makes tool calls, branches on intermediate outputs, and handles multi-turn logic. Testing it like a chatbot — one input, one output — misses 90% of what can go wrong.</p></div>
+          <div class="insight"><div class="icon">💀</div><div class="t">Failure lives in the messy middle</div><p>The final answer could be correct even when the reasoning path was broken. Grading only the output let entire categories of failure go undetected.</p></div>
+          <div class="insight"><div class="icon">🔁</div><div class="t">Can&rsquo;t reproduce bad calls</div><p>When something went wrong in production, teams had no way to replay the exact conversation state that caused it — every debug attempt was starting from scratch.</p></div>
+          <div class="insight"><div class="icon">🧪</div><div class="t">&ldquo;Tested&rdquo; meant a few manual chats</div><p>The bar for &ldquo;done testing&rdquo; was three or four conversations where the agent happened to work. Nobody called this inadequate — it was just how it was done.</p></div>
+        </div>
+        <div class="pullquote"><p>The insight that unlocked the design: testing an agent isn&rsquo;t testing a response — it&rsquo;s testing a decision tree. The tool had to reflect that.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-3">
+    <div class="split">
+      <div class="num-label">03 · Research</div>
+      <div>
+        <h2 class="h2">what the market <em>already offered.</em></h2>
+        <p class="p">Three tools had the clearest overlap with what we were building. Each had something worth learning from — and a gap that confirmed our direction.</p>
+
+        <div class="comp-grid">
+          <div class="comp">
+            <div class="name">Cekura</div>
+            <div class="lbl">Strength</div><p class="body">Strongest in the category. Scenario-based testing with structured evaluation.</p>
+            <div class="lbl">Missing</div><p class="body">No clear path from a detected failure to a filed bug. The loop ended at the result.</p>
+          </div>
+          <div class="comp">
+            <div class="name">Maxim</div>
+            <div class="lbl">Strength</div><p class="body">Good evaluation tooling and metric depth for output quality.</p>
+            <div class="lbl">Missing</div><p class="body">No simulation layer — testing was still manual prompt-response, not scenario-driven.</p>
+          </div>
+          <div class="comp">
+            <div class="name">Braintrust</div>
+            <div class="lbl">Strength</div><p class="body">Strong tracing and logging — great for post-hoc analysis of production failures.</p>
+            <div class="lbl">Missing</div><p class="body">Observability-first, not simulation-first. Catches failures after they&rsquo;ve happened.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="lbl">The gap none of them closed</div>
+          <p>A <strong>failure → diagnosis → fix loop</strong> that didn&rsquo;t require engineering involvement at every step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-4">
+    <div class="split">
+      <div class="num-label">04 · The big call</div>
+      <div>
+        <h2 class="h2">scenarios as a graph, <em>not a flat list.</em></h2>
+        <p class="p">The most important design decision came early: how should a scenario be structured?</p>
+        <p class="p">The obvious answer was a flat list of test cases. Simple, familiar, easy to build. But a flat list assumes every test starts from the same place — and agent behaviour doesn&rsquo;t work that way. Real conversations branch. An ambiguous user input in step 2 changes everything that happens in steps 3 through 7.</p>
+        <div class="pullquote"><p>A flat list of scenarios treats an agent like a function. A scenario graph treats it like what it actually is — a decision tree with branching paths and compounding failures.</p></div>
+        <p class="p">We chose the scenario graph as the core object. Each node is a conversation state. Edges represent branches — what the agent does next, depending on what happened before. This let teams model the full shape of an agent&rsquo;s behaviour, not just a checklist of expected inputs and outputs.</p>
+        <p class="p">The second big call: global nodes. Some scenarios need to be reachable from anywhere in a conversation — error handling, unexpected input, emergency exits. Rather than duplicating them in every branch, global nodes could be defined once and referenced everywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-5">
+    <div class="split">
+      <div class="num-label">05 · The loop</div>
+      <div>
+        <h2 class="h2">five stages. <em>one continuous cycle.</em></h2>
+        <p class="p">The simulation product wasn&rsquo;t a single screen or tool — it was a full workflow. Every stage fed the next, and the whole loop was designed to be repeatable without engineering involvement.</p>
+        <div class="loop-grid">
+          <div class="loop-cell"><div class="n">01</div><div class="t">Define</div><p>Set up the agent, its configuration, and the scenarios to test</p></div>
+          <div class="loop-cell"><div class="n">02</div><div class="t">Simulate</div><p>Run scenarios against personas — real synthetic conversations</p></div>
+          <div class="loop-cell"><div class="n">03</div><div class="t">Evaluate</div><p>Score outcomes against defined metrics — not just the final answer</p></div>
+          <div class="loop-cell"><div class="n">04</div><div class="t">Diagnose</div><p>Trace exactly where and why the agent failed</p></div>
+          <div class="loop-cell"><div class="n">05</div><div class="t">Iterate</div><p>Fix the agent, re-run the same scenario, confirm the patch held</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-6">
+    <div class="split">
+      <div class="num-label">06 · Design</div>
+      <div>
+        <h2 class="h2">three rounds, <em>five screens.</em></h2>
+        <p class="p">The design went through three distinct rounds before the beta build. Each round surfaced something the previous one couldn&rsquo;t — from structure to legibility to the failure-to-fix handoff. What follows is where those rounds landed: the five screens that made up the full simulation experience.</p>
+
+        <div class="iter-block">
+          <div class="iter-note tried"><strong>Round 01 — Structural exploration. What we tried:</strong> Flat list of test cases as the primary scenario structure — one input, one expected output per row. Familiar format borrowed from unit testing.</div>
+          <div class="iter-note dropped"><strong>Why it changed:</strong> Teams couldn&rsquo;t model branching conversations. A single ambiguous input in step 2 changed everything after — the list couldn&rsquo;t capture that. Moved to a scenario graph.</div>
+        </div>
+        <div class="iter-block">
+          <div class="iter-note tried"><strong>Round 02 — Graph + persona pairing. What we tried:</strong> Scenario graph as a standalone visualisation, with personas selected separately before running. Two-step flow: build graph, then pick who runs it.</div>
+          <div class="iter-note dropped"><strong>Why it changed:</strong> Users lost the connection between who the persona was and how the graph read. Merged persona context into the run configuration so the agent&rsquo;s &ldquo;audience&rdquo; was always visible alongside the scenarios.</div>
+        </div>
+        <div class="iter-block">
+          <div class="iter-note tried"><strong>Round 03 — Failure to fix handoff. What we tried:</strong> Eval results page showed pass/fail scores with trace logs accessible via a side panel. Users could read what failed, then manually navigate back to agent config to fix it.</div>
+          <div class="iter-note dropped"><strong>Why it changed:</strong> The gap between diagnosis and action was too wide. Added the &ldquo;Fix my agent&rdquo; CTA — one click from a failed run to the exact config field that caused the failure. Became the most-loved feature in beta.</div>
+        </div>
+
+        <span class="decision-label">Screen · 01</span>
+        <h3 class="h3">Agent definition — two-step modal, one clear mental model</h3>
+        <p class="p">Setting up an agent for simulation required two distinct types of information: what the agent is (basic info) and how it runs (configuration). These were split into a two-step modal to reduce cognitive overload on a first-time setup.</p>
+        <ul class="flist">
+          <li><span><strong>Step 1 · Basic Info:</strong> agent name, description, and the system prompt that defines its behaviour.</span></li>
+          <li><span><strong>Step 2 · Configuration:</strong> voice provider selection — ElevenLabs, Retell AI, Vapi, or Custom — with provider-specific fields revealed dynamically.</span></li>
+        </ul>
+        <div class="screen-block"><div class="emoji">🧱</div><div class="cap">Agent definition — basic info + configuration modal · screen not yet captured on the live site</div></div>
+
+        <span class="decision-label">Screen · 02</span>
+        <h3 class="h3">Scenario creation — upload or build, persona library always on hand</h3>
+        <p class="p">Teams could either upload existing scenario files or build from scratch. The persona library — with controls for gender, age, accent, and personality type — was accessible at every point in scenario creation so teams could assign the right synthetic user to each branch.</p>
+        <div class="screen-block"><div class="emoji">🗺️</div><div class="cap">Scenario builder + persona library · screen not yet captured on the live site</div></div>
+
+        <span class="decision-label">Screen · 03</span>
+        <h3 class="h3">Review flow — the graph before you run it</h3>
+        <p class="p">Before launching a simulation, teams saw a full-page review: the scenario graph visualised as a flow, and a table mapping each persona to the situation it would encounter. This screen served a critical function — it made implicit assumptions explicit before they ran 200 synthetic conversations on a broken setup.</p>
+        <div class="screen-block"><div class="emoji">🔍</div><div class="cap">Review screen — scenario graph + persona-situation table · screen not yet captured on the live site</div></div>
+
+        <span class="decision-label">Screen · 04</span>
+        <h3 class="h3">Run simulation — named, tracked, repeatable</h3>
+        <p class="p">Every simulation run was given a name and linked to a saved evaluation set. That made runs referenceable — not just &ldquo;the run we did on Tuesday&rdquo; but a named, versioned artifact you could return to, compare against, and discuss with the team.</p>
+        <div class="screen-block"><div class="emoji">▶️</div><div class="cap">Run simulation — name input + evaluation picker · screen not yet captured on the live site</div></div>
+
+        <span class="decision-label">Screen · 05</span>
+        <h3 class="h3">Results &amp; eval library — from score to fix in one view</h3>
+        <p class="p">Results surfaced a distribution bar showing how runs performed across the full score range — not just an average that hid the outliers. The eval library organised metrics into Chat, Audio, and Quality categories so teams only saw what was relevant to their agent type.</p>
+        <ul class="flist">
+          <li><span><strong>Distribution bar:</strong> shows the shape of results across all runs, making outliers visible without burying them in a mean.</span></li>
+          <li><span><strong>Fix my agent CTA:</strong> from any failed run, one click surfaces the exact conversation state that caused the failure and jumps directly to the relevant agent config.</span></li>
+        </ul>
+        <div class="screen-block"><div class="emoji">📊</div><div class="cap">Eval results — run distribution + Fix my agent · screen not yet captured on the live site</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-7">
+    <div class="split">
+      <div class="num-label">07 · Impact</div>
+      <div>
+        <h2 class="h2">shipped to beta. <em>working as intended.</em></h2>
+        <p class="p">The simulation product launched to three internal teams in beta. The early signals confirmed the core design decisions held up under real use.</p>
+        <div class="impact-grid">
+          <div class="impact-cell"><div class="num">3</div><div class="label">teams running simulations in beta without engineering support</div><div class="tag">Adoption</div></div>
+          <div class="impact-cell"><div class="num">0</div><div class="label">edge-case failures leaked to production after simulation was introduced</div><div class="tag">Reliability</div></div>
+          <div class="impact-cell"><div class="num">100%</div><div class="label">of beta testers — PMs and QA — could run simulations without code</div><div class="tag">Accessibility</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sec-8">
+    <div class="split">
+      <div class="num-label">08 · Reflection</div>
+      <div>
+        <h2 class="h2">what designing for AI taught me <em>about design.</em></h2>
+        <div class="reflect">
+          <div class="reflect-row"><span>—</span>The hardest part wasn&rsquo;t the UI — it was the mental model. Before a single screen could be designed, there had to be agreement on what a &ldquo;scenario&rdquo; actually was. Getting to &ldquo;a scenario is a graph, not a list&rdquo; took three rounds of working sessions with the ML team. The design only worked because the model did.</div>
+          <div class="reflect-row"><span>—</span>Designing for failure is different from designing for success. Most product design is about making the happy path fast and clear. Simulation design is the opposite — every surface has to make failure legible, reproducible, and actionable. That requires different instincts.</div>
+          <div class="reflect-row"><span>—</span>The &ldquo;Fix my agent&rdquo; CTA was the most-loved feature in beta — and it wasn&rsquo;t in the original brief. It came from watching a PM try to action a failed result and realising there was no clear next step. Sometimes the most impactful design work is noticing what&rsquo;s missing from the spec.</div>
+          <div class="reflect-row"><span>—</span>Non-technical users were the unlock. The brief was for ML engineers. But the beta success came from PMs and QA running simulations independently — because the graph visualisation made the agent&rsquo;s behaviour understandable without reading the code. Designing for the person who doesn&rsquo;t have the context is harder, and more valuable.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-foot">
+    <a href="4-work.html">← Back to all work</a>
+    <a class="next" href="4-workbench.html">Next: Workbench <span>→</span></a>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">Get in touch</span>
+    <h2>Let&rsquo;s build something<br><em>worth using.</em></h2>
+    <p class="contact-sub">Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.</p>
+    <div class="contact-links">
+      <a class="hero-link-style" href="mailto:sanjanalondhe81@gmail.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wordmark">SanjanaLondhe</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="col">
+        <h5>Navigation</h5>
+        <a href="4.html">Home</a>
+        <a href="4-work.html">Work</a>
+        <a href="4-about.html">About</a>
+        <a href="4-now.html">Interests</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">X (Twitter)</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="col">
+        <h5>Resources</h5>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+      <span>Built with Claude Code, shipped with Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    var now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12:false });
+    el.textContent = now;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  (function(){
+    var nav = document.querySelector('header.nav');
+    var footer = document.querySelector('footer');
+    if(!nav || !footer) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        nav.classList.toggle('nav-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    io.observe(footer);
+  })();
+
+  (function(){
+    var rail = document.getElementById('caseRail');
+    var hero = document.querySelector('.case-hero');
+    if(!rail || !hero) return;
+
+    var heroIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        rail.classList.toggle('visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    heroIo.observe(hero);
+
+    var links = rail.querySelectorAll('a[data-rail]');
+    var sectionIds = Array.prototype.map.call(links, function(a){ return a.getAttribute('href').slice(1); });
+    var sections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+
+    var sectionIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ sectionIo.observe(s); });
+  })();
+
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.addEventListener('mousemove', function(e){
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.proj-frame').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        cursor.classList.add('hover-project');
+        cursor.innerHTML = 'View<br>case study';
+      });
+      el.addEventListener('mouseleave', function(){
+        cursor.classList.remove('hover-project');
+        cursor.textContent = '';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

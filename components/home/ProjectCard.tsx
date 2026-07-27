@@ -1,5 +1,8 @@
+'use client'
+
 import Link from 'next/link'
 import type { Project } from '@/lib/types'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 
 const GRADIENTS = [
   'linear-gradient(135deg, #D4DCE2 0%, #B7C3CC 100%)',
@@ -11,6 +14,7 @@ const GRADIENTS = [
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const gradient = GRADIENTS[index % GRADIENTS.length]
   const initial = project.title.charAt(0).toUpperCase()
+  const isMobile = useIsMobile()
 
   const inner = (
     <>
@@ -27,25 +31,46 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               src={project.thumbnail}
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
             />
+            {isMobile ? (
+              <img
+                alt=""
+                src={project.thumbnail}
+                style={{
+                  position: 'absolute', top: '50%', left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: '90%', height: 'auto', objectFit: 'contain',
+                  borderRadius: 0, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)',
+                }}
+              />
+            ) : (
+              <video
+                src={project.thumbnailVideo}
+                poster={project.thumbnail}
+                autoPlay muted loop playsInline
+                style={{
+                  position: 'absolute', top: '50%', left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: '90%', height: 'auto', objectFit: 'contain',
+                  borderRadius: 0, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)',
+                }}
+              />
+            )}
+          </div>
+        ) : project.thumbnailVideo ? (
+          isMobile ? (
+            <img
+              alt=""
+              src={project.thumbnail}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          ) : (
             <video
               src={project.thumbnailVideo}
               poster={project.thumbnail}
               autoPlay muted loop playsInline
-              style={{
-                position: 'absolute', top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: '90%', height: 'auto', objectFit: 'contain',
-                borderRadius: 0, boxShadow: '0 24px 48px -16px rgba(0,0,0,.45)',
-              }}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
             />
-          </div>
-        ) : project.thumbnailVideo ? (
-          <video
-            src={project.thumbnailVideo}
-            poster={project.thumbnail}
-            autoPlay muted loop playsInline
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-          />
+          )
         ) : project.thumbnail ? (
           <>
             <img
@@ -54,12 +79,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               style={{
                 position: 'absolute', inset: 0, width: '100%', height: '100%',
                 objectFit: 'cover',
-                filter: project.thumbnailVideoOverlay
+                filter: project.thumbnailVideoOverlay && !isMobile
                   ? 'brightness(0.35) blur(6px) saturate(0.8)'
                   : project.wip ? 'grayscale(0.3) brightness(0.85)' : 'none',
               }}
             />
-            {project.thumbnailVideoOverlay && (
+            {project.thumbnailVideoOverlay && !isMobile && (
               <video
                 src={project.thumbnailVideoOverlay}
                 poster={project.thumbnail}

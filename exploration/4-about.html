@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --bg:#FFFFFF; --ink:#0A0A0A; --ink-2:#8C8C8C; --ink-3:#B8B8B8;
+    --line:rgba(10,10,10,.12);
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Instrument Sans',sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header.nav{ position:sticky; top:0; z-index:50; background:var(--bg); transition:transform .3s ease; }
+  header.nav.nav-hidden{ transform:translateY(-100%); }
+  .nav-row{ max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:46px; line-height:1; font-weight:700; letter-spacing:-0.04em; }
+  .logo sup{ font-size:16px; font-weight:600; }
+  .nav-col{ display:flex; flex-direction:column; gap:4px; font-size:16.5px; }
+  .nav-col a{ color:var(--ink-2); } .nav-col a:hover{ color:var(--ink); }
+  .nav-col a.active{ color:var(--ink); }
+  .nav-col span.loc{ color:var(--ink); }
+  .nav-col span.time{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  header.nav .rule{ border-top:1px solid var(--line); }
+  @media (max-width:760px){ .nav-row{ flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px; } .nav-col:nth-child(2), .nav-col:nth-child(3){ flex-direction:row; flex-wrap:wrap; gap:20px; } }
+
+  section{ padding:64px 0; }
+  .split{ display:grid; grid-template-columns:190px 1fr; gap:40px; align-items:start; }
+  .split .label{ font-size:17px; }
+  .split .label .sub{ display:block; margin-top:4px; color:var(--ink-2); font-size:16px; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:16px; } }
+
+  .hero{ align-items:start; padding-top:56px; }
+  .hero-copy{ font-size:clamp(26px,3.2vw,38px); line-height:1.4; letter-spacing:-0.03em; max-width:62ch; font-weight:500; color:var(--ink); }
+  .hero-copy .fade{ color:var(--ink-2); font-weight:400; }
+
+  .about-photo{ margin-top:48px; max-width:640px; border-radius:12px; overflow:hidden; }
+  .about-photo img{ width:100%; display:block; aspect-ratio:4/5; object-fit:cover; }
+  @media (max-width:760px){ .about-photo{ max-width:100%; } }
+
+  .give-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+  .give-grid h4{ font-size:15px; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; color:var(--ink-2); margin-bottom:14px; }
+  .give-grid ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .give-grid li{ color:var(--ink); font-size:16.5px; }
+  @media (max-width:760px){ .give-grid{ grid-template-columns:1fr 1fr; } }
+
+  .principle-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .principle-cell{ background:#fff; padding:30px 28px; }
+  .principle-cell .num{ display:block; font-size:15px; color:var(--ink-3); font-variant-numeric:tabular-nums; margin-bottom:16px; }
+  .principle-cell h4{ font-size:19px; font-weight:600; letter-spacing:-0.03em; margin-bottom:8px; }
+  .principle-cell p{ font-size:16.5px; color:var(--ink-2); line-height:1.55; margin-bottom:16px; }
+  .principle-cell .aside{ font-size:15.5px; color:var(--ink-3); font-style:italic; }
+  @media (max-width:760px){ .principle-grid{ grid-template-columns:1fr; } }
+
+  .exp2{ display:flex; flex-direction:column; }
+  .exp2-row{ padding:22px 0; border-bottom:1px solid var(--line); }
+  .exp2-row:first-child{ border-top:1px solid var(--line); }
+  .exp2-head{ display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; }
+  .exp2-co{ font-size:18px; font-weight:600; letter-spacing:-0.02em; }
+  .exp2-role{ font-size:15px; color:var(--ink-2); margin-top:3px; }
+  .exp2-when{ font-size:15px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .exp2-wins{ list-style:none; display:flex; flex-direction:column; gap:6px; margin-top:14px; }
+  .exp2-wins li{ font-size:14.5px; color:var(--ink-3); line-height:1.5; padding-left:15px; position:relative; }
+  .exp2-wins li::before{ content:'↑'; position:absolute; left:0; }
+
+  .photo-marquee{ overflow:hidden; margin-top:24px; width:100%; }
+  .photo-marquee-track{ display:flex; gap:12px; width:max-content; animation:photoMarquee 45s linear infinite; padding:0 32px; }
+  .photo-marquee-track:hover{ animation-play-state:paused; }
+  .photo-marquee-track img{ flex-shrink:0; width:200px; height:260px; object-fit:cover; border-radius:8px; }
+  @keyframes photoMarquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .photo-marquee-track{ animation:none; } }
+
+  .contact{ border-top:1px solid var(--line); text-align:center; padding:90px 0; }
+  .contact .label{ display:block; margin-bottom:18px; color:var(--ink-2); font-size:15px; text-transform:uppercase; letter-spacing:0.06em; }
+  .contact h2{ font-size:clamp(34px,5vw,54px); font-weight:600; letter-spacing:-0.04em; line-height:1.15; }
+  .contact h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  .contact-sub{ font-size:18px; color:var(--ink-2); max-width:44ch; margin:20px auto 0; line-height:1.6; }
+  .contact-links{ display:flex; gap:28px; margin:32px auto 0; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .hero-link-style{ display:inline-flex; align-items:center; gap:6px; font-size:17px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-link-style:hover{ gap:10px; transition:gap .15s ease; }
+  .btn-solid{ background:var(--ink); color:#fff; padding:12px 26px; border-radius:6px; font-size:16.5px; font-weight:600; }
+  .btn-ghost{ border:1px solid var(--line); padding:12px 26px; border-radius:6px; font-size:16.5px; font-weight:600; }
+  .btn-solid:hover{ opacity:.85; } .btn-ghost:hover{ border-color:var(--ink); }
+
+  .wordmark{ text-align:center; font-weight:700; letter-spacing:-0.05em; font-size:clamp(66px,15vw,192px); line-height:1; color:var(--ink-3); padding:40px 0 20px; overflow:hidden; white-space:nowrap; }
+
+  footer{ border-top:1px solid var(--line); padding:44px 0 28px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(3,auto); gap:56px; justify-content:start; }
+  .foot-cols h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; margin-bottom:14px; }
+  .foot-cols .col{ display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:16px; color:var(--ink-2); }
+  .foot-cols a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+  .foot-credit{ text-align:center; font-size:14.5px; color:var(--ink-3); padding:18px 32px 0; }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:32px; } }
+
+  /* ── custom cursor ── */
+  @media (hover:hover) and (pointer:fine){
+    body{ cursor:none; }
+    a, button{ cursor:none; }
+    .cursor-dot{
+      position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+      background:var(--ink); pointer-events:none; z-index:9999;
+      transform:translate(-50%,-50%); transition:width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1), background .28s ease;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:600; letter-spacing:.01em; color:#fff; text-align:center; line-height:1.35;
+    }
+    .cursor-dot.hover-project{ width:104px; height:104px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a class="logo" href="4.html">Sanjana</a>
+    <div class="nav-col">
+      <a href="4-work.html">Work</a>
+      <a href="4-about.html" class="active">About</a>
+    </div>
+    <div class="nav-col">
+      <a href="4-now.html">Interests</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf">Résumé</a>
+    </div>
+    <div class="nav-col">
+      <span class="loc">Bangalore, IN</span>
+      <span class="time" id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="split">
+      <div></div>
+      <div>
+        <p class="hero-copy">Hi, I&rsquo;m Sanjana — a Bangalore-based product designer who believes the best products come from paying attention to people, to details, and to the tiny moments that often go unnoticed.<span class="fade"> When I&rsquo;m not pushing pixels, you&rsquo;ll probably find me doodling in a notebook, collecting random stickers, reading fiction, or convincing friends to spend a Sunday morning at Cubbon Park.</span></p>
+        <div class="about-photo"><img src="../public/images/about-hero.jpg" alt="Sanjana Londhe" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="label">What I bring<span class="sub">to the team.</span></div>
+      <div class="give-grid">
+        <div>
+          <h4>Tools</h4>
+          <ul><li>Figma</li><li>Pencil &amp; paper</li><li>Claude Code</li><li>ChatGPT</li><li>Framer</li><li>Notion</li></ul>
+        </div>
+        <div>
+          <h4>Methods</h4>
+          <ul><li>User research</li><li>Design systems</li><li>Prototyping</li><li>Workshop facilitation</li><li>Funnel analysis</li><li>IA</li><li>0→1</li></ul>
+        </div>
+        <div>
+          <h4>Domains</h4>
+          <ul><li>B2B SaaS</li><li>Fintech</li><li>AI tooling</li><li>Mobile commerce</li><li>Internal tooling</li><li>Evaluation</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="label">How I like to work<span class="sub">A few principles that guide how I think, build, and ship.</span></div>
+      <div class="principle-grid">
+        <div class="principle-cell">
+          <span class="num">01</span>
+          <h4>Ask better questions.</h4>
+          <p>Good design starts with understanding the problem.</p>
+        </div>
+        <div class="principle-cell">
+          <span class="num">02</span>
+          <h4>Learn by shipping.</h4>
+          <p>I prefer real feedback over assumptions.</p>
+        </div>
+        <div class="principle-cell">
+          <span class="num">03</span>
+          <h4>Make it easy to explain.</h4>
+          <p>If it&rsquo;s confusing to describe, it&rsquo;s probably confusing to use.</p>
+        </div>
+        <div class="principle-cell">
+          <span class="num">04</span>
+          <h4>Notice the small things.</h4>
+          <p>The details are often what people remember.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="label">Experience<span class="sub">Mar 2022 — Present</span></div>
+      <div class="exp2">
+        <div class="exp2-row">
+          <div class="exp2-head">
+            <div>
+              <div class="exp2-co">FutureAGI</div>
+              <div class="exp2-role">Product Designer II</div>
+            </div>
+            <div class="exp2-when">Dec 2024 — Present</div>
+          </div>
+          <ul class="exp2-wins">
+            <li>Evaluation workbench adopted by 150 beta users — 2,000+ experiments in first month.</li>
+            <li>Simulation system adopted by 60% of dev teams for testing agents before production.</li>
+            <li>Trace-level debugging &amp; analytics reduced mean time to identify production issues from hours to minutes.</li>
+            <li>Knowledge Base feature enabling users to sync tools, upload docs, and generate synthetic datasets.</li>
+          </ul>
+        </div>
+        <div class="exp2-row">
+          <div class="exp2-head">
+            <div>
+              <div class="exp2-co">Rigi</div>
+              <div class="exp2-role">Product Designer</div>
+            </div>
+            <div class="exp2-when">May 2024 — Aug 2024</div>
+          </div>
+          <ul class="exp2-wins">
+            <li>Designed live engagement tools and a unified design system driving a full platform revamp.</li>
+          </ul>
+        </div>
+        <div class="exp2-row">
+          <div class="exp2-head">
+            <div>
+              <div class="exp2-co">FlyFin AI</div>
+              <div class="exp2-role">Product Designer</div>
+            </div>
+            <div class="exp2-when">Apr 2023 — Apr 2024</div>
+          </div>
+          <ul class="exp2-wins">
+            <li>17% QoQ growth in paid subscriptions from redesigned membership experience.</li>
+            <li>80% increase in engagement during tax season; 96% of users completed the Tax IQ flow.</li>
+            <li>Ask AI reduced support ticket volume by 40%.</li>
+            <li>Design system adopted across 3 product teams, reducing UI inconsistencies by 80%.</li>
+          </ul>
+        </div>
+        <div class="exp2-row">
+          <div class="exp2-head">
+            <div>
+              <div class="exp2-co">The Good Glamm Group</div>
+              <div class="exp2-role">Product Designer</div>
+            </div>
+            <div class="exp2-when">Mar 2022 — Apr 2023</div>
+          </div>
+          <ul class="exp2-wins">
+            <li>Led end-to-end design of The Good Creator Co. SaaS, driving 15% increase in client conversions.</li>
+            <li>PopXO: reduced bounce rate from 70% to 35%, increased time-on-site from 50s to 1.5 mins.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Off-screen hours</div>
+  </div>
+  <div class="photo-marquee">
+    <div class="photo-marquee-track">
+      <img src="../public/images/gallery/img_8517.jpg" alt="" />
+      <img src="../public/images/gallery/img_2167.jpg" alt="" />
+      <img src="../public/images/gallery/img_2499_original.jpg" alt="" />
+      <img src="../public/images/gallery/img_5793.jpg" alt="" />
+      <img src="../public/images/gallery/img_7635.jpg" alt="" />
+      <img src="../public/images/gallery/img_4063.jpg" alt="" />
+      <img src="../public/images/gallery/img_1586.jpg" alt="" />
+      <img src="../public/images/gallery/img_1811.jpg" alt="" />
+      <img src="../public/images/gallery/img_1580.jpg" alt="" />
+      <img src="../public/images/gallery/img_0240.jpg" alt="" />
+      <img src="../public/images/gallery/img_8431.jpg" alt="" />
+      <img src="../public/images/gallery/img_7799.jpg" alt="" />
+      <img src="../public/images/gallery/img_8668.jpg" alt="" />
+      <img src="../public/images/gallery/img_4863.jpg" alt="" />
+      <img src="../public/images/gallery/img_7013.jpg" alt="" />
+      <img src="../public/images/gallery/img_2222.jpg" alt="" />
+      <img src="../public/images/gallery/img_8517.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_2167.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_2499_original.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_5793.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_7635.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_4063.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_1586.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_1811.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_1580.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_0240.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_8431.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_7799.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_8668.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_4863.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_7013.jpg" alt="" aria-hidden="true" />
+      <img src="../public/images/gallery/img_2222.jpg" alt="" aria-hidden="true" />
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">Get in touch</span>
+    <h2>Let&rsquo;s build something<br><em>worth using.</em></h2>
+    <p class="contact-sub">Share what you&rsquo;re building, and I&rsquo;ll help shape the design direction with clarity and care.</p>
+    <div class="contact-links">
+      <a class="hero-link-style" href="mailto:sanjanalondhe81@gmail.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wordmark">SanjanaLondhe</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="col">
+        <h5>Navigation</h5>
+        <a href="4.html">Home</a>
+        <a href="4-work.html">Work</a>
+        <a href="4-about.html">About</a>
+        <a href="4-now.html">Interests</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">X (Twitter)</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="col">
+        <h5>Resources</h5>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+      <span>Built with Claude Code, shipped with Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    var now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12:false });
+    el.textContent = now;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  (function(){
+    var nav = document.querySelector('header.nav');
+    var footer = document.querySelector('footer');
+    if(!nav || !footer) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        nav.classList.toggle('nav-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    io.observe(footer);
+  })();
+
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.addEventListener('mousemove', function(e){
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.proj-frame').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        cursor.classList.add('hover-project');
+        cursor.innerHTML = 'View<br>case study';
+      });
+      el.addEventListener('mouseleave', function(){
+        cursor.classList.remove('hover-project');
+        cursor.textContent = '';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -4,6 +4,7 @@ import { oldWork } from '@/content/oldWork'
 import OldWorkCard from '@/components/home/OldWorkCard'
 import ProjectCard from '@/components/home/ProjectCard'
 import Mark from '@/components/ui/Mark'
+import UICarousel from '@/components/ui/UICarousel'
 
 export const metadata: Metadata = {
   title: 'Work — Sanjana Londhe',
@@ -82,6 +83,8 @@ export default function WorkPage() {
           ))}
         </div>
       </section>
+
+      <UICarousel />
 
       <style>{`
         .work-card-wrap { height: 460px; }

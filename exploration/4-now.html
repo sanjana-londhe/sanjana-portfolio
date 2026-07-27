@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interests — Sanjana Londhe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --bg:#FFFFFF; --ink:#0A0A0A; --ink-2:#8C8C8C; --ink-3:#B8B8B8;
+    --line:rgba(10,10,10,.12);
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Instrument Sans',sans-serif; background:var(--bg); color:var(--ink); font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header.nav{ position:sticky; top:0; z-index:50; background:var(--bg); transition:transform .3s ease; }
+  header.nav.nav-hidden{ transform:translateY(-100%); }
+  .nav-row{ max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:46px; line-height:1; font-weight:700; letter-spacing:-0.04em; }
+  .logo sup{ font-size:16px; font-weight:600; }
+  .nav-col{ display:flex; flex-direction:column; gap:4px; font-size:16.5px; }
+  .nav-col a{ color:var(--ink-2); } .nav-col a:hover{ color:var(--ink); }
+  .nav-col a.active{ color:var(--ink); }
+  .nav-col span.loc{ color:var(--ink); }
+  .nav-col span.time{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  header.nav .rule{ border-top:1px solid var(--line); }
+  @media (max-width:760px){ .nav-row{ flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px; } .nav-col:nth-child(2), .nav-col:nth-child(3){ flex-direction:row; flex-wrap:wrap; gap:20px; } }
+
+  section{ padding:64px 0; }
+  .split{ display:grid; grid-template-columns:190px 1fr; gap:40px; align-items:start; }
+  .split .label{ font-size:17px; }
+  .split .label .sub{ display:block; margin-top:4px; color:var(--ink-2); font-size:16px; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:16px; } }
+
+  .hero{ align-items:start; padding-top:56px; padding-bottom:16px; }
+  .lately-sec{ padding-top:16px; }
+  .hero-copy{ font-size:clamp(26px,3.2vw,38px); line-height:1.4; letter-spacing:-0.03em; max-width:62ch; font-weight:500; color:var(--ink); }
+  .hero-copy .fade{ color:var(--ink-2); font-weight:400; }
+
+  .duo-link{ display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .duo-link:hover{ gap:10px; transition:gap .15s ease; }
+
+  /* ── lately ── */
+  .lately-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .lately-card{ background:#fff; border:1px dashed var(--line); border-radius:0; padding:28px 26px; box-shadow:0 10px 26px -16px rgba(10,10,10,.14); transition:transform .2s ease, box-shadow .2s ease; }
+  .lately-card:hover{ transform:translateY(-4px); box-shadow:0 16px 34px -16px rgba(10,10,10,.2); }
+  .lately-card .log-date{ font-size:15px; color:var(--ink-3); font-variant-numeric:tabular-nums; letter-spacing:0.01em; margin-bottom:12px; }
+  .lately-card .log-tag{ display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-2); margin-bottom:10px; }
+  .lately-card .log-body{ font-size:17px; color:var(--ink); line-height:1.55; }
+  @media (max-width:700px){ .lately-grid{ grid-template-columns:1fr; } }
+
+  /* ── reading ── */
+  .book-marquee{ overflow:hidden; width:100%; margin-top:28px; }
+  .book-marquee-track{ display:flex; gap:36px; width:max-content; animation:bookMarquee 46s linear infinite; padding:0 32px; align-items:flex-start; }
+  .book-marquee-track:hover{ animation-play-state:paused; }
+  @keyframes bookMarquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .book-marquee-track{ animation:none; } }
+  .book-item{ width:170px; flex-shrink:0; }
+  .book-cover{ width:100%; aspect-ratio:2/3; background:var(--line); overflow:hidden; }
+  .book-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .book-title{ margin-top:14px; font-size:14.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.35; color:var(--ink); }
+  .book-author{ margin-top:4px; font-size:12px; color:var(--ink-2); }
+  .book-stars{ position:relative; display:inline-block; margin-top:10px; font-size:13px; letter-spacing:2px; line-height:1; }
+  .book-stars-track{ color:var(--line); }
+  .book-stars-fill{ position:absolute; inset:0; overflow:hidden; white-space:nowrap; color:#CC3A05; }
+  @media (max-width:760px){ .book-item{ width:130px; } }
+
+  /* ── sketches & crochet ── */
+  .craft-label{ margin-top:22px; padding-top:22px; border-top:1px solid var(--line); }
+  .craft-marquee{ overflow:hidden; width:100%; margin-top:24px; }
+  .craft-marquee-track{ display:flex; gap:24px; width:max-content; animation:craftMarquee 34s linear infinite; padding:0 32px; }
+  .craft-marquee-track:hover{ animation-play-state:paused; }
+  .craft-card{ width:380px; aspect-ratio:7/9; flex-shrink:0; border:1px dashed var(--line); background:#FAFAFA; display:flex; align-items:center; justify-content:center; color:var(--ink-3); font-size:13px; overflow:hidden; }
+  .craft-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  @keyframes craftMarquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .craft-marquee-track{ animation:none; } }
+  @media (max-width:760px){ .craft-card{ width:280px; } }
+
+  .contact{ border-top:1px solid var(--line); text-align:center; padding:90px 0; }
+  .contact .label{ display:block; margin-bottom:18px; color:var(--ink-2); font-size:15px; text-transform:uppercase; letter-spacing:0.06em; }
+  .contact h2{ font-size:clamp(34px,5vw,54px); font-weight:600; letter-spacing:-0.04em; line-height:1.15; }
+  .contact h2 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+  .contact-sub{ font-size:18px; color:var(--ink-2); max-width:44ch; margin:20px auto 0; line-height:1.6; }
+  .contact-links{ display:flex; gap:28px; margin:32px auto 0; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .hero-link-style{ display:inline-flex; align-items:center; gap:6px; font-size:17px; font-weight:500; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .hero-link-style:hover{ gap:10px; transition:gap .15s ease; }
+  .btn-solid{ background:var(--ink); color:#fff; padding:12px 26px; border-radius:6px; font-size:16.5px; font-weight:600; }
+  .btn-ghost{ border:1px solid var(--line); padding:12px 26px; border-radius:6px; font-size:16.5px; font-weight:600; }
+  .btn-solid:hover{ opacity:.85; } .btn-ghost:hover{ border-color:var(--ink); }
+
+  .wordmark{ text-align:center; font-weight:700; letter-spacing:-0.05em; font-size:clamp(66px,15vw,192px); line-height:1; color:var(--ink-3); padding:40px 0 20px; overflow:hidden; white-space:nowrap; }
+
+  footer{ border-top:1px solid var(--line); padding:44px 0 28px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(3,auto); gap:56px; justify-content:start; }
+  .foot-cols h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-3); font-weight:600; margin-bottom:14px; }
+  .foot-cols .col{ display:flex; flex-direction:column; gap:9px; }
+  .foot-cols a{ font-size:16px; color:var(--ink-2); }
+  .foot-cols a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+  .foot-credit{ text-align:center; font-size:14.5px; color:var(--ink-3); padding:18px 32px 0; }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:32px; } }
+
+  /* ── custom cursor ── */
+  @media (hover:hover) and (pointer:fine){
+    body{ cursor:none; }
+    a, button{ cursor:none; }
+    .cursor-dot{
+      position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+      background:var(--ink); pointer-events:none; z-index:9999;
+      transform:translate(-50%,-50%); transition:width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1), background .28s ease;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:600; letter-spacing:.01em; color:#fff; text-align:center; line-height:1.35;
+    }
+    .cursor-dot.hover-project{ width:104px; height:104px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a class="logo" href="4.html">Sanjana</a>
+    <div class="nav-col">
+      <a href="4-work.html">Work</a>
+      <a href="4-about.html">About</a>
+    </div>
+    <div class="nav-col">
+      <a href="4-now.html" class="active">Interests</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf">Résumé</a>
+    </div>
+    <div class="nav-col">
+      <span class="loc">Bangalore, IN</span>
+      <span class="time" id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="split">
+      <div></div>
+      <div>
+        <p class="hero-copy">A few things I&rsquo;m into.<span class="fade"> A running log of what I&rsquo;m building, reading, listening to, and thinking about.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lately-sec">
+  <div class="wrap">
+    <div class="split">
+      <div></div>
+      <div>
+        <div class="lately-grid">
+          <div class="lately-card">
+            <div class="log-date">Jun 12</div>
+            <span class="log-tag">Building</span>
+            <div class="log-body">Reworked the portfolio&rsquo;s typography, colors, and a few sections with Claude Code.</div>
+          </div>
+          <div class="lately-card">
+            <div class="log-date">Jun 08</div>
+            <span class="log-tag">Working on</span>
+            <div class="log-body">Writing up the prompt-management process as a case study.</div>
+          </div>
+          <div class="lately-card">
+            <div class="log-date">Jun 05</div>
+            <span class="log-tag">Reading</span>
+            <div class="log-body">Started Blue Sister by Coco Mellors.</div>
+          </div>
+          <div class="lately-card">
+            <div class="log-date">Jun 02</div>
+            <span class="log-tag">Listening</span>
+            <div class="log-body">On a Satinder Sartaj and PCRC loop this week.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="label">Reading</div>
+      <div></div>
+    </div>
+  </div>
+  <div class="book-marquee">
+    <div class="book-marquee-track" id="bookMarqueeTrack"></div>
+  </div>
+  <div class="wrap" style="text-align:center; margin-top:8px;">
+    <a class="btn-ghost" href="https://app.notion.com/p/sanjana-londhe/Reviews-and-Thoughts-29928366b33080b28bdcedbf87b3137d?source=copy_link" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px;">View all reviews →</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="label">Stuff I love</div>
+      <div></div>
+    </div>
+  </div>
+  <div class="craft-marquee">
+    <div class="craft-marquee-track">
+      <div class="craft-card"><img src="../public/images/craft/2052b84f-e003-41c2-8358-74f1f0853e4d.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/81e224e0-6338-4c72-9db9-bf944518fc11.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/8a36ecb3-fe48-4edc-91ec-da56cd9c1a4e.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/b2180a9a-8584-4303-aeb1-5996121006e1.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/c9e15a0f-e909-410d-86e0-4ff6002f8b5a.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/fea2132a-664b-4786-bc09-95c824d735e0.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_3987.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_7993.png" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_7994.png" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_7995.png" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_7997.png" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/img_8409.jpg" alt="A sketch or craft piece" /></div>
+      <div class="craft-card"><img src="../public/images/craft/untitled_artwork.png" alt="A sketch or craft piece" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/2052b84f-e003-41c2-8358-74f1f0853e4d.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/81e224e0-6338-4c72-9db9-bf944518fc11.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/8a36ecb3-fe48-4edc-91ec-da56cd9c1a4e.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/b2180a9a-8584-4303-aeb1-5996121006e1.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/c9e15a0f-e909-410d-86e0-4ff6002f8b5a.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/fea2132a-664b-4786-bc09-95c824d735e0.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_3987.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_7993.png" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_7994.png" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_7995.png" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_7997.png" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/img_8409.jpg" alt="" /></div>
+      <div class="craft-card" aria-hidden="true"><img src="../public/images/craft/untitled_artwork.png" alt="" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="contact-sub" style="margin-top:0; max-width:52ch;">Always happy to chat about products, design, AI, or whatever you&rsquo;re building. If we&rsquo;re in the same city, let&rsquo;s grab coffee. Otherwise, a call works just fine.</p>
+    <div class="contact-links">
+      <a class="hero-link-style" href="mailto:sanjanalondhe81@gmail.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wordmark">SanjanaLondhe</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="col">
+        <h5>Navigation</h5>
+        <a href="4.html">Home</a>
+        <a href="4-work.html">Work</a>
+        <a href="4-about.html">About</a>
+        <a href="4-now.html">Interests</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">X (Twitter)</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="col">
+        <h5>Resources</h5>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
+      <span>Built with Claude Code, shipped with Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    var now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12:false });
+    el.textContent = now;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  (function(){
+    var nav = document.querySelector('header.nav');
+    var footer = document.querySelector('footer');
+    if(!nav || !footer) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        nav.classList.toggle('nav-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    io.observe(footer);
+  })();
+
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.addEventListener('mousemove', function(e){
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.proj-frame').forEach(function(el){
+      el.addEventListener('mouseenter', function(){
+        cursor.classList.add('hover-project');
+        cursor.innerHTML = 'View<br>case study';
+      });
+      el.addEventListener('mouseleave', function(){
+        cursor.classList.remove('hover-project');
+        cursor.textContent = '';
+      });
+    });
+  })();
+
+  (function(){
+    var books = [
+      { cover:'strange-houses.jpg', title:'Strange Houses', author:'Uketsu', rating:'3.5 / 5', excerpt:'I finished it in 2 days, it was very engaging book made me go and forth on images, things i missed. Although the end felt incomplete. Love the author!' },
+      { cover:'shimla-affair.jpg', title:'Shimla Affair', author:'Srishti Chaudhari', rating:'3.5 / 5', excerpt:'I must say book had so many arcs and so many complicated relations, every move was made on trust and mutual love for each other. I really liked the book cause i was not able to predict anything till the last moment. overall a good read.' },
+      { cover:'strange-building.jpg', title:'Strange Building', author:'Uketsu', rating:'4 / 5', excerpt:'Again very engaging book, I’m very fascinated by the author — so I do think I have a bias now. Again finished it in two days, very engaging, helped me understand the psychology of people who join cults. They covered so many things, very mysterious. Loved it!' },
+      { cover:'mother-mary-comes-to-me.jpg', title:'Mother Mary Comes to Me', author:'Arundhati Roy', rating:'4 / 5', excerpt:'One of those books that makes you think about why people behave the way they do, how society changes with success, and the many realities of India that no one really talks about. It was an amazing read — it covers so much, but what stayed with me most was how she explored different paths before finding what she truly loved. It reminded me that it’s okay to take your own time to figure things out, and that not everything has to happen on someone else’s timeline.' },
+      { cover:'good-material.jpg', title:'Good Material', author:'Dolly Alderton', rating:'3.5 / 5', excerpt:'I started this for no particular reason, but the story felt strange at first. For some reason, it reminds you of your first breakup and everything that went wrong — you start to relate to the protagonist, even if your life is going perfectly fine. It’s a good read if you’re going through a breakup. P.S. I wasn’t heartbroken, but yeah, I’d reread it.' },
+      { cover:'everything-i-know-about-love.jpg', title:'Everything I Know About Love', author:'Dolly Alderton', rating:'3.5 / 5', excerpt:'Initially the book felt quite pretentious, and I was really trying hard for at least the first 50 pages to stay interested. But eventually, as it moved into adulthood, I started relating to the story, and it began to make sense. It has insights into how love can show up in unexpected ways. It’s funny, and yeah, overall a good read, though definitely a bit overhyped.' },
+      { cover:'cat-people.jpg', title:'Cat People', author:'Devapriya Roy', rating:'3.5 / 5', excerpt:'I read this book while travelling — it went with me to Ooty, Delhi, and Manali. It’s a collection of short cat stories, each one different and not connected to the others. I’d read a few, take breaks, travel, and giggle along the way. Loved it for the cuteness it carries! P.S. I’m a cat person.' },
+      { cover:'graveyard-book.jpg', title:'The Graveyard Book', author:'Neil Gaiman', rating:'4 / 5', excerpt:'The book has magic woven all through it — the boy, his friendships, and the mysterious world of all creatures. It’s an amazing story overall. I read most of it in Cubbon, and I loved how it made me feel calm, curious, a little enchanted. The dance, the descriptions of places, the dresses, and the looks are all so perfectly written that you can imagine the characters seamlessly. Loved it!' },
+      { cover:'bunny.jpg', title:'Bunny', author:'Mona Awad', rating:'2 / 5', excerpt:'I’d say the story overall felt quite vague, dark, witty, and strange in places. There were parts I didn’t like, but I didn’t hate it either. It’s one of those books that leaves you unsure of what to feel. I won’t suggest it.' },
+      { cover:'butter.jpg', title:'Butter', author:'Asako Yuzuki', rating:'4.5 / 5', excerpt:'The book felt intriguing once I found out it’s based on a real story. There’s even a recipe in it for rice with soy sauce and butter, which I really want to try! The story explores taste (in every sense), and the weight of expectations around womanhood. What I loved is how these themes are explored through food, body, and relationships, all without being overly dramatic or preachy.' },
+      { cover:'rosie-project.jpg', title:'The Rosie Project', author:'Graeme Simsion', rating:'2.5 / 5', excerpt:'It’s a story about a scientist who starts a project to find himself a wife but ends up helping his friend search for her real father, and along the way, finds love in her instead. It’s basically a rom-com in book form — light, funny, and heartwarming in a quirky way.' },
+      { cover:'strange-pictures.jpg', title:'Strange Pictures', author:'Uketsu', rating:'4.5 / 5', excerpt:'Started reading it while travelling to Bali, and honestly the story was so addicting that I finished it before my vacation even ended. It’s mysterious and dark. Loved it! Honestly, I don’t want to add anything to give the plot away.' },
+      { cover:'god-of-the-woods.jpg', title:'The God of the Woods', author:'Liz Moore', rating:'4 / 5', excerpt:'Loved it! I actually started it twice — the first few chapters felt a bit long and overly descriptive, but once the story picked up, it turned into a full-on thriller-mystery. I found myself gasping and picturing every scene, and by the end I just wanted a part two.' },
+      { cover:'thousand-splendid-suns.jpg', title:'A Thousand Splendid Suns', author:'Khaled Hosseini', rating:'4 / 5', excerpt:'The book carries so much sorrow and pain — it shows how women in Afghanistan live under restrictions and how those rules shape their lives. Even though it’s set years ago, it reminded me of when the Taliban took over again, and how we all just moved on after seeing it in the news. Mariam’s life is filled with sadness and only rare moments of happiness. The story is heavy with emotion, and it stays with you long after. Will recommend reading it!' },
+      { cover:'bell-jar.jpg', title:'The Bell Jar', author:'Sylvia Plath', rating:'4 / 5', excerpt:'Cult classic! Tbh, the fig tree analogy was something truly worth thinking about. The way Sylvia Plath describes not being able to read, eat, or sleep, or the feeling that the floor can’t fall any lower, stays with you. Her journey from being a writer in New York to ending up in an asylum is sad yet deeply intriguing. The book feels heavy but real, full of thoughts and emotions that linger long after you close it. A painful but necessary read.' },
+      { cover:'lion-women-of-tehran.jpg', title:'The Lion Women of Tehran', author:'Marjan Kamali', rating:'3 / 5', excerpt:'Read it because of the hype on Instagram! Honestly, I didn’t feel a deep emotional connection while reading it. The story follows two friends — one rich, one poor. One leaves Tehran for the U.S., while the other stays behind and becomes an activist fighting for women’s rights. It’s both sad and happy in parts, but overall it felt like a casual, light read.' }
+    ];
+    function cardHTML(b, hidden){
+      var coverImg = b.cover ? '<img src="../public/images/books/' + b.cover + '" alt="' + (hidden ? '' : b.title) + '" />' : '';
+      var n = parseFloat(b.rating);
+      var pct = (n / 5) * 100;
+      return '<div class="book-item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+        '<div class="book-cover">' + coverImg + '</div>' +
+        '<div class="book-title">' + b.title + '</div>' +
+        '<div class="book-author">' + b.author + '</div>' +
+        '<div class="book-stars" aria-label="' + n + ' out of 5 stars">' +
+          '<span class="book-stars-track">★★★★★</span>' +
+          '<span class="book-stars-fill" style="width:' + pct + '%">★★★★★</span>' +
+        '</div>' +
+        '</div>';
+    }
+    var html = books.map(function(b){ return cardHTML(b, false); }).join('') +
+               books.map(function(b){ return cardHTML(b, true); }).join('');
+    document.getElementById('bookMarqueeTrack').innerHTML = html;
+  })();
+</script>
+
+</body>
+</html>

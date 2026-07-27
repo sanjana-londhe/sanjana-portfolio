@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanjana Londhe — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root{
+    --bg:        #F7F1E6;
+    --paper:     #FFFFFF;
+    --ink:       #17150F;
+    --ink-2:     #4B473C;
+    --mute:      #8C8677;
+    --line:      rgba(23,21,15,.16);
+
+    --blue:      #2B3FD6;
+    --blue-light:#CFE3F7;
+    --green:     #3E9142;
+    --green-light:#D9EED9;
+    --yellow:    #F4C430;
+    --yellow-light:#FBEFC4;
+    --orange:    #E9552B;
+    --red:       #D6432B;
+
+    --shadow: 4px 4px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+  }
+
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  .display{ font-family:'Fredoka',sans-serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'Space Mono',ui-monospace,monospace; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+
+  em{
+    font-style:normal;
+    background:var(--yellow);
+    padding:0 .12em;
+    border-radius:4px;
+    box-shadow:2px 2px 0 var(--ink);
+  }
+
+  /* ── buttons ── */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Fredoka',sans-serif; font-weight:600; font-size:15px;
+    padding:13px 26px;
+    border-radius:999px;
+    border:2.5px solid var(--ink);
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn:active{ transform:translate(0,0); box-shadow:2px 2px 0 var(--ink); }
+  .btn-blue{ background:var(--blue); color:#fff; }
+  .btn-ghost{ background:var(--paper); color:var(--ink); }
+
+  /* ── nav ── */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,241,230,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:2.5px solid var(--ink);
+  }
+  .nav-row{
+    max-width:1120px; margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .nav-logo{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Fredoka',sans-serif; font-weight:700; font-size:20px; color:var(--green);
+  }
+  .nav-logo .sun{ width:20px; height:20px; flex-shrink:0; }
+  .nav-links{ display:flex; align-items:center; gap:10px; }
+  .nav-links a{
+    font-family:'Fredoka',sans-serif; font-weight:600; font-size:14px;
+    padding:8px 16px; border-radius:999px; border:2px solid transparent;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover{ border-color:var(--ink); background:var(--paper); }
+  .nav-cta{ font-size:13.5px; padding:10px 20px; }
+  .nav-burger{ display:none; }
+
+  /* ── hero ── */
+  .hero{
+    position:relative;
+    background:var(--blue-light);
+    border-bottom:2.5px solid var(--ink);
+    padding:88px 0 72px;
+    overflow:hidden;
+  }
+  .hero-scribble{ position:absolute; top:18px; right:6%; width:260px; opacity:.9; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--paper); border:2px solid var(--ink); border-radius:999px;
+    padding:6px 14px; margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.08;
+    max-width:14ch;
+    margin-bottom:26px;
+  }
+  .hero p.lede{
+    font-size:18px; line-height:1.6; color:var(--ink-2);
+    max-width:48ch; margin-bottom:36px;
+  }
+  .actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* ── logos ── */
+  .logos{ padding:56px 0; border-bottom:2.5px solid var(--ink); }
+  .logos .label{
+    font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--mute); margin-bottom:20px;
+  }
+  .logo-row{ display:flex; flex-wrap:wrap; gap:12px; }
+  .logo-cell{
+    font-family:'Fredoka',sans-serif; font-weight:600; font-size:14.5px;
+    background:var(--paper); border:2px solid var(--ink); border-radius:999px;
+    padding:10px 20px;
+  }
+
+  /* ── work ── */
+  .work{ padding:88px 0; border-bottom:2.5px solid var(--ink); }
+  .section-head{ max-width:56ch; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(30px,4vw,42px); line-height:1.1; margin-bottom:14px; }
+  .section-head p{ color:var(--mute); font-size:16px; line-height:1.6; }
+
+  .work-list{ display:flex; flex-direction:column; gap:18px; }
+  .work-row{
+    display:flex; align-items:center; gap:20px;
+    background:var(--paper); border:2.5px solid var(--ink); border-radius:20px;
+    padding:24px 28px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .work-row:hover{ transform:translate(-3px,-3px); box-shadow:7px 7px 0 var(--ink); }
+  .work-row:nth-child(1){ background:var(--yellow-light); }
+  .work-row:nth-child(2){ background:var(--green-light); }
+  .work-row:nth-child(3){ background:var(--blue-light); }
+  .work-num{
+    font-family:'Space Mono',monospace; font-weight:700; font-size:14px;
+    color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:999px;
+    width:38px; height:38px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .work-title{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:21px; flex:1; min-width:180px; }
+  .work-tag{
+    font-family:'Space Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-2); background:var(--paper); border:1.5px solid var(--ink); border-radius:999px;
+    padding:5px 12px; flex-shrink:0;
+  }
+  .work-impact{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:13.5px; color:var(--ink-2); flex-shrink:0; }
+  .work-arrow{
+    font-size:20px; width:38px; height:38px; border-radius:50%; border:2px solid var(--ink);
+    background:var(--paper); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:transform .15s ease;
+  }
+  .work-row:hover .work-arrow{ transform:translateX(4px); background:var(--blue); color:#fff; }
+
+  /* ── philosophy ── */
+  .philosophy{ padding:88px 0; border-bottom:2.5px solid var(--ink); background:var(--paper); }
+  .principle-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .principle-card{
+    border:2.5px solid var(--ink); border-radius:18px; padding:24px 20px;
+    box-shadow:var(--shadow-sm); background:var(--bg);
+  }
+  .principle-card:nth-child(1){ background:var(--yellow-light); }
+  .principle-card:nth-child(2){ background:var(--green-light); }
+  .principle-card:nth-child(3){ background:var(--blue-light); }
+  .principle-card:nth-child(4){ background:#FBDCD0; }
+  .principle-num{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; margin-bottom:14px; display:block; }
+  .principle-card h4{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:17px; margin-bottom:8px; }
+  .principle-card p{ font-size:13.5px; color:var(--ink-2); line-height:1.5; }
+
+  /* ── quote / stripes ── */
+  .quote-block{
+    position:relative;
+    padding:80px 0;
+    border-bottom:2.5px solid var(--ink);
+    background:repeating-linear-gradient(90deg, var(--green) 0 18px, var(--green-light) 18px 36px);
+  }
+  .quote-card{
+    max-width:760px; margin:0 auto;
+    background:var(--paper); border:2.5px solid var(--ink); border-radius:22px;
+    padding:44px 48px; box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .quote-card p{ font-family:'Fredoka',sans-serif; font-weight:500; font-size:clamp(19px,2.4vw,25px); line-height:1.45; margin-bottom:20px; }
+  .quote-card .who{ font-family:'Space Mono',monospace; font-size:12.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+
+  /* ── cta ── */
+  .cta-band{
+    position:relative;
+    padding:100px 0;
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-scribble{ position:absolute; bottom:-10px; left:6%; width:220px; opacity:.85; }
+  .cta-band h2{ font-size:clamp(32px,5vw,54px); line-height:1.1; margin-bottom:32px; }
+  .cta-band .actions{ justify-content:center; }
+
+  /* ── footer ── */
+  footer{
+    position:relative;
+    background:var(--ink); color:var(--bg);
+    padding:56px 0 84px;
+    overflow:hidden;
+  }
+  .foot-row{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; }
+  .foot-logo{ font-family:'Fredoka',sans-serif; font-weight:700; font-size:19px; margin-bottom:10px; color:#fff; }
+  .foot-tag{ font-size:13.5px; color:rgba(247,241,230,.6); max-width:32ch; }
+  .foot-links{ display:flex; gap:20px; flex-wrap:wrap; }
+  .foot-links a{
+    font-family:'Fredoka',sans-serif; font-weight:600; font-size:14px; color:var(--bg);
+    border-bottom:2px solid transparent;
+  }
+  .foot-links a:hover{ border-color:var(--yellow); }
+  .foot-copy{ font-family:'Space Mono',monospace; font-size:11.5px; color:rgba(247,241,230,.5); margin-top:36px; letter-spacing:.03em; }
+  .foot-shapes{ position:absolute; left:0; right:0; bottom:0; height:38px; display:flex; }
+  .foot-shapes span{ flex:1; height:100%; }
+  .foot-shapes span:nth-child(1){ background:var(--yellow); border-radius:100% 100% 0 0 / 200% 200% 0 0; }
+  .foot-shapes span:nth-child(2){ background:var(--blue); }
+  .foot-shapes span:nth-child(3){ background:var(--orange); border-radius:100% 100% 0 0 / 200% 200% 0 0; }
+
+  @media (max-width:880px){
+    .principle-grid{ grid-template-columns:1fr 1fr; }
+    .nav-links{ display:none; }
+    .hero-scribble{ width:160px; opacity:.6; }
+  }
+  @media (max-width:640px){
+    .principle-grid{ grid-template-columns:1fr; }
+    .work-row{ flex-wrap:wrap; }
+    .work-tag, .work-impact{ order:5; }
+    .quote-card{ padding:32px 24px; }
+    .foot-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a href="#" class="nav-logo">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#F4C430" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#F4C430" stroke="none"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      Sanjana Londhe
+    </a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#philosophy">How I work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-blue nav-cta">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="hero-scribble" viewBox="0 0 240 140" fill="none" stroke="#2B3FD6" stroke-width="3" stroke-linecap="round">
+    <path d="M20 70 C 40 20, 100 20, 100 70 C 100 120, 160 120, 160 70 C 160 20, 220 20, 220 70" stroke-dasharray="1 14"/>
+    <path d="M30 100 C 50 60, 90 60, 90 100" stroke-dasharray="1 12"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">✦ Product Designer</div>
+    <h1 class="display">I&rsquo;m Sanjana, crafting <em>experiences</em> with intention, clarity, and curiosity.</h1>
+    <p class="lede">5+ years of experience building AI-native products across SaaS, fintech, and ecommerce.</p>
+    <div class="actions">
+      <a href="#work" class="btn btn-blue">See my work</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf" class="btn btn-ghost">View résumé</a>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="wrap">
+    <div class="label">Worked for</div>
+    <div class="logo-row">
+      <div class="logo-cell">FutureAGI</div>
+      <div class="logo-cell">FlyFin AI</div>
+      <div class="logo-cell">Rigi</div>
+      <div class="logo-cell">The Good Glamm Group</div>
+      <div class="logo-cell">ScoopWhoop</div>
+      <div class="logo-cell">POPxo</div>
+      <div class="logo-cell">BabyChakra</div>
+      <div class="logo-cell">Sirona</div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">Projects shipped <em>and live.</em></h2>
+      <p>Clarity, design and real results together.</p>
+    </div>
+    <div class="work-list">
+      <a class="work-row" href="#">
+        <span class="work-num mono">01</span>
+        <span class="work-title display">Workbench: version control for prompt engineering</span>
+        <span class="work-tag">AI · Internal tooling</span>
+        <span class="work-impact">2× faster iterations</span>
+        <span class="work-arrow">→</span>
+      </a>
+      <a class="work-row" href="#">
+        <span class="work-num mono">02</span>
+        <span class="work-title display">Simulation for Chat and Voice Agents</span>
+        <span class="work-tag">AI · Evaluation</span>
+        <span class="work-impact">Shipped to eval teams</span>
+        <span class="work-arrow">→</span>
+      </a>
+      <a class="work-row" href="https://orin-hazel.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="work-num mono">03</span>
+        <span class="work-title display">Orin</span>
+        <span class="work-tag">Productivity · Solo build</span>
+        <span class="work-impact">Shipped as a side project</span>
+        <span class="work-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">How I like <em>to work.</em></h2>
+      <p>A few principles that guide how I think, build, and ship.</p>
+    </div>
+    <div class="principle-grid">
+      <div class="principle-card">
+        <span class="principle-num mono">01</span>
+        <h4>Ask better questions</h4>
+        <p>Good design starts with understanding the problem.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-num mono">02</span>
+        <h4>Learn by shipping</h4>
+        <p>I prefer real feedback over assumptions.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-num mono">03</span>
+        <h4>Make it easy to explain</h4>
+        <p>If it&rsquo;s confusing to describe, it&rsquo;s probably confusing to use.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-num mono">04</span>
+        <h4>Notice the small things</h4>
+        <p>The details are often what people remember.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-block">
+  <div class="wrap">
+    <div class="quote-card">
+      <p class="display">&ldquo;Sanjana brings a combination of speed and thoughtfulness to her work. She&rsquo;s the kind of designer who makes the whole team&rsquo;s work better.&rdquo;</p>
+      <div class="who">Chintan Shah — Product Manager, FutureAGI</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <svg class="cta-scribble" viewBox="0 0 240 140" fill="none" stroke="#E9552B" stroke-width="3" stroke-linecap="round">
+    <path d="M20 70 C 40 20, 100 20, 100 70 C 100 120, 160 120, 160 70 C 160 20, 220 20, 220 70" stroke-dasharray="1 14"/>
+  </svg>
+  <div class="wrap">
+    <h2 class="display">Let&rsquo;s work <em>together.</em></h2>
+    <div class="actions">
+      <a href="mailto:sanjanalondhe81@gmail.com" class="btn btn-blue">Say hello</a>
+      <a href="../public/download/sanjana_londhe_resume.pdf" class="btn btn-ghost">View résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <div class="foot-logo">Sanjana Londhe</div>
+      <p class="foot-tag">Product designer working on AI-native products — SaaS, fintech, and ecommerce.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:sanjanalondhe81@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+      <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+      <a href="https://github.com/sanjana-londhe">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-copy">DESIGN-LANGUAGE STUDY, INSPIRED BY A VIBRANT-DESIGNER-PORTFOLIO FIGMA COMMUNITY TEMPLATE — CONTENT FROM SANJANA.DESIGN — © 2026 SANJANA LONDHE</div>
+  </div>
+  <div class="foot-shapes"><span></span><span></span><span></span></div>
+</footer>
+
+</body>
+</html>

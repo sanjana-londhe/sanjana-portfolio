@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Londhe — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="cursor-follow" id="cursorFollow">View Study</div>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="work/index.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="#contact">Contact Me</a>
+</div>
+
+<nav id="siteNav">
+  <div class="wrap">
+    <a href="index.html" class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+      Sanjana Londhe
+    </a>
+    <div class="nav-links">
+      <a href="work/index.html">Work</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="#contact" class="btn on-dark">Contact Me</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-fog"></div>
+  <svg class="hero-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <polygon points="0,220 0,140 120,90 260,150 400,60 560,130 720,40 900,120 1040,70 1200,150 1320,100 1440,160 1440,220" fill="#F6F6F3" stroke="rgba(11,11,10,.12)" stroke-width="1"/>
+  </svg>
+  <div class="wrap hero-content">
+    <div class="eyebrow on-dark reveal">Product Designer</div>
+    <h1 class="two-tone on-dark reveal"><b>I&rsquo;m Sanjana,</b> <span>crafting experiences with intention, clarity, and curiosity.</span></h1>
+    <p class="bio reveal">5+ years of experience building AI-native products across SaaS, fintech, and ecommerce.</p>
+    <div class="hero-ctas reveal">
+      <a href="work/index.html" class="btn-solid btn on-dark">
+        See my work
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 L10 2 M4 2 H10 V8"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span class="dot"></span> Scroll to explore</div>
+</header>
+
+<section class="companies">
+  <div class="wrap">
+    <div class="companies-label reveal">Worked for</div>
+    <div class="logo-grid reveal">
+      <div class="logo-cell"><span>FutureAGI</span></div>
+      <div class="logo-cell"><span>FlyFin AI</span></div>
+      <div class="logo-cell"><span>Rigi</span></div>
+      <div class="logo-cell"><span>The Good Glamm Group</span></div>
+      <div class="logo-cell"><span>ScoopWhoop</span></div>
+      <div class="logo-cell"><span>POPxo</span></div>
+      <div class="logo-cell"><span>BabyChakra</span></div>
+      <div class="logo-cell"><span>Sirona</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow on-dark">Selected work</div>
+        <h2 class="two-tone on-dark"><b>Projects shipped</b> <span>and live.</span></h2>
+      </div>
+      <p>Clarity, design and real results together.</p>
+    </div>
+
+    <div class="work-stack">
+      <a class="work-card reveal" data-cursor="1" href="work/workbench.html">
+        <video class="work-card-media contain" src="../public/videos/workbench-hero.mp4" poster="../public/images/projects/workbench-hero-preview.jpg" autoplay muted loop playsinline></video>
+        <div class="work-card-scrim"></div>
+        <div class="work-card-tags"><span>FutureAGI</span><span>Workflows</span><span>Internal tooling</span></div>
+        <div class="work-card-main">
+          <h3>Workbench: version control for prompt engineering</h3>
+          <p>Bringing structure and visibility to the prompts powering production AI systems.</p>
+        </div>
+        <div class="work-card-impact">Adopted by <b>ML engineering</b></div>
+      </a>
+
+      <a class="work-card reveal" data-cursor="1" href="work/agent-simulation.html">
+        <video class="work-card-media contain" src="../public/videos/agent-simulation-hero.mp4" poster="../public/images/agent-simulation-bg.jpg" autoplay muted loop playsinline></video>
+        <div class="work-card-scrim"></div>
+        <div class="work-card-tags"><span>FutureAGI</span><span>Voice &amp; Chat</span><span>Evaluation</span></div>
+        <div class="work-card-main">
+          <h3>Simulation for Chat and Voice Agents</h3>
+          <p>Simulate real-world conversations to uncover failures before deployment.</p>
+        </div>
+        <div class="work-card-impact">Shipped to <b>evaluation teams</b></div>
+      </a>
+
+      <a class="work-card reveal" data-cursor="1" href="https://orin-hazel.vercel.app" target="_blank" rel="noopener noreferrer">
+        <video class="work-card-media contain" src="../public/videos/orin/orin-demo.mp4" poster="../public/images/orin-hero.jpg" autoplay muted loop playsinline></video>
+        <div class="work-card-scrim"></div>
+        <div class="work-card-tags"><span>Built with Claude Code</span><span>Productivity</span></div>
+        <div class="work-card-main">
+          <h3>Orin</h3>
+          <p>A quiet productivity surface for the in-between work: capture, plan, and close the loop on the small tasks that never made it onto the big roadmap.</p>
+        </div>
+        <div class="work-card-impact">Shipped as a <b>side project</b></div>
+      </a>
+    </div>
+
+    <div style="display:flex; justify-content:center; margin-top:48px;" class="reveal">
+      <a href="work/index.html" class="btn on-dark">See all work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="philosophy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">How I work</div>
+        <h2 class="two-tone"><b>How I like</b> <span>to work.</span></h2>
+      </div>
+      <p>A few principles that guide how I think, build, and ship.</p>
+    </div>
+    <div class="principle-list reveal">
+      <div class="principle-row">
+        <div class="num">01</div>
+        <h4>Ask better questions</h4>
+        <p>Good design starts with understanding the problem.</p>
+      </div>
+      <div class="principle-row">
+        <div class="num">02</div>
+        <h4>Learn by shipping</h4>
+        <p>I prefer real feedback over assumptions.</p>
+      </div>
+      <div class="principle-row">
+        <div class="num">03</div>
+        <h4>Make it easy to explain</h4>
+        <p>If it&rsquo;s confusing to describe, it&rsquo;s probably confusing to use.</p>
+      </div>
+      <div class="principle-row">
+        <div class="num">04</div>
+        <h4>Notice the small things</h4>
+        <p>The details are often what people remember.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Kind words</div>
+        <h2 class="two-tone"><b>Some kind</b> <span>words.</span></h2>
+      </div>
+      <p>What people I&rsquo;ve worked with have to say.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-avatar">PS</div>
+        <p class="q"><b>Sanjana is an exceptional product designer with a sharp sense of design thinking and problem-solving.</b> <span>Her calm demeanor reflects in her thoughtful and structured approach to work. She consistently delivers well-rounded solutions, considering multiple user scenarios before arriving at the final design.</span></p>
+        <div class="testi-meta">
+          <div class="name">Pavan Shetty</div>
+          <div class="role">Lead Product Design, Rigi Club</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar">SS</div>
+        <p class="q"><b>Sanjana is an enthusiastic and energetic product designer with a strong grasp of user flows and product journeys.</b> <span>She quickly understands complex requirements, asks the right questions, and translates ideas into thoughtful, practical designs.</span></p>
+        <div class="testi-meta">
+          <div class="name">Shruti Sharma</div>
+          <div class="role">Senior Product Designer, Google Pay</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar">CS</div>
+        <p class="q"><b>Sanjana brings a combination of speed and thoughtfulness to her work.</b> <span>She iterates quickly without sacrificing quality, consistently pushes for creative solutions rather than defaulting to the obvious, and has a design sense paired with a sharp intuition for user flows.</span></p>
+        <div class="testi-meta">
+          <div class="name">Chintan Shah</div>
+          <div class="role">Product Manager, FutureAGI</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar">SS</div>
+        <p class="q"><b>Sanjana is an exceptional product designer with a keen eye for detail.</b> <span>Her expertise in research not only enriches her designs but also elevates the entire team&rsquo;s output. Working with her is a joy; her positive and jolly demeanor creates a fantastic collaborative atmosphere.</span></p>
+        <div class="testi-meta">
+          <div class="name">Shreyansh Sharma</div>
+          <div class="role">Product Designer, The Good Glamm Group</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow on-dark reveal" style="justify-content:center;">Say hello</div>
+    <h2 class="two-tone on-dark reveal"><b>Let&rsquo;s work</b> <span>together.</span></h2>
+    <p class="reveal">Open to product design roles and collaborations — especially where AI systems need to be made legible to the people using them.</p>
+    <div class="contact-ctas reveal">
+      <a href="mailto:sanjanalondhe81@gmail.com" class="btn-solid btn on-dark">
+        Get in touch
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 L10 2 M4 2 H10 V8"/></svg>
+      </a>
+      <a href="../public/download/sanjana_londhe_resume.pdf" class="btn on-dark">Download résumé</a>
+    </div>
+    <div class="contact-social reveal">
+      <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+      <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+      <a href="https://github.com/sanjana-londhe">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z"/><path d="M12 2 L12 20 M3 8 L21 8 M6 20 L12 8 L18 20"/></svg>
+          Sanjana Londhe
+        </div>
+        <p style="color:var(--on-dark-mute); font-size:14px; max-width:32ch;">Product designer working on AI-native products — SaaS, fintech, and ecommerce.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <a href="work/index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://www.linkedin.com/in/sanjanalondhe/">LinkedIn</a>
+        <a href="https://x.com/Sanjana_Londhe">Twitter / X</a>
+        <a href="https://github.com/sanjana-londhe">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="../public/download/sanjana_londhe_resume.pdf">Résumé.pdf</a>
+        <a href="mailto:sanjanalondhe81@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>Design-language study, inspired by ctgt.ai — content and PRD from sanjana.design</div>
+      <div>© 2026 Sanjana Londhe</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
