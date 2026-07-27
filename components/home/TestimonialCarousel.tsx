@@ -9,7 +9,7 @@ export default function TestimonialCarousel() {
 
   const restart = () => {
     if (timerRef.current) clearInterval(timerRef.current)
-    timerRef.current = setInterval(() => setIndex(i => (i + 1) % testimonials.length), 4000)
+    timerRef.current = setInterval(() => setIndex(i => (i + 1) % testimonials.length), 7000)
   }
 
   useEffect(() => {
@@ -51,9 +51,9 @@ export default function TestimonialCarousel() {
       </div>
 
       <style>{`
-        .testi-viewport { overflow: hidden; margin-top: 8px; border-top: 1px solid var(--line-2); }
-        .testi-track { display: flex; transition: transform .45s cubic-bezier(.4,0,.2,1); align-items: flex-start; }
-        .testi-slide { min-width: 100%; padding: 40px 0 8px; }
+        .testi-viewport { overflow: hidden; width: 100%; min-width: 0; margin-top: 8px; border-top: 1px solid var(--line-2); }
+        .testi-track { display: flex; width: 100%; min-width: 0; transition: transform .45s cubic-bezier(.4,0,.2,1); align-items: flex-start; }
+        .testi-slide { flex: 1 0 100%; min-width: 0; padding: 40px 0 8px; }
         .testi-mark { font-family: Georgia, 'Times New Roman', serif; font-size: 64px; line-height: 1; color: var(--line-2); margin-bottom: 4px; }
         .testi-slide p { font-size: 26px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink); font-weight: 500; max-width: 60ch; margin: 0; }
         .testi-slide .who { margin-top: 26px; font-size: 15px; color: var(--mute); }

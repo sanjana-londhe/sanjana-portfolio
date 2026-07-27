@@ -45,6 +45,7 @@ export default function WorkPage() {
 
       <style>{`
         .split { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+        .split > div { min-width: 0; }
         .split .label { font-size: 17px; color: var(--ink); }
         .split .label .sub { display: block; margin-top: 4px; color: var(--mute); font-size: 16px; }
         .old-list { display: flex; flex-direction: column; }

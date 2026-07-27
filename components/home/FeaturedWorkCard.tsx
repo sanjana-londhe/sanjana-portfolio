@@ -5,8 +5,10 @@ const TINTS = ['#F3E9D8', '#DEE6F6', '#DCEEE1', '#F1E3F0']
 
 export default function FeaturedWorkCard({ project, index }: { project: Project; index: number }) {
   const tint = TINTS[index % TINTS.length]
-  const href = project.externalLink ?? (project.caseStudy ? `/work/${project.slug}` : '/work')
-  const external = Boolean(project.externalLink)
+  const isProd = process.env.NODE_ENV === 'production'
+  const prodLink = isProd ? project.prodExternalLink : undefined
+  const href = project.externalLink ?? prodLink ?? (project.caseStudy ? `/work/${project.slug}` : '/work')
+  const external = Boolean(project.externalLink ?? prodLink)
 
   const inner = (
     <div className="proj-card-inner">

@@ -75,6 +75,7 @@ export default function Footer() {
         .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 14.5px; color: var(--mute-2); }
         @media (max-width: 600px) {
           .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
+          .wordmark { display: none; }
         }
       `}</style>
     </>

@@ -126,6 +126,7 @@ export default function AboutPage() {
 
       <style>{`
         .split { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+        .split > div { min-width: 0; }
         .split .label { font-size: 17px; color: var(--ink); }
         .split .label .sub { display: block; margin-top: 4px; color: var(--mute); font-size: 16px; }
         .hero-copy { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.03em; max-width: 62ch; font-weight: 500; color: var(--ink); }

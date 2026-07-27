@@ -25,6 +25,7 @@ export type Project = {
   slug: string
   wip?: boolean
   externalLink?: string
+  prodExternalLink?: string
   title: string
   subtext: string
   businessImpact?: string[]

@@ -8,11 +8,7 @@ export const metadata: Metadata = {
 }
 
 const LOG = [
-  { date: 'Jun 12', tag: 'Building',   text: 'Reworked the portfolio’s typography, colors, and a few sections with Claude Code.' },
-  { date: 'Jun 08', tag: 'Working on', text: 'Writing up the prompt-management process as a case study.' },
-  { date: 'Jun 05', tag: 'Reading',    text: 'Started Blue Sister by Coco Mellors.' },
   { date: 'Jun 02', tag: 'Listening',  text: 'On a Satinder Sartaj and PCRC loop this week.' },
-  { date: 'May 28', tag: 'Shipped',    text: 'Nook — a daily canvas for photos, moods, and stickers — is live.' },
   { date: 'May 21', tag: 'Thinking',   text: 'Reading more about AI agents and what “good” design means in that context.' },
   { date: 'May 14', tag: 'Outside',    text: 'Mixing bowls, finding healthy recipes on reels at 1am.' },
 ]
@@ -50,6 +46,7 @@ export default function NowPage() {
 
       <style>{`
         .split { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+        .split > div { min-width: 0; }
         .hero-copy { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.03em; max-width: 62ch; font-weight: 500; color: var(--ink); margin: 0; }
         .hero-copy .fade { color: var(--mute); font-weight: 400; }
 

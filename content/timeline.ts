@@ -20,12 +20,6 @@ export const timeline: TimelineEntry[] = [
     description: 'Designed live engagement tools and a unified design system driving a full platform revamp.',
   },
   {
-    company:     '10kdesigners',
-    role:        'Alumni Mentor & Designer in Residence',
-    dateRange:   'Jul 2022 — May 2024',
-    description: 'Mentored early-career designers, contributed to curriculum, live sessions, and community building.',
-  },
-  {
     company:     'FlyFin AI',
     role:        'Product Designer',
     dateRange:   'Apr 2023 — Apr 2024',
