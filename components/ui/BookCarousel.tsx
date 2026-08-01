@@ -41,13 +41,15 @@ export default function BookCarousel() {
           href="https://app.notion.com/p/sanjana-londhe/Reviews-and-Thoughts-29928366b33080b28bdcedbf87b3137d?source=copy_link"
           target="_blank"
           rel="noopener noreferrer"
-          className="cta-pill outline"
+          className="reviews-link"
         >
-          View all reviews →
+          View all reviews ↗
         </a>
       </div>
 
       <style>{`
+        .reviews-link { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+        .reviews-link:hover { gap: 10px; transition: gap .15s ease; }
         .book-marquee { overflow: hidden; width: 100%; margin-top: 28px; }
         .book-marquee-track { display: flex; gap: 36px; width: max-content; animation: bookMarquee 46s linear infinite; padding: 0 32px; align-items: flex-start; }
         .book-marquee-track:hover { animation-play-state: paused; }
