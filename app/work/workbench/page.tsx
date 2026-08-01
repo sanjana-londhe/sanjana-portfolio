@@ -372,6 +372,7 @@ export default function WorkbenchPage() {
 
               <p style={pStyle}>The landing page for any prompt shows all versions chronologically, each with a commit message and model details. For the first time, users could see how a prompt had evolved, and jump back to any point in that history.</p>
               <FList items={[
+                { strong: 'All / Commit filter:', text: 'the log defaults to every version, with a toggle to narrow it to committed ones only. The full history stays recoverable, and the shorter view is one click away when it\'s wanted.' },
                 { strong: '3-dot menu per version:', text: 'Add/Edit tag, Edit Commit: common actions without navigating away.' },
                 { strong: 'Default version always marked:', text: 'no ambiguity about which version is live in production.' },
               ]} />
@@ -393,6 +394,8 @@ export default function WorkbenchPage() {
                 { strong: 'Just Commit:', text: 'saves the version to history without changing what\'s live. Safe during active iteration.' },
                 { strong: 'Commit & Add tag:', text: 'saves and promotes the default version to production. Used when a prompt is ready to ship.' },
               ]} />
+              <p style={pStyle}>A tag is what makes a version addressable from outside the Workbench. <strong style={{ color: C.ink, fontWeight: 600 }}>Production</strong> is what a live application fetches, <strong style={{ color: C.ink, fontWeight: 600 }}>Staging</strong> marks a candidate being tested before promotion, and <strong style={{ color: C.ink, fontWeight: 600 }}>Default</strong> is what gets served when a caller doesn&apos;t name one.</p>
+              <p style={{ ...pStyle, marginBottom: 0 }}>The rule that made this safe to design around: a tag points to exactly one version at a time. Reassigning it is instant for every application fetching by that tag, which means <strong style={{ color: C.ink, fontWeight: 600 }}>rollback isn&apos;t a separate feature</strong> — it&apos;s just moving the tag back. That collapsed the scariest action in the product into the same gesture as shipping.</p>
               <figure className="cs-img-full">
                 <div style={{ width: '100%', aspectRatio: '16/9', background: '#f5f5f3', border: '1px solid #e8e8e8', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <video
