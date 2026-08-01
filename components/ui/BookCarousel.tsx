@@ -10,7 +10,8 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export default function BookCarousel() {
-  const cards = [...books, ...books]
+  const withCovers = books.filter(b => b.cover)
+  const cards = [...withCovers, ...withCovers]
 
   return (
     <section style={{ padding: '0 0 100px', maxWidth: 1180, margin: '0 auto' }}>
@@ -23,10 +24,10 @@ export default function BookCarousel() {
       <div className="book-marquee">
         <div className="book-marquee-track">
           {cards.map((b, i) => (
-            <div key={i} className="book-item" aria-hidden={i >= books.length || undefined}>
+            <div key={i} className="book-item" aria-hidden={i >= withCovers.length || undefined}>
               <div className="book-cover">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.cover} alt={i < books.length ? b.title : ''} />
+                <img src={b.cover} alt={i < withCovers.length ? b.title : ''} />
               </div>
               <div className="book-title">{b.title}</div>
               <div className="book-author">{b.author}</div>
@@ -38,7 +39,7 @@ export default function BookCarousel() {
 
       <div style={{ padding: '32px 32px 0', textAlign: 'center' }}>
         <a
-          href="https://app.notion.com/p/sanjana-londhe/Reviews-and-Thoughts-29928366b33080b28bdcedbf87b3137d?source=copy_link"
+          href="/reviews"
           target="_blank"
           rel="noopener noreferrer"
           className="reviews-link"

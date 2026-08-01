@@ -56,9 +56,15 @@ export type Company = {
 export type Book = {
   title: string
   author: string
-  cover: string
-  review: string
+  /** Omitted for older reads with no cover image on file. */
+  cover?: string
+  /** Omitted for older reads logged by title only. */
+  review?: string
   rating?: number
+  /** Year read. When present on any book, the reviews rail groups by year. */
+  year?: number
+  /** Set for books not yet finished, so they render without a review. */
+  status?: 'reading' | 'shelf'
 }
 
 export type TimelineEntry = {
