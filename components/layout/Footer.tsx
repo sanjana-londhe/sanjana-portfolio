@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
           <div className="foot-bottom">
             <span>© MMXXVI Sanjana Londhe. All rights reserved.</span>
-            <span>Built with Claude Code, shipped with Vercel</span>
+            <span>Built with ☕ and 🎵</span>
           </div>
         </div>
       </footer>
