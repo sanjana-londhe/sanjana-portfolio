@@ -1113,6 +1113,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           .nav-cta { margin-left: auto; }
           .frame { grid-template-columns: 1fr; }
           .rail { position: static; height: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+          .rail:has(.rail-toc) { display: none; }
           .main { border-right: 0; }
           .band-pad, .intro, .statement, .feature, .mast,
           .cs-hero, .cs-block, .cs-note { padding-left: 18px; padding-right: 18px; }
