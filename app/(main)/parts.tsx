@@ -40,7 +40,7 @@ export function Eyebrow({ children, center }: { children: React.ReactNode; cente
  * media on the other.
  */
 export function Feature({
-  id, kicker, title, body, points, href, linkLabel = 'Read case study', img, alt, flip,
+  id, kicker, title, body, points, href, linkLabel = 'Read case study', img, alt, flip, mediaRatio,
 }: {
   id?: string
   kicker: string
@@ -52,6 +52,7 @@ export function Feature({
   img?: string
   alt?: string
   flip?: boolean
+  mediaRatio?: '4:3' | '16:9'
 }) {
   const inner = (
     <>
@@ -66,7 +67,7 @@ export function Feature({
         )}
         {href && <span className="btn ghost feature-btn">{linkLabel}</span>}
       </div>
-      <div className="feature-media">
+      <div className={`feature-media ${mediaRatio === '16:9' ? 'is-16x9' : ''}`}>
         {img && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt={alt ?? title} />

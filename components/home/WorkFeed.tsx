@@ -10,9 +10,9 @@ export type WorkItem = {
 }
 
 export const ALL_WORK: WorkItem[] = [
-  { title: 'Workbench',            kind: 'Internal Tooling', cat: 'AI tool, Saas',          year: "'26", img: '/images/projects/workbench-cover.png',        href: '/work/workbench' },
-  { title: 'Simulation',           kind: 'AI Evaluation',    cat: 'AI tool, Saas',          year: "'25", img: '/images/projects/simulation-cover.png', href: '/work/agent-simulation' },
-  { title: 'Orin',                 kind: 'Productivity',     cat: 'B2C, Consumer Products', year: "'25", img: '/images/orin-hero.jpg',                            href: 'https://orin-hazel.vercel.app' },
+  { title: 'Workbench',            kind: 'Internal Tooling', cat: 'AI tool, Saas',          year: "'26", img: '/images/projects/workbench-cover-figma.svg',        href: '/work/workbench' },
+  { title: 'Simulation',           kind: 'AI Evaluation',    cat: 'AI tool, Saas',          year: "'25", img: '/images/projects/simulation-cover-figma.svg', href: 'https://www.figma.com/deck/0ocjWH0gT9aSC1RBTqyRY7/Agent-simulation-casestudy?node-id=1-175&t=Wchn9lFRrCzyOj8m-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' },
+  { title: 'Orin',                 kind: 'Productivity',     cat: 'B2C, Consumer Products', year: "'25", img: '/images/projects/orin-cover-figma.svg',            href: 'https://orin-hazel.vercel.app' },
   { title: 'Nook',                 kind: 'Daily Canvas',     cat: 'B2C, Consumer Products', year: "'26", img: '/images/projects/nook-preview.svg',                href: null },
   { title: 'FlyFin Membership',    kind: 'Fintech',          cat: 'Old work',               year: "'24", img: '/images/projects/flyfin-membership.png',           href: 'https://www.figma.com/proto/bFiWN5BgMZjCX35EGmYvcV/FlyFin-Casestudy?node-id=3-83&t=U7qUFLvJXMs30Cin-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A83' },
   { title: 'The Good Creator Co.', kind: 'SaaS Platform',    cat: 'Old work',               year: "'23", img: '/images/projects/good-creator-co.png',             href: 'https://www.figma.com/proto/6IjeovpjwRZpEKU0yhoIPz/GCC-casestudy?node-id=13-206&t=YEgpcQI49Uu0Xk0T-1&scaling=contain&content-scaling=fixed&page-id=0%3A1' },

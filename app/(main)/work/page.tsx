@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ALL_WORK } from '@/components/home/WorkFeed'
-import { Band, Eyebrow, Feature, Rows, StatPair } from '../parts'
+import { Band, Eyebrow, Feature, StatPair } from '../parts'
 
 export const metadata: Metadata = {
   title: 'Work — Sanjana Londhe',
@@ -13,6 +13,61 @@ const GROUPS = [
   { id: 'old',      cat: 'Old work' as const,               title: 'Earlier work',       kicker: 'Fintech, creator SaaS and consumer media' },
 ]
 
+const WIDE_THUMBS = new Set(['The Good Creator Co.', 'FlyFin Membership', 'SW Premier League'])
+
+const COPY: Record<string, { kicker: string; body: string[]; linkLabel?: string }> = {
+  'Workbench': {
+    kicker: 'Prompt infrastructure · FutureAGI',
+    body: [
+      'Version control for prompt engineering — a library, a readable history, and a diff view that surfaces only what changed between two versions.',
+      'Became the surface ML engineering used to review prompts before promoting them to production.',
+    ],
+  },
+  'Simulation': {
+    kicker: 'Evaluation · FutureAGI',
+    body: [
+      'Generated scenarios that exercise an agent against realistic personas, so conversational failure modes surface before launch rather than in production.',
+      'Cut pre-production validation time by roughly half and doubled pre-launch issue detection.',
+    ],
+  },
+  'Orin': {
+    kicker: 'Side project',
+    body: [
+      'A quiet productivity surface for the in-between work: capture, plan, and close the loop on the small tasks that never made it onto the big roadmap.',
+      'Designed, built, and shipped solo as a live working product.',
+    ],
+    linkLabel: 'Open the live app',
+  },
+  'Nook': {
+    kicker: 'Side project · Still iterating',
+    body: [
+      'A daily canvas for the small things — photos, moods, music, stickers. A blank day, every day.',
+      'Currently in active development.',
+    ],
+  },
+  'FlyFin Membership': {
+    kicker: 'Fintech · FlyFin AI',
+    body: [
+      'Membership and upgrade experience for a US tax-filing app.',
+    ],
+    linkLabel: 'View prototype',
+  },
+  'The Good Creator Co.': {
+    kicker: 'SaaS Platform · The Good Glamm Group',
+    body: [
+      'A SaaS platform for creator brand deals and campaign management.',
+    ],
+    linkLabel: 'View prototype',
+  },
+  'SW Premier League': {
+    kicker: 'Prediction Game · ScoopWhoop',
+    body: [
+      'A prediction game built for ScoopWhoop’s audience.',
+    ],
+    linkLabel: 'View prototype',
+  },
+}
+
 export default function IterationWork() {
   return (
     <>
@@ -24,37 +79,7 @@ export default function IterationWork() {
         </p>
       </Band>
 
-      <Feature
-        kicker="Prompt infrastructure · FutureAGI"
-        title="Workbench"
-        body={[
-          'Version control for prompt engineering — a library, a readable history, and a diff view that surfaces only what changed between two versions.',
-          'Became the surface ML engineering used to review prompts before promoting them to production.',
-        ]}
-        href="/work/workbench"
-        img="/images/projects/workbench-cover-figma.svg"
-      />
-
-      <Feature
-        kicker="Evaluation · FutureAGI"
-        title="Simulation for chat and voice agents"
-        body={[
-          'Generated scenarios that exercise an agent against realistic personas, so conversational failure modes surface before launch rather than in production.',
-          'Cut pre-production validation time by roughly half and doubled pre-launch issue detection.',
-        ]}
-        href="https://www.figma.com/deck/0ocjWH0gT9aSC1RBTqyRY7/Agent-simulation-casestudy?node-id=1-175&t=Wchn9lFRrCzyOj8m-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
-        img="/images/projects/simulation-cover-figma.svg"
-        flip
-      />
-
-      <StatPair
-        items={[
-          { value: '7',  note: 'Projects across evaluation tooling, fintech, creator SaaS and consumer apps' },
-          { value: '2×', note: 'Faster prompt iteration after Workbench shipped' },
-        ]}
-      />
-
-      {GROUPS.map(g => {
+      {GROUPS.map((g, gi) => {
         const items = ALL_WORK.filter(w => w.cat === g.cat)
         if (!items.length) return null
         return (
@@ -66,10 +91,29 @@ export default function IterationWork() {
               </div>
               <span className="count mono">{items.length} projects</span>
             </div>
-            <Rows rows={items.map(w => ({
-              title: w.title, kind: w.kind, meta: w.cat, right: w.year,
-              href: w.href?.startsWith('/work/') ? `${w.href}` : w.href,
-            }))} />
+            {items.map(w => {
+              const c = COPY[w.title]
+              return (
+                <Feature
+                  key={w.title}
+                  kicker={c?.kicker ?? w.kind}
+                  title={w.title}
+                  body={c?.body ?? []}
+                  href={w.href}
+                  img={w.img}
+                  linkLabel={c?.linkLabel}
+                  mediaRatio={WIDE_THUMBS.has(w.title) ? '16:9' : undefined}
+                />
+              )
+            })}
+            {gi === 0 && (
+              <StatPair
+                items={[
+                  { value: '7',  note: 'Projects across evaluation tooling, fintech, creator SaaS and consumer apps' },
+                  { value: '2×', note: 'Faster prompt iteration after Workbench shipped' },
+                ]}
+              />
+            )}
           </div>
         )
       })}

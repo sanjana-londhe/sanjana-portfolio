@@ -97,7 +97,6 @@ export default function IterationHome() {
         ]}
         href="https://www.figma.com/deck/0ocjWH0gT9aSC1RBTqyRY7/Agent-simulation-casestudy?node-id=1-175&t=Wchn9lFRrCzyOj8m-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
         img="/images/projects/simulation-cover-figma.svg"
-        flip
       />
 
       <Feature

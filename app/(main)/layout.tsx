@@ -622,6 +622,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           width: 100%; display: block; aspect-ratio: 4 / 3;
           object-fit: cover; object-position: top center;
         }
+        .feature-media.is-16x9 img { aspect-ratio: 16 / 9; }
 
         /* Stat pair */
         .statpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
