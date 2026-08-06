@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import StickerWall from './StickerWall'
 import { useEffect, useState } from 'react'
 import { books } from '@/content/books'
@@ -126,11 +126,39 @@ const TOCS: Record<string, { id: string; label: string }[]> = {
 
 export default function IterationLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const router = useRouter()
   const toc = TOCS[pathname] ?? []
   const [active, setActive] = useState('')
   // Case studies are long reads — the contents move to the left rail.
   const isCase = /^\/work\/.+/.test(pathname)
   const isHome = pathname === '/'
+
+  // Keyboard shortcuts shown as <kbd> hints next to the nav/hero buttons.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (target && /^(input|textarea|select)$/i.test(target.tagName)) return
+      if (target?.isContentEditable) return
+
+      switch (e.key.toLowerCase()) {
+        case 'w':
+          e.preventDefault()
+          router.push('/work')
+          break
+        case 'g':
+          e.preventDefault()
+          window.location.href = 'mailto:sanjanalondhe81@gmail.com'
+          break
+        case 'r':
+          e.preventDefault()
+          window.location.href = '/download/sanjana_londhe_resume.pdf'
+          break
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [router])
 
   useEffect(() => {
     if (!toc.length) return
@@ -639,11 +667,10 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         /* Rows */
         .rows { display: flex; flex-direction: column; }
         .row {
-          display: grid;
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
-          gap: 14px; align-items: baseline;
+          display: flex; flex-direction: column; align-items: flex-start;
+          gap: 4px;
           padding: 14px 30px; border-bottom: 1px solid var(--line);
-          font-size: 14.5px;
+          font-size: 14.5px; text-align: left;
         }
         .row:last-child { border-bottom: 0; }
         .row { position: relative; }
@@ -655,11 +682,12 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         .r-title { font-weight: 600; }
         .r-kind { color: var(--grey); }
         .r-cat { display: none; }
-        .r-year { font-size: 11.5px; color: var(--faint); text-align: right; }
+        .r-year { font-size: 11.5px; color: var(--faint); text-align: left; }
 
         .band-head {
-          display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+          display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
           padding: 40px 30px; border-bottom: 1px solid var(--line);
+          text-align: left;
         }
         .band-head h2 { font-size: 18px; }
         .band-head .count { font-size: 11.5px; color: var(--faint); }
@@ -670,8 +698,9 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         .container-section { border: 1px solid var(--line); margin: 40px 30px; }
         .container-section:first-of-type { margin-top: 0; }
         .band-head-inner {
-          display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+          display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
           padding: 40px 30px; border-bottom: 1px solid var(--line);
+          text-align: left;
         }
         .band-head-inner h2 { font-size: 18px; }
         .band-head-inner .count { font-size: 11.5px; color: var(--faint); }
@@ -695,9 +724,10 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           margin-bottom: 48px;
         }
         .cs-section-head {
-          display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+          display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
           padding: 20px 30px;
           border-bottom: 1px solid var(--line);
+          text-align: left;
         }
         .cs-section-head h2 { font-size: 27px; line-height: 1.2; }
         /* the hero shot for a decision — breaks out of the section's own
@@ -845,11 +875,11 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         .cs-back:hover { color: var(--grey); }
         .cs-date { padding: 22px 30px 0; font-size: 16px; color: var(--grey); }
         .cs-titlerow {
-          display: flex; justify-content: space-between; align-items: flex-start;
-          gap: 30px; padding: 10px 30px 0;
+          display: flex; flex-direction: column; align-items: flex-start;
+          gap: 10px; padding: 10px 30px 0;
         }
         .cs-titlerow h2 { flex: 1; }
-        .cs-byline { flex: none; padding-top: 8px; font-size: 15px; color: var(--grey); text-align: right; }
+        .cs-byline { flex: none; font-size: 15px; color: var(--grey); text-align: left; }
         .cs-byline b { display: block; color: var(--ink); font-weight: 500; }
 
         /* previous / next cards */
@@ -862,7 +892,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           display: flex; align-items: center; gap: 14px;
           padding: 18px 20px; border: 1px solid var(--line);
         }
-        .cs-pn.is-next { justify-content: flex-end; text-align: right; }
+        .cs-pn.is-next { text-align: left; }
         .cs-pn .dir { font-size: 13px; color: var(--grey); display: block; margin-bottom: 4px; }
         .cs-pn b { font-size: 16px; font-weight: 500; line-height: 1.3; }
         .cs-pn .arrow { font-size: 17px; color: var(--grey); flex: none; }
@@ -1150,8 +1180,6 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           .statcell, .cs-card { border-right: 0; border-bottom: 1px solid var(--line); }
           .metric-row { grid-template-columns: 70px 1fr; row-gap: 4px; }
           .metric-note { grid-column: 1 / -1; }
-          .row { grid-template-columns: 1fr auto; }
-          .r-kind { display: none; }
           .leaders li { flex-wrap: wrap; gap: 6px 12px; font-size: 15px; }
           .ld-dots { display: none; }
           .ld-years { margin-left: auto; }
