@@ -52,7 +52,6 @@ export default function IterationHome() {
       <Band className="media" pad={false}>
         <video
           src="/videos/home-reel-v3.mp4"
-          poster="/images/projects/workbench-cover.png"
           autoPlay
           loop
           muted
