@@ -1,21 +1,20 @@
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono, Caveat } from 'next/font/google'
+import { Geist, Geist_Mono, Caveat, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-import SiteNav from '@/components/layout/SiteNav'
-import Footer from '@/components/layout/Footer'
+import SiteShell from '@/components/layout/SiteShell'
 
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-geist',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains-mono',
+  weight: ['400', '500', '600'],
+  variable: '--font-geist-mono',
   display: 'swap',
 })
 
@@ -23,6 +22,14 @@ const caveat = Caveat({
   subsets: ['latin'],
   weight: ['600', '700'],
   variable: '--font-caveat',
+  display: 'swap',
+})
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
   display: 'swap',
 })
 
@@ -51,16 +58,14 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontVars = [inter.variable, jetbrainsMono.variable, caveat.variable].join(' ')
+  const fontVars = [geist.variable, geistMono.variable, caveat.variable, playfair.variable].join(' ')
   return (
     <html lang="en" className={fontVars}>
       <body>
         <a href="#main" className="sr-only" style={{ position: 'absolute', left: -9999 }}>
           Skip to content
         </a>
-        <SiteNav />
-        <main id="main">{children}</main>
-        <Footer />
+        <SiteShell>{children}</SiteShell>
         <Analytics />
       </body>
     </html>

@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* base tokens — Mistral (DESIGN.md) */
-  --paper:    #FFFFFF;
-  --ink:      #15233F;
-  --ink-2:    #2E3E5C;
-  --mute:     #5C6B85;
-  --mute-2:   #98A3B8;
-  --line:     rgba(21,35,63,.08);
-  --line-2:   rgba(21,35,63,.15);
+  /* base tokens — Maelle: flat near-white, near-black ink, hairline greys */
+  --paper:    #FBFBFB;
+  --ink:      #111112;
+  --ink-2:    #3A3A3E;
+  --mute:     #8B8B90;
+  --mute-2:   #A8A8AE;
+  --line:     rgba(17,17,18,.06);
+  --line-2:   #E6E6E6;
 
   /* surfaces */
-  --canvas:   #FFFFFF;
-  --canvas-2: #F5F5F5;
-  --porcelain:#FAFAFA;
+  --canvas:   #FBFBFB;
+  --canvas-2: #F2F2F2;
+  --porcelain:#F7F7F7;
 
   /* soft highlighter tints */
   --note-y:   #ECECEC;
@@ -21,12 +21,12 @@
   --note-b:   #ECECEC;
   --note-g:   #ECECEC;
 
-  /* accent marks — for decorative elements only (pins, dots, stripes), never body text */
-  --paint-r:  #FA520F;
-  --paint-b:  #FFA110;
-  --paint-g:  #CC3A05;
-  --paint-o:  #FF8105;
-  --paint-p:  #2C2C2C;
+  /* accent marks — Maelle is monochrome, so these resolve to ink/grey */
+  --paint-r:  #111112;
+  --paint-b:  #8B8B90;
+  --paint-g:  #3A3A3E;
+  --paint-o:  #A8A8AE;
+  --paint-p:  #111112;
 
   /* drafting board footer */
   --slate:    #101014;
@@ -67,9 +67,9 @@
   --color-canvas:   var(--canvas);
   --color-ink:      var(--ink);
   --color-paint-r:  var(--paint-r);
-  --font-sans:      var(--font-inter);
-  --font-serif:     var(--font-inter);
-  --font-mono:      var(--font-jetbrains-mono);
+  --font-sans:      var(--font-geist);
+  --font-serif:     var(--font-geist);
+  --font-mono:      var(--font-geist-mono);
 
   /* extended palette — Mistral (DESIGN.md) */
   --color-primary:            #fa520f;
@@ -110,16 +110,15 @@
 html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
 body {
   color: var(--ink);
-  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
   font-size: 15px;
+  font-weight: 500;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 
+  /* Maelle is a flat surface — no paper grain */
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.54  0 0 0 0 0.52  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
-  background-attachment: fixed;
 }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--selection-bg, var(--ink)); color: var(--selection-fg, var(--paper)); }
@@ -141,19 +140,19 @@ a { color: inherit; text-decoration: none; }
 
 /* ── typography helpers ── */
 .serif {
-  font-family: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), 'Geist', ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 .mono {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   letter-spacing: 0;
 }
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--mute);
@@ -190,9 +189,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ── CTA pill ── */
 .cta-pill {
-  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-family: var(--font-geist), 'Geist', sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   color: #fff;
   background-color: var(--ink);

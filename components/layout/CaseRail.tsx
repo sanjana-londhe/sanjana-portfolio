@@ -22,7 +22,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
 
   useEffect(() => {
     const syncWidth = () => {
-      const logo = document.querySelector<HTMLElement>('nav a[href="/"]')
+      const logo = document.querySelector<HTMLElement>('a.brand')
       if (logo) {
         const right = logo.getBoundingClientRect().right
         document.documentElement.style.setProperty('--cr-width', `${right}px`)
@@ -141,9 +141,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         }
         .cr-in::-webkit-scrollbar { display: none; }
         .cr-title {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 15px;
-          font-weight: 700;
+          font-weight: 800;
           color: var(--ink);
           text-decoration: none;
           letter-spacing: -0.02em;
@@ -160,9 +160,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           flex-wrap: wrap;
         }
         .cr-fact span {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 10px;
-          font-weight: 600;
+          font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.08em;
           color: var(--mute-2);
@@ -170,7 +170,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           flex-shrink: 0;
         }
         .cr-fact p {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 12.5px;
           color: var(--ink-2);
           font-style: normal;
@@ -187,9 +187,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
 
         /* ── Table of contents ── */
         .cr-toc-heading {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 13px;
-          font-weight: 700;
+          font-weight: 800;
           color: var(--ink);
           letter-spacing: -0.01em;
           margin: 0 0 10px;
@@ -212,9 +212,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           display: flex;
           align-items: center;
           justify-content: center;
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 9.5px;
-          font-weight: 700;
+          font-weight: 800;
           color: var(--mute-2);
           font-variant-numeric: tabular-nums;
           letter-spacing: 0.03em;
@@ -222,9 +222,9 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
         .cr-row-label {
           flex: 1;
           padding: 8px 9px;
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 10px;
-          font-weight: 600;
+          font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.08em;
           color: var(--mute);
@@ -274,7 +274,7 @@ export default function CaseRail({ title, role, org, timeline, sections }: CaseR
           transition: width 0.12s;
           border-radius: 0;
         }
-        .cr-pct { font-family: var(--font-inter), 'Inter', sans-serif; font-size: 11px; color: var(--mute-2); font-variant-numeric: tabular-nums; }
+        .cr-pct { font-family: var(--font-geist), 'Geist', sans-serif; font-size: 11px; color: var(--mute-2); font-variant-numeric: tabular-nums; }
         @media (max-width: 900px) { .cr { display: none; } }
       `}</style>
     </aside>

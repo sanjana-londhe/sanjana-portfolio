@@ -39,7 +39,7 @@ export default function BookCarousel() {
 
       <div style={{ padding: '32px 32px 0', textAlign: 'center' }}>
         <a
-          href="/reviews"
+          href="/landedalotofinterviews/sanjana/reviews"
           target="_blank"
           rel="noopener noreferrer"
           className="reviews-link"
@@ -49,7 +49,7 @@ export default function BookCarousel() {
       </div>
 
       <style>{`
-        .reviews-link { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+        .reviews-link { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
         .reviews-link:hover { gap: 10px; transition: gap .15s ease; }
         .book-marquee { overflow: hidden; width: 100%; margin-top: 28px; }
         .book-marquee-track { display: flex; gap: 36px; width: max-content; animation: bookMarquee 46s linear infinite; padding: 0 32px; align-items: flex-start; }
@@ -57,7 +57,7 @@ export default function BookCarousel() {
         .book-item { width: 170px; flex-shrink: 0; }
         .book-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; background: var(--canvas-2); }
         .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .book-title { margin-top: 14px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); }
+        .book-title { margin-top: 14px; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); }
         .book-author { margin-top: 4px; font-size: 12px; color: var(--mute); }
         .book-stars { position: relative; display: inline-block; margin-top: 10px; font-size: 13px; letter-spacing: 2px; line-height: 1; }
         .book-stars-track { color: var(--line-2); }

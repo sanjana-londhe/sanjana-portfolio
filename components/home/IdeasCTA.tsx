@@ -12,7 +12,7 @@ export default function IdeasCTA() {
         textAlign: 'center',
       }}>
         <h2 className="serif" style={{
-          fontWeight: 700,
+          fontWeight: 800,
           fontSize: 'clamp(28px, 3.4vw, 46px)',
           lineHeight: 1.05,
           letterSpacing: '-0.025em',

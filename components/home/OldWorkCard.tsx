@@ -30,7 +30,7 @@ export default function OldWorkCard({ item }: { item: OldWorkItem }) {
       </div>
 
       <div style={{ padding: '24px 26px 28px' }}>
-        <h3 className="serif" style={{ fontWeight: 500, fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: 10 }}>
+        <h3 className="serif" style={{ fontWeight: 600, fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: 10 }}>
           {item.title}
         </h3>
         <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--mute)', margin: 0 }}>

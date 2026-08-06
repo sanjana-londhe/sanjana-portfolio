@@ -127,7 +127,7 @@ export default function SideNav() {
           align-items: center;
           gap: 10px;
           color: var(--ink);
-          font-weight: 600;
+          font-weight: 700;
           letter-spacing: 0.02em;
           font-size: 14px;
           text-decoration: none;
@@ -148,7 +148,7 @@ export default function SideNav() {
           background: var(--accent);
         }
         .brand-text { display: flex; flex-direction: column; line-height: 1.15 }
-        .brand-text small { color: var(--mute); font-size: 11px; font-weight: 400; letter-spacing: 0.04em }
+        .brand-text small { color: var(--mute); font-size: 11px; font-weight: 500; letter-spacing: 0.04em }
         .brand-dot { color: var(--accent) }
 
         .status {
@@ -226,7 +226,7 @@ export default function SideNav() {
           align-items: center;
           gap: 10px;
           color: var(--ink);
-          font-weight: 600;
+          font-weight: 700;
           font-size: 14px;
           text-decoration: none;
         }

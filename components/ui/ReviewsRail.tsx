@@ -13,7 +13,7 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
 
   useEffect(() => {
     const syncWidth = () => {
-      const logo = document.querySelector<HTMLElement>('nav a[href="/"]')
+      const logo = document.querySelector<HTMLElement>('a.brand')
       if (logo) {
         const right = logo.getBoundingClientRect().right
         document.documentElement.style.setProperty('--cr-width', `${right}px`)
@@ -43,7 +43,7 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
   return (
     <aside className="rr">
       <div className="rr-in">
-        <a href="/now" className="rr-title">
+        <a href="/landedalotofinterviews/sanjana/now" className="rr-title">
           Reading<span className="rr-accent">.</span>
         </a>
 
@@ -117,9 +117,9 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
         }
         .rr-in::-webkit-scrollbar { display: none; }
         .rr-title {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 15px;
-          font-weight: 700;
+          font-weight: 800;
           color: var(--ink);
           text-decoration: none;
           letter-spacing: -0.02em;
@@ -130,15 +130,15 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
         .rr-accent { color: var(--paint-r); }
         .rr-fact { display: flex; align-items: baseline; gap: 6px; }
         .rr-fact span {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 10px;
-          font-weight: 600;
+          font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.08em;
           color: var(--mute-2);
         }
         .rr-fact p {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 12.5px;
           color: var(--ink-2);
           margin: 0;
@@ -147,9 +147,9 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
         .rr-toc { display: flex; flex-direction: column; gap: 14px; }
         .rr-group { display: flex; flex-direction: column; gap: 2px; }
         .rr-year {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 10px;
-          font-weight: 700;
+          font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 0.1em;
           color: var(--mute-2);
@@ -157,7 +157,7 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
           padding: 0 6px;
         }
         .rr-row {
-          font-family: var(--font-inter), 'Inter', sans-serif;
+          font-family: var(--font-geist), 'Geist', sans-serif;
           font-size: 12.5px;
           line-height: 1.45;
           color: var(--mute);
@@ -167,7 +167,7 @@ export default function ReviewsRail({ groups, total }: { groups: ReviewsRailGrou
           transition: color .15s ease, border-color .15s ease;
         }
         .rr-row:hover { color: var(--ink); }
-        .rr-on { color: var(--ink); font-weight: 600; border-left-color: var(--ink); }
+        .rr-on { color: var(--ink); font-weight: 700; border-left-color: var(--ink); }
         .rr-spacer { flex: 1; min-height: 14px; }
         .rr-up {
           align-self: flex-start;

@@ -58,7 +58,7 @@ export default function SiteNav() {
           justifyContent: 'space-between',
           alignItems: 'center',
         }}>
-          <Link href="/" className="serif" style={{ fontSize: 32, lineHeight: 1, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ink)' }}>
+          <Link href="/" className="serif" style={{ fontSize: 32, lineHeight: 1, fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--ink)' }}>
             Sanjana
           </Link>
 
@@ -97,7 +97,7 @@ export default function SiteNav() {
       {menuOpen && (
         <div className="mobile-menu-overlay" role="dialog" aria-modal="true">
           <div className="mobile-menu-topbar">
-            <Link href="/" className="serif" style={{ fontSize: 32, lineHeight: 1, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ink)' }}>
+            <Link href="/" className="serif" style={{ fontSize: 32, lineHeight: 1, fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--ink)' }}>
               Sanjana
             </Link>
             <button

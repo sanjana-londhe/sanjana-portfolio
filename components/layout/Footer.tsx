@@ -54,21 +54,21 @@ export default function Footer() {
         .foot-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
         .contact { border-top: 1px solid var(--line-2); text-align: center; padding: 90px 0; }
         .contact-label { display: block; margin-bottom: 18px; color: var(--mute); font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; }
-        .contact-h2 { font-weight: 600; font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
-        .contact-h2 em { font-style: italic; font-weight: 400; color: var(--mute); }
+        .contact-h2 { font-weight: 700; font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
+        .contact-h2 em { font-style: italic; font-weight: 500; color: var(--mute); }
         .contact-sub { font-size: 18px; color: var(--mute); max-width: 44ch; margin: 20px auto 0; line-height: 1.6; }
         .contact-links { display: flex; gap: 28px; margin: 32px auto 0; justify-content: center; align-items: center; flex-wrap: wrap; }
-        .hero-link-style { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+        .hero-link-style { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
         .hero-link-style:hover { gap: 10px; transition: gap .15s ease; }
         .wordmark {
-          text-align: center; font-weight: 700; letter-spacing: -0.05em;
+          text-align: center; font-weight: 800; letter-spacing: -0.05em;
           font-size: clamp(66px, 15vw, 192px); line-height: 1;
           color: var(--line-2);
           padding: 40px 0 20px; overflow: hidden; white-space: nowrap;
         }
         .site-footer { border-top: 1px solid var(--line-2); padding: 44px 0 28px; }
         .foot-cols { display: grid; grid-template-columns: repeat(3, auto); gap: 56px; justify-content: start; }
-        .foot-cols h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute-2); font-weight: 600; margin-bottom: 14px; }
+        .foot-cols h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute-2); font-weight: 700; margin-bottom: 14px; }
         .foot-col { display: flex; flex-direction: column; gap: 9px; }
         .foot-cols a { font-size: 16px; color: var(--mute); }
         .foot-cols a:hover { color: var(--ink); }

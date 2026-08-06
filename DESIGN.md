@@ -399,6 +399,163 @@ components:
     padding: "{spacing.sm} {spacing.md}"
 ---
 
+# Design systems in this repo
+
+> **Status, Aug 2026.** Three systems have passed through this codebase. The live
+> site runs on **Maelle**. The **Langfuse × Saturn** system lives in the
+> `/iteration-langfuse` route tree. The original **Mistral** analysis is kept
+> below as archived reference — it is no longer what ships.
+
+| System | Where it lives | Character |
+|---|---|---|
+| Maelle | `components/layout/SiteShell.tsx`, all root routes | Flat near-white, hairline three-column frame, editorial |
+| Langfuse × Saturn | `app/iteration-langfuse/**` | White, ruled bands, yellow highlighter, dev-tool |
+| Mistral | archived below | Sunset gradients, cream surfaces, orange CTA |
+
+---
+
+## 1 · Maelle — the live site
+
+Adapted from the Maelle portfolio template. Monochrome, hairline-ruled, built
+around a fixed three-column frame where only the centre column scrolls.
+
+### Tokens
+
+Defined in `app/globals.css` `:root`.
+
+```
+--paper    #FBFBFB   page surface
+--ink      #111112   primary text
+--ink-2    #3A3A3E   secondary text
+--mute     #8B8B90   captions, labels, de-emphasised copy
+--mute-2   #A8A8AE   faintest text
+--line     rgba(17,17,18,.06)
+--line-2   #E6E6E6   the workhorse hairline
+--canvas   #FBFBFB
+--canvas-2 #F2F2F2
+```
+
+The five `--paint-*` accent tokens are deliberately resolved to greys. The system
+is monochrome; if an accent is ever reintroduced, change it in one place.
+
+### Type
+
+**Geist** for everything, **Geist Mono** for micro-labels (`.mono`, `.eyebrow`).
+Loaded in `app/layout.tsx` as `--font-geist` / `--font-geist-mono`.
+
+Body sits at `15px / 1.55 / 500`. Weights across the site run one step heavier
+than default — body 500, labels 600, headings 700–800.
+
+### Frame
+
+`SiteShell` renders a fixed full-viewport layer in three columns:
+
+```
+minmax(240px, 1fr)   left rail    heading, socials, services (bottom-anchored)
+minmax(0, 663px)     centre       the only scrolling element
+minmax(240px, 1fr)   right rail   availability, portrait, contact (bottom-anchored)
+```
+
+The top bar uses the same `grid-template-columns` so its three cells line up with
+the columns beneath it. Body scroll is locked while the frame is mounted. Below
+1000px the rails unpin and the page scrolls normally.
+
+Two escapes from the frame:
+
+- `/work/*` — case studies render **wide**: top bar and palette, no rails.
+- `/iteration-*` — the shell steps aside completely so an iteration can bring its
+  own chrome.
+
+### Rules
+
+- Images are square (`1/1`) for work thumbnails, `3/4` for portraits.
+- Every page closes with the `Let's Talk ◆` marquee and the footer line.
+- No shadows, no radius, no gradients. Structure comes from hairlines alone.
+
+---
+
+## 2 · Langfuse × Saturn — the iteration
+
+Lives entirely under `app/iteration-langfuse/`. Langfuse supplies the *skin*;
+Saturn (saturnos.com) supplies the *structure*.
+
+### Tokens
+
+Scoped to `.lf` in `app/iteration-langfuse/layout.tsx` — deliberately local, so
+the iteration never leaks into the live site.
+
+```
+--ink    #0d0d0e   text
+--grey   #6b6b70   body copy
+--faint  #9a9aa0   micro-labels, counts, years
+--line   #e4e4e4   hairline
+--bg     #ffffff   page
+--panel  #ffffff   surfaces
+--mark   #FAF49B   highlighter yellow — the only colour in the system
+```
+
+### Signature elements
+
+**Highlighter** (`.hl`) — a flat yellow block behind headline text, with
+`box-decoration-break: clone` so it wraps cleanly across lines. Used on hero
+headlines and on the leading clause of section headings, never on body copy.
+
+**Registration ticks** (`.x.tl/.tr/.bl/.br`) — 7px dark L-brackets pinned to the
+corners of a band or box. They sit on frames and whitespace only; over imagery
+they disappear.
+
+**Key caps** (`.btn kbd`) — mono, 10.5px, bordered, inside buttons.
+
+**Mono micro-labels** — eyebrows, counts, years, category tags. Uppercase with
+`.12em` tracking for eyebrows.
+
+### Structure — the band
+
+Everything is a full-width horizontal `.band` inside a centred 1250px `.shell`
+that carries a hairline down each edge. Each band has corner ticks and a closing
+hairline, so the page reads as one ruled sheet.
+
+Band vocabulary, all defined in the iteration layout:
+
+| Class | Use |
+|---|---|
+| `.intro` | Avatar, statement headline, prose, dotted-leader experience rows |
+| `.media` | Full-bleed image with a floating `.tagline` chip |
+| `.logobar` | Greyscale company names, right-aligned trust line |
+| `.statement` | Mono eyebrow + `Reveal` scroll-fill sentence |
+| `.feature` | Copy one side, media the other; `.is-flip` alternates |
+| `.statpair` | Two cells split by a vertical rule |
+| `.rows` / `.row` | Hairline table: title, kind, meta, right-aligned value |
+| `.band-head` | Section header with optional right-hand count or link |
+| `.qa` | FAQ accordion |
+| `.cta-band` | Black full-width call to action |
+
+### Case studies
+
+`app/iteration-langfuse/work/workbench/page.tsx` is the reference implementation.
+Its order: hero (`.cs-hero`) → full-bleed `.media` → four-cell `.cs-stats` →
+`Snapshot` rows → numbered sections alternating `.cs-block` prose, `.cs-cards`
+grids and `.feature` bands → `StatPair` impact → reflection.
+
+Sections are numbered with mono eyebrows (`01 · Context`) rather than a sticky
+table of contents — the bands do the wayfinding.
+
+### Motion
+
+Only three moves, all reversible under `prefers-reduced-motion`:
+
+- `Reveal` fills a sentence grey → ink on scroll progress.
+- `UIRail` marquees interface shots, pausing on hover.
+- The nav's primary CTA slides in past 420px of scroll.
+
+---
+
+## Archived · Mistral analysis
+
+Everything below is the original Mistral AI design analysis the site was first
+built from. Retained as reference; none of it ships.
+
+
 ## Overview
 
 Mistral AI carries itself with a singular, almost cinematographic visual signature — the homepage opens with "Frontier AI. In your hands." rendered in elegant near-serif display type over a photographic mountain landscape bathed in mustard-orange sunset light. Below the hero, every page closes with the same recognizable element: a horizontal "sunset stripe" gradient band running red→orange→yellow→cream that wraps the foot of the page just above the footer. This stripe is THE brand recognizer — it appears on the homepage, products/studio, solutions/coding, news articles, contact form, and services tier page without exception.

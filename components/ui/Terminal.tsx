@@ -74,7 +74,7 @@ export default function Terminal({ title, branch, children, style }: TerminalPro
         .term-body .ln { display: block; white-space: pre-wrap }
         .term-body .pmt { color: #A89888 }
         .term-body .cmd { color: #F1EFE2 }
-        .term-body .hl  { color: #D4875A; font-weight: 500 }
+        .term-body .hl  { color: #D4875A; font-weight: 600 }
         .term-body .dim { color: #7A6B5E }
         .term-body .ok  { color: #9CC587 }
         .term-body .out { color: #D6CFBE }
