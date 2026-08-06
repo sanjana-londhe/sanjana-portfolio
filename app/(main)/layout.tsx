@@ -4,8 +4,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import StickerWall from './StickerWall'
 import { useEffect, useState } from 'react'
+import { books } from '@/content/books'
 
 const BASE = ''
+
+const REVIEW_YEARS = [...new Set(books.map(b => b.year).filter((y): y is number => y != null))]
+  .sort((a, b) => b - a)
 
 const SOCIALS = [
   {
@@ -45,9 +49,9 @@ const FOOT_COLS = [
     ],
   },
   {
-    head: 'Reading',
+    head: 'Reviews',
     links: [
-      { label: 'Book reviews', href: `${BASE}/reading` },
+      { label: 'Book reviews', href: `${BASE}/reviews` },
       { label: 'Running log',  href: `${BASE}/interests` },
     ],
   },
@@ -66,7 +70,7 @@ const NAV = [
   { label: 'Work',      href: `${BASE}/work` },
   { label: 'About',     href: `${BASE}/about` },
   { label: 'Interests', href: `${BASE}/interests` },
-  { label: 'Reading',   href: `${BASE}/reading` },
+  { label: 'Reviews',   href: `${BASE}/reviews` },
 ]
 
 const TOCS: Record<string, { id: string; label: string }[]> = {
@@ -111,14 +115,12 @@ const TOCS: Record<string, { id: string; label: string }[]> = {
   [`${BASE}/interests`]: [
     { id: 'overview', label: 'Overview' },
     { id: 'log',      label: 'Running log' },
-    { id: 'reading',  label: 'Reading' },
+    { id: 'reviews',  label: 'Reviews' },
     { id: 'craft',    label: 'Stuff I love' },
   ],
-  [`${BASE}/reading`]: [
+  [`${BASE}/reviews`]: [
     { id: 'overview', label: 'Overview' },
-    { id: 'y2026',    label: '2026' },
-    { id: 'y2025',    label: '2025' },
-    { id: 'y2024',    label: '2024' },
+    ...REVIEW_YEARS.map(y => ({ id: `y${y}`, label: String(y) })),
   ],
 }
 
@@ -832,6 +834,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         .mast { padding: 104px 30px 84px; }
         .mast h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.13; letter-spacing: -0.046em; font-weight: 700; }
         .mast p { max-width: 56ch; margin-top: 20px; font-size: 18px; line-height: 1.55; color: var(--grey); }
+        .mast .cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
         .mast-profile { width: 192px; height: auto; display: block; margin-bottom: 24px; object-fit: contain; }
 
         /* Case study — article header, after the Langfuse changelog layout */
@@ -978,7 +981,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
 
         /* Books */
         .book {
-          display: grid; grid-template-columns: 52px minmax(0, 1fr) auto;
+          display: grid; grid-template-columns: 52px minmax(0, 1fr);
           gap: 16px; align-items: start;
           padding: 16px 30px; border-bottom: 1px solid var(--line);
         }
@@ -988,10 +991,24 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           border: 1px solid var(--line); background: #fafafa;
         }
         .book img { object-fit: cover; }
-        .book h3 { font-size: 14.5px; }
-        .book .by { font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+        .book h3 { font-size: 14.5px; display: inline; }
+        .book-title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+        .book-status {
+          font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+          color: var(--primary); border: 1px solid var(--primary); padding: 2px 7px;
+          white-space: nowrap;
+        }
+        .book .rate { display: block; margin-top: 4px; font-size: 13px; color: var(--primary); }
+        .book .by { font-size: 12.5px; color: var(--faint); margin-top: 4px; }
         .book p { font-size: 13.5px; line-height: 1.6; color: var(--grey); margin-top: 7px; }
-        .book .rate { font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+        /* Reviews — one bordered card per year */
+        .year-card { border: 1px solid var(--line); margin: 0 30px 30px; }
+        .year-card:last-child { margin-bottom: 0; }
+        .year-card-head { padding: 24px 30px; border-bottom: 1px solid var(--line); }
+        .year-card-head h2 { font-size: 22px; }
+        .year-card-head .count { display: block; margin-top: 4px; font-size: 12.5px; color: var(--faint); }
+        .year-card .book { padding-left: 30px; padding-right: 30px; }
 
         /* Testimonials — one card at a time, registration-tick corners */
         .tst-single { padding: 60px 30px; }

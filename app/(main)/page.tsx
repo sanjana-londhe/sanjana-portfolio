@@ -15,11 +15,20 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sanjana Londhe — Product Designer',
     description: SHARE_DESCRIPTION,
+    images: [
+      {
+        url: '/images/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Sanjana Londhe',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Sanjana Londhe — Product Designer',
     description: SHARE_DESCRIPTION,
+    images: ['/images/og-image.jpg'],
   },
 }
 
@@ -33,19 +42,16 @@ const FAQ = [
 export default function IterationHome() {
   return (
     <>
-      <Band id="overview" className="intro" pad={false} ticks={false}>
-        <div className="intro-wrap">
-          <h1 className="intro-h1">I&rsquo;m Sanjana, a designer who builds</h1>
-          <p className="intro-body">
-            I design for how people build, test, and ship with AI. Currently working on
-            making complex agent systems legible and functional.
-          </p>
+      <Band id="overview" className="mast" pad={false} ticks={false}>
+        <h2><span className="hl">I&rsquo;m Sanjana, a designer who builds</span></h2>
+        <p>
+          I design for how people build, test, and ship with AI. Currently working on
+          making complex agent systems legible and functional.
+        </p>
 
-          <div className="cta">
-            <Link href="/work" className="btn solid brk">See the work <kbd>W</kbd></Link>
-            <a href="mailto:sanjanalondhe81@gmail.com" className="btn brk">Get in touch <kbd>G</kbd></a>
-          </div>
-
+        <div className="cta">
+          <Link href="/work" className="btn solid brk">See the work <kbd>W</kbd></Link>
+          <a href="mailto:sanjanalondhe81@gmail.com" className="btn brk">Get in touch <kbd>G</kbd></a>
         </div>
       </Band>
 

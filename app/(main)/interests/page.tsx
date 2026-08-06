@@ -71,9 +71,9 @@ export default function IterationInterests() {
       <div className="band-head">
         <div>
           <Eyebrow>Most recent first</Eyebrow>
-          <h2>Reading</h2>
+          <h2>Reviews</h2>
         </div>
-        <Link href="/reading" className="learn">All {books.length} reviews</Link>
+        <Link href="/reviews" className="learn">All {books.length} reviews</Link>
       </div>
       <Rows rows={recent.map(b => ({
         title: b.title, kind: b.author, meta: '★'.repeat(Math.floor(b.rating ?? 0)), right: b.year != null ? String(b.year) : '', href: null,
