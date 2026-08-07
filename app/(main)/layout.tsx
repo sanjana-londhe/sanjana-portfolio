@@ -209,7 +209,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
             <>
               <section className="rail-hello">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="rail-wave" src="/images/stickers/group.svg" alt="" aria-hidden="true" />
+                <img className="rail-wave" src="/images/stickers/group.webp" alt="" aria-hidden="true" />
               </section>
 
               <section className="rail-figures rail-boxes">
@@ -585,7 +585,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           width: 100%; display: block;
           object-fit: cover; object-position: center;
         }
-        .media img { aspect-ratio: 4 / 3; }
+        .media img { aspect-ratio: 16 / 10; }
         .media video { aspect-ratio: 16 / 9; }
         .media .tagline {
           position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
@@ -751,14 +751,34 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           border: 1px solid var(--line);
         }
         .metric-row {
-          display: grid; grid-template-columns: 90px 190px minmax(0, 1fr);
-          gap: 16px; align-items: baseline;
+          display: flex; flex-direction: column; align-items: flex-start;
+          gap: 4px;
           padding: 16px 22px; border-top: 1px solid var(--line);
         }
         .metric-row:first-child { border-top: 0; }
-        .metric-v { font-size: 20px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+        .metric-v { font-size: 24px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
         .metric-label { font-size: 14.5px; font-weight: 600; color: var(--ink); }
         .metric-note { font-size: 14px; color: var(--grey); }
+
+        /* Snapshot table — reuses the container-section / band-head-inner
+           pattern already used for FAQ, so it reads as native, not a one-off.
+           Hairlines only, no fills — consistent with the rest of the system. */
+        .snap-table { border: 1px solid var(--line); margin: 40px 30px; }
+        .snap-row {
+          display: grid; grid-template-columns: 190px minmax(0, 1fr);
+          border-top: 1px solid var(--line);
+        }
+        .snap-row:first-of-type { border-top: 0; }
+        .snap-row-label {
+          padding: 18px 24px;
+          border-right: 1px solid var(--line);
+          font-size: 11.5px; letter-spacing: .12em; color: var(--faint);
+        }
+        .snap-row-value { padding: 18px 24px; font-size: 15px; line-height: 1.55; color: var(--grey); }
+        @media (max-width: 700px) {
+          .snap-row { grid-template-columns: 1fr; }
+          .snap-row-label { border-right: 0; border-bottom: 1px solid var(--line); }
+        }
 
         /* Case-study images — the only clickable/hoverable content on the page */
         img.zoomable { cursor: zoom-in; transition: opacity .13s ease; }
@@ -776,6 +796,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         }
         .lightbox-back {
           position: absolute; top: 20px; left: 20px;
+          display: inline-flex; align-items: center; gap: 6px;
           font: inherit; font-size: 13.5px; color: #fff;
           background: rgba(255,255,255,.1); border: 0;
           padding: 8px 14px; cursor: pointer;
@@ -827,7 +848,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         }
         .cs-box-round { padding: 0; }
         .cs-box-round > img {
-          width: 100%; display: block; max-height: 260px;
+          width: 100%; display: block; aspect-ratio: 16 / 10;
           object-fit: contain; background: #fafafa;
           border-bottom: 1px solid var(--line); padding: 16px;
         }
@@ -869,16 +890,22 @@ export default function IterationLayout({ children }: { children: React.ReactNod
 
         /* Case study — article header, after the Langfuse changelog layout */
         .cs-back {
-          display: inline-block; padding: 26px 30px 0;
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 26px 30px 0;
           font-size: 14.5px; color: var(--ink);
         }
         .cs-back:hover { color: var(--grey); }
+        .cs-back .arrow { display: inline-flex; transition: transform .15s ease; }
+        .cs-back:hover .arrow { transform: translateX(-3px); }
         .cs-date { padding: 22px 30px 0; font-size: 16px; color: var(--grey); }
         .cs-titlerow {
           display: flex; flex-direction: column; align-items: flex-start;
           gap: 10px; padding: 10px 30px 0;
         }
-        .cs-titlerow h2 { flex: 1; }
+        .cs-titlerow h2 {
+          flex: 1; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.13;
+          letter-spacing: -0.046em; font-weight: 700;
+        }
         .cs-byline { flex: none; font-size: 15px; color: var(--grey); text-align: left; }
         .cs-byline b { display: block; color: var(--ink); font-weight: 500; }
 
@@ -895,7 +922,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
         .cs-pn.is-next { text-align: left; }
         .cs-pn .dir { font-size: 13px; color: var(--grey); display: block; margin-bottom: 4px; }
         .cs-pn b { font-size: 16px; font-weight: 500; line-height: 1.3; }
-        .cs-pn .arrow { font-size: 17px; color: var(--grey); flex: none; }
+        .cs-pn .arrow { display: inline-flex; color: var(--grey); flex: none; }
 
         .cs-hero { padding: 40px 30px 88px; }
         .cs-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
@@ -903,7 +930,7 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           font-size: clamp(28px, 3.4vw, 42px);
           line-height: 1.11; letter-spacing: -0.046em; font-weight: 700; max-width: 20ch;
         }
-        .cs-lede { margin-top: 20px; max-width: 60ch; font-size: 18px; line-height: 1.58; color: var(--grey); }
+        .cs-lede { margin-top: 20px; max-width: 56ch; font-size: 18px; line-height: 1.55; color: var(--grey); }
         .cs-hero .cs-points { margin-top: 18px; max-width: 60ch; }
         .cs-hero .cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
 
@@ -1178,8 +1205,6 @@ export default function IterationLayout({ children }: { children: React.ReactNod
           .feature.is-flip .feature-copy { order: 1; }
           .feature.is-flip .feature-media { order: 2; }
           .statcell, .cs-card { border-right: 0; border-bottom: 1px solid var(--line); }
-          .metric-row { grid-template-columns: 70px 1fr; row-gap: 4px; }
-          .metric-note { grid-column: 1 / -1; }
           .leaders li { flex-wrap: wrap; gap: 6px 12px; font-size: 15px; }
           .ld-dots { display: none; }
           .ld-years { margin-left: auto; }

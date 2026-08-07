@@ -9,25 +9,25 @@ export const metadata: Metadata = {
 }
 
 const GALLERY_ROW_1 = [
-  '/images/gallery/img_1811.jpg',
-  '/images/gallery/img_0240.jpg',
-  '/images/gallery/img_5793.jpg',
-  '/images/gallery/img_2222.jpg',
-  '/images/gallery/img_4863.jpg',
-  '/images/gallery/img_8431.jpg',
-  '/images/gallery/img_7635.jpg',
-  '/images/gallery/img_7013.jpg',
+  '/images/gallery/img_1811.webp',
+  '/images/gallery/img_0240.webp',
+  '/images/gallery/img_5793.webp',
+  '/images/gallery/img_2222.webp',
+  '/images/gallery/img_4863.webp',
+  '/images/gallery/img_8431.webp',
+  '/images/gallery/img_7635.webp',
+  '/images/gallery/img_7013.webp',
 ]
 
 const GALLERY_ROW_2 = [
-  '/images/gallery/img_8668.jpg',
-  '/images/gallery/img_2499_original.jpg',
-  '/images/gallery/img_7799.jpg',
-  '/images/gallery/img_4063.jpg',
-  '/images/gallery/img_1580.jpg',
-  '/images/gallery/img_8517.jpg',
-  '/images/gallery/img_2167.jpg',
-  '/images/gallery/img_1586.jpg',
+  '/images/gallery/img_8668.webp',
+  '/images/gallery/img_2499_original.webp',
+  '/images/gallery/img_7799.webp',
+  '/images/gallery/img_4063.webp',
+  '/images/gallery/img_1580.webp',
+  '/images/gallery/img_8517.webp',
+  '/images/gallery/img_2167.webp',
+  '/images/gallery/img_1586.webp',
 ]
 
 const GLANCE = [
@@ -56,7 +56,7 @@ export default function IterationInfo() {
     <>
       <Band className="mast" pad={false}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="mast-profile" src="/images/stickers/group.svg" alt="" aria-hidden="true" />
+        <img className="mast-profile" src="/images/stickers/group.webp" alt="" aria-hidden="true" />
         <h2><span className="hl">Hi, I&rsquo;m Sanjana</span></h2>
         <p>
           A Bangalore-based product designer who believes the best products come from paying

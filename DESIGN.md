@@ -401,23 +401,143 @@ components:
 
 # Design systems in this repo
 
-> **Status, Aug 2026.** Three systems have passed through this codebase. The live
-> site runs on **Maelle**. The **Langfuse × Saturn** system lives in the
-> `/iteration-langfuse` route tree. The original **Mistral** analysis is kept
-> below as archived reference — it is no longer what ships.
+> **Status, Aug 2026.** Three systems have passed through this codebase.
+> **Langfuse × Saturn** is now the live site, promoted from `/iteration-langfuse`
+> to the app root (`app/(main)/`). The original **Maelle** design is archived
+> intact at `/landedalotofinterviews/sanjana` — still fully navigable, just no
+> longer linked from primary nav. The **Mistral** analysis is kept below as
+> archived reference; it never shipped.
 
 | System | Where it lives | Character |
 |---|---|---|
-| Maelle | `components/layout/SiteShell.tsx`, all root routes | Flat near-white, hairline three-column frame, editorial |
-| Langfuse × Saturn | `app/iteration-langfuse/**` | White, ruled bands, yellow highlighter, dev-tool |
-| Mistral | archived below | Sunset gradients, cream surfaces, orange CTA |
+| Langfuse × Saturn | `app/(main)/**` — the live site | White, ruled bands, hairline-only structure, dev-tool |
+| Maelle | `components/layout/SiteShell.tsx`, `app/landedalotofinterviews/sanjana/**` | Flat near-white, hairline three-column frame, editorial — archived |
+| Mistral | archived below | Sunset gradients, cream surfaces, orange CTA — never shipped |
 
 ---
 
-## 1 · Maelle — the live site
+## 1 · Langfuse × Saturn — the live site
+
+Lives under `app/(main)/` (a route group, so it renders at the site root —
+`(main)` never appears in a URL). Langfuse supplies the *skin*; Saturn
+(saturnos.com) supplies the *structure*.
+
+### Tokens
+
+Scoped to `.lf` in `app/(main)/layout.tsx` — deliberately local, so this design
+never leaks into the archived Maelle routes, which keep their own tokens.
+
+```
+--ink         #0d0d0e   text
+--grey        #6b6b70   body copy
+--faint       #9a9aa0   micro-labels, counts, years
+--line        #e4e4e4   hairline
+--bg          #ffffff   page
+--panel       #ffffff   surfaces
+--primary     #f55208   the one accent colour — CTAs, hover fills, active states
+--primary-hi  #d94406   primary hover/pressed
+```
+
+There is no highlighter token any more (see below) — `--primary` orange is the
+system's only colour, used sparingly.
+
+### Signature elements
+
+**Emphasis** (`.hl`) — retired as a highlighter block; it now just resolves to
+`color: var(--ink)`. Emphasis on headline text comes from ink weight alone, not
+a colour treatment.
+
+**Registration ticks** (`<Cross />`, rendered via a `ticks` prop on `Band` /
+`Section`) — 7px dark L-brackets pinned to the corners of a band or box.
+Defaults to **on**, but is explicitly turned **off** (`ticks={false}`) on every
+band inside a case study — hero, and all eight numbered `Section`s — so the
+long-form read isn't chopped up by corner marks. Left on for shorter, single-band
+pages (Work list, About, Interests, Reviews mastheads).
+
+**Key caps** (`.btn kbd`) — mono, 10.5px, bordered, inside buttons. Three are
+wired to real keyboard shortcuts via a global `keydown` listener in
+`app/(main)/layout.tsx`: **W** → `/work`, **G** → mailto, **R** → résumé PDF.
+Ignored while a modifier key is held or focus is in a form field.
+
+**Mono micro-labels** — eyebrows, counts, years, category tags, table labels.
+`font-family: var(--font-geist-mono)`, `11.5px`, `.12em` tracking, `var(--faint)`
+colour, **natural case** — never forced uppercase. Applied via the `Eyebrow`
+component (`eyebrow-lf mono`) or by hand-adding the `.mono` class.
+
+**Back-link icon** — case study "All work" back links use an inline Tabler-style
+`chevron-left` SVG (not a text arrow glyph), nudging left 3px on hover.
+
+**No right-aligned text.** Anything that used to sit in a right-hand column or
+push to the far edge (`justify-content: space-between` pairs) now stacks
+underneath the primary text instead, left-aligned: `.row` (title → kind → year),
+`.band-head` (heading → count/link), `.cs-titlerow`/`.cs-byline` (title → byline),
+`.cs-pn.is-next` (the "Next" prev/next card), the footer's social row and base
+line. Exceptions, kept as-is on purpose: nav CTA buttons (interactive controls,
+not copy) and the FAQ accordion's +/− toggle (a functional icon, not text).
+
+### Structure — the band
+
+Everything is a full-width horizontal `.band` inside the three-column `.frame`
+(rail / main / toc). Each band optionally carries corner ticks and a closing
+hairline.
+
+Band vocabulary, all defined in `app/(main)/layout.tsx`:
+
+| Class | Use |
+|---|---|
+| `.mast` | Page masthead: `<h2>` title + `<p>` subtext, shared by the home hero, About, Work, Interests, Reviews |
+| `.media` | Full-bleed image or video; images crop to `4:3`, `<video>` keeps its native `16:9` |
+| `.statement` | Mono eyebrow + `Reveal` scroll-fill sentence |
+| `.feature` | Copy one side, media the other; `.is-flip` alternates — currently unused site-wide so every case-study/Work card reads identically |
+| `.statpair` | Two cells split by a vertical rule |
+| `.rows` / `.row` | Stacked, left-aligned list: title, then kind, then year |
+| `.band-head` | Section header with an optional count or link, stacked below the heading |
+| `.snap-table` / `.snap-row` | Bordered label/value table with a header band, e.g. a case-study snapshot |
+| `.metric-table` / `.metric-row` | One stat per row: value, label, note stacked vertically |
+| `.qa` | FAQ accordion |
+| `.year-card` | Bordered per-year container on the Reviews page |
+| `.photo-marquee` / `.craft-marquee` | Auto-scrolling photo rows, pause on hover |
+
+### Case studies
+
+`app/(main)/work/workbench/page.tsx` is the reference implementation. Its order:
+back link → date → title/subtext (`.mast`-style, no byline) → `.media` hero
+(no caption chip) → `MetricRows` (stacked) → `SnapshotTable` → eight numbered
+`Section`s (`ticks={false}` throughout) → `StatPair` impact → reflection.
+
+Sections are numbered with mono eyebrows (`01 · Context`) **and** surfaced in a
+sticky "On this page" table of contents in the left rail — both wayfinding
+methods are active, unlike the single-method plan in earlier drafts of this doc.
+
+### Reviews page
+
+`app/(main)/reviews/page.tsx` (renamed from "Reading"). One `.year-card` per
+year, newest first, each showing a book count under the year instead of beside
+it. Each book: cover, title, star rating directly under the title, then author,
+then review. A book can carry `status: 'reading' | 'shelf'` (see `lib/types.ts`)
+which renders as a small outlined `.book-status` pill next to the title.
+
+### Interests page
+
+Ends with a "Stuff I love" single-row photo marquee (`/images/craft/*`,
+`.craft-marquee`), separate from the About page's two-row, counter-scrolling
+"Off-screen hours" gallery (`.photo-marquee`, `/images/gallery/*`).
+
+### Motion
+
+- `Reveal` fills a sentence grey → ink on scroll progress.
+- `UIRail` marquees interface shots, pausing on hover.
+- `.photo-marquee` / `.craft-marquee` auto-scroll, pausing on hover.
+- All reversible under `prefers-reduced-motion`.
+
+---
+
+## 2 · Maelle — archived
 
 Adapted from the Maelle portfolio template. Monochrome, hairline-ruled, built
-around a fixed three-column frame where only the centre column scrolls.
+around a fixed three-column frame where only the centre column scrolls. No
+longer linked from the live site's nav; still fully live and browsable at
+`/landedalotofinterviews/sanjana`.
 
 ### Tokens
 
@@ -448,7 +568,9 @@ than default — body 500, labels 600, headings 700–800.
 
 ### Frame
 
-`SiteShell` renders a fixed full-viewport layer in three columns:
+`SiteShell` renders a fixed full-viewport layer in three columns, but only for
+routes under `/landedalotofinterviews/sanjana` — everywhere else it renders
+`{children}` bare, since the live Langfuse × Saturn design brings its own chrome.
 
 ```
 minmax(240px, 1fr)   left rail    heading, socials, services (bottom-anchored)
@@ -460,93 +582,11 @@ The top bar uses the same `grid-template-columns` so its three cells line up wit
 the columns beneath it. Body scroll is locked while the frame is mounted. Below
 1000px the rails unpin and the page scrolls normally.
 
-Two escapes from the frame:
-
-- `/work/*` — case studies render **wide**: top bar and palette, no rails.
-- `/iteration-*` — the shell steps aside completely so an iteration can bring its
-  own chrome.
-
 ### Rules
 
 - Images are square (`1/1`) for work thumbnails, `3/4` for portraits.
 - Every page closes with the `Let's Talk ◆` marquee and the footer line.
 - No shadows, no radius, no gradients. Structure comes from hairlines alone.
-
----
-
-## 2 · Langfuse × Saturn — the iteration
-
-Lives entirely under `app/iteration-langfuse/`. Langfuse supplies the *skin*;
-Saturn (saturnos.com) supplies the *structure*.
-
-### Tokens
-
-Scoped to `.lf` in `app/iteration-langfuse/layout.tsx` — deliberately local, so
-the iteration never leaks into the live site.
-
-```
---ink    #0d0d0e   text
---grey   #6b6b70   body copy
---faint  #9a9aa0   micro-labels, counts, years
---line   #e4e4e4   hairline
---bg     #ffffff   page
---panel  #ffffff   surfaces
---mark   #FAF49B   highlighter yellow — the only colour in the system
-```
-
-### Signature elements
-
-**Highlighter** (`.hl`) — a flat yellow block behind headline text, with
-`box-decoration-break: clone` so it wraps cleanly across lines. Used on hero
-headlines and on the leading clause of section headings, never on body copy.
-
-**Registration ticks** (`.x.tl/.tr/.bl/.br`) — 7px dark L-brackets pinned to the
-corners of a band or box. They sit on frames and whitespace only; over imagery
-they disappear.
-
-**Key caps** (`.btn kbd`) — mono, 10.5px, bordered, inside buttons.
-
-**Mono micro-labels** — eyebrows, counts, years, category tags. Uppercase with
-`.12em` tracking for eyebrows.
-
-### Structure — the band
-
-Everything is a full-width horizontal `.band` inside a centred 1250px `.shell`
-that carries a hairline down each edge. Each band has corner ticks and a closing
-hairline, so the page reads as one ruled sheet.
-
-Band vocabulary, all defined in the iteration layout:
-
-| Class | Use |
-|---|---|
-| `.intro` | Avatar, statement headline, prose, dotted-leader experience rows |
-| `.media` | Full-bleed image with a floating `.tagline` chip |
-| `.logobar` | Greyscale company names, right-aligned trust line |
-| `.statement` | Mono eyebrow + `Reveal` scroll-fill sentence |
-| `.feature` | Copy one side, media the other; `.is-flip` alternates |
-| `.statpair` | Two cells split by a vertical rule |
-| `.rows` / `.row` | Hairline table: title, kind, meta, right-aligned value |
-| `.band-head` | Section header with optional right-hand count or link |
-| `.qa` | FAQ accordion |
-| `.cta-band` | Black full-width call to action |
-
-### Case studies
-
-`app/iteration-langfuse/work/workbench/page.tsx` is the reference implementation.
-Its order: hero (`.cs-hero`) → full-bleed `.media` → four-cell `.cs-stats` →
-`Snapshot` rows → numbered sections alternating `.cs-block` prose, `.cs-cards`
-grids and `.feature` bands → `StatPair` impact → reflection.
-
-Sections are numbered with mono eyebrows (`01 · Context`) rather than a sticky
-table of contents — the bands do the wayfinding.
-
-### Motion
-
-Only three moves, all reversible under `prefers-reduced-motion`:
-
-- `Reveal` fills a sentence grey → ink on scroll progress.
-- `UIRail` marquees interface shots, pausing on hover.
-- The nav's primary CTA slides in past 420px of scroll.
 
 ---
 

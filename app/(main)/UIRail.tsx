@@ -1,12 +1,12 @@
 const CARDS = [
-  { src: '/images/projects/website-mockup.png',  alt: 'Website mockup',            anchor: 'bottom' },
-  { src: '/images/projects/appstore.png',        alt: 'App Store listing' },
-  { src: '/images/projects/trace.png',           alt: 'Trace view',                anchor: 'top' },
-  { src: '/images/projects/graphs.png',          alt: 'Analytics dashboard',       ratio: 'wide' },
-  { src: '/images/projects/popxo.png',           alt: 'PopXO',                     ratio: 'wide' },
-  { src: '/images/projects/partnership.png',     alt: 'Partnership flow',          ratio: 'tall' },
-  { src: '/images/projects/download-screen.png', alt: 'Download screen',           portrait: true },
-  { src: '/images/projects/bigboss.png',         alt: 'Bigg Boss Squad campaign',  portrait: true },
+  { src: '/images/projects/website-mockup.webp',  alt: 'Website mockup',            anchor: 'bottom' },
+  { src: '/images/projects/appstore.webp',        alt: 'App Store listing' },
+  { src: '/images/projects/trace.webp',           alt: 'Trace view',                anchor: 'top' },
+  { src: '/images/projects/graphs.webp',          alt: 'Analytics dashboard',       ratio: 'wide' },
+  { src: '/images/projects/popxo.webp',           alt: 'PopXO',                     ratio: 'wide' },
+  { src: '/images/projects/partnership.webp',     alt: 'Partnership flow',          ratio: 'tall' },
+  { src: '/images/projects/download-screen.webp', alt: 'Download screen',           portrait: true },
+  { src: '/images/projects/bigboss.webp',         alt: 'Bigg Boss Squad campaign',  portrait: true },
 ] as const
 
 /** Edge-to-edge marquee of interface work, running inside a band. */

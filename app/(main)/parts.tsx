@@ -178,6 +178,21 @@ export function MetricRows({ items }: { items: Metric[] }) {
   )
 }
 
+/** A bordered label/value table with a header band, e.g. a case snapshot. */
+export function SnapshotTable({ heading, rows }: { heading: string; rows: { title: string; kind: string }[] }) {
+  return (
+    <div className="snap-table">
+      <div className="band-head-inner"><h2>{heading}</h2></div>
+      {rows.map(r => (
+        <div key={r.title} className="snap-row">
+          <div className="snap-row-label mono">{r.title}</div>
+          <div className="snap-row-value">{r.kind}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** Two cells split by a vertical rule, each a big numeral plus a caption. */
 export function StatPair({ items }: { items: { value: string; note: string }[] }) {
   return (

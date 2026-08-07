@@ -86,7 +86,7 @@ export default function IterationHome() {
           '↑ Adopted by ML engineering',
         ]}
         href="/work/workbench"
-        img="/images/projects/workbench-cover-figma.svg"
+        img="/images/projects/workbench-cover-figma.webp"
       />
 
       <Feature
@@ -101,7 +101,7 @@ export default function IterationHome() {
           '↑ 3 teams running simulations in beta without engineering support',
         ]}
         href="https://www.figma.com/deck/0ocjWH0gT9aSC1RBTqyRY7/Agent-simulation-casestudy?node-id=1-175&t=Wchn9lFRrCzyOj8m-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
-        img="/images/projects/simulation-cover-figma.svg"
+        img="/images/projects/simulation-cover-figma.webp"
       />
 
       <Feature
@@ -116,7 +116,7 @@ export default function IterationHome() {
         ]}
         href="https://orin-hazel.vercel.app"
         linkLabel="Open the live app"
-        img="/images/projects/orin-cover-figma.svg"
+        img="/images/projects/orin-cover-figma.webp"
       />
 
       <StatPair

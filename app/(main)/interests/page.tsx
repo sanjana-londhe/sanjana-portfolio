@@ -16,19 +16,19 @@ const LOG = [
 ]
 
 const CRAFT_IMAGES = [
-  '/images/craft/2052b84f-e003-41c2-8358-74f1f0853e4d.jpg',
-  '/images/craft/81e224e0-6338-4c72-9db9-bf944518fc11.jpg',
-  '/images/craft/8a36ecb3-fe48-4edc-91ec-da56cd9c1a4e.jpg',
-  '/images/craft/b2180a9a-8584-4303-aeb1-5996121006e1.jpg',
-  '/images/craft/c9e15a0f-e909-410d-86e0-4ff6002f8b5a.jpg',
-  '/images/craft/fea2132a-664b-4786-bc09-95c824d735e0.jpg',
-  '/images/craft/img_3987.jpg',
-  '/images/craft/img_7993.png',
-  '/images/craft/img_7994.png',
-  '/images/craft/img_7995.png',
-  '/images/craft/img_7997.png',
-  '/images/craft/img_8409.jpg',
-  '/images/craft/untitled_artwork.png',
+  '/images/craft/2052b84f-e003-41c2-8358-74f1f0853e4d.webp',
+  '/images/craft/81e224e0-6338-4c72-9db9-bf944518fc11.webp',
+  '/images/craft/8a36ecb3-fe48-4edc-91ec-da56cd9c1a4e.webp',
+  '/images/craft/b2180a9a-8584-4303-aeb1-5996121006e1.webp',
+  '/images/craft/c9e15a0f-e909-410d-86e0-4ff6002f8b5a.webp',
+  '/images/craft/fea2132a-664b-4786-bc09-95c824d735e0.webp',
+  '/images/craft/img_3987.webp',
+  '/images/craft/img_7993.webp',
+  '/images/craft/img_7994.webp',
+  '/images/craft/img_7995.webp',
+  '/images/craft/img_7997.webp',
+  '/images/craft/img_8409.webp',
+  '/images/craft/untitled_artwork.webp',
 ]
 
 export default function IterationInterests() {

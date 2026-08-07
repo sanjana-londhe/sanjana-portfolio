@@ -78,7 +78,14 @@ const LESSONS = [
 export default function AgentSimulationCase() {
   return (
     <>
-      <Link href="/work" className="cs-back">← All work</Link>
+      <Link href="/work" className="cs-back">
+        <span className="arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 6l-6 6l6 6" />
+          </svg>
+        </span>
+        All work
+      </Link>
 
       <div className="cs-date">2025</div>
 
@@ -108,7 +115,7 @@ export default function AgentSimulationCase() {
       </Band>
 
       <div className="media">
-        <LightboxImage src="/images/projects/simulation-cover.png" alt="Agent simulation interface" />
+        <LightboxImage src="/images/projects/simulation-cover-figma.webp" alt="Agent simulation interface" />
         <span className="tagline">◆ Simulate — agent, scenarios and personas</span>
       </div>
 
@@ -339,12 +346,20 @@ export default function AgentSimulationCase() {
 
       <div className="cs-prevnext">
         <Link href="/work/workbench" className="cs-pn brk htch">
-          <span className="arrow">←</span>
+          <span className="arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 6l-6 6l6 6" />
+            </svg>
+          </span>
           <span><span className="dir">Previous</span><b>Workbench: version control for prompt engineering</b></span>
         </Link>
         <Link href="/work" className="cs-pn is-next brk htch">
           <span><span className="dir">Next</span><b>All work</b></span>
-          <span className="arrow">→</span>
+          <span className="arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 6l6 6l-6 6" />
+            </svg>
+          </span>
         </Link>
       </div>
 

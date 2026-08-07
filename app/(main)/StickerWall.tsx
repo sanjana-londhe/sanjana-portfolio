@@ -4,14 +4,14 @@ import { useEffect, useRef } from 'react'
 
 // Profile now sits above the greeting in the left rail, so it's out of the pile.
 const STICKERS = [
-  { src: '/images/stickers/Cat.svg',        scale: 0.9 },
-  { src: '/images/stickers/Flowers.svg',    scale: 0.9 },
-  { src: '/images/stickers/Laptop.svg',     scale: 0.9 },
-  { src: '/images/stickers/Novel.svg',      scale: 0.9 },
-  { src: '/images/stickers/Paintbrush.svg', scale: 0.9 },
-  { src: '/images/stickers/Starfish.svg',   scale: 0.9 },
-  { src: '/images/stickers/Sunflower.svg',  scale: 0.9 },
-  { src: '/images/stickers/tulips.svg',     scale: 0.9 },
+  { src: '/images/stickers/Cat.png',        scale: 0.9 },
+  { src: '/images/stickers/Flowers.png',    scale: 0.9 },
+  { src: '/images/stickers/Laptop.png',     scale: 0.9 },
+  { src: '/images/stickers/Novel.png',      scale: 0.9 },
+  { src: '/images/stickers/Paintbrush.png', scale: 0.9 },
+  { src: '/images/stickers/Starfish.png',   scale: 0.9 },
+  { src: '/images/stickers/Sunflower.png',  scale: 0.9 },
+  { src: '/images/stickers/tulips.png',     scale: 0.9 },
 ]
 
 /** Base sticker diameter as a share of the container's smaller dimension. */

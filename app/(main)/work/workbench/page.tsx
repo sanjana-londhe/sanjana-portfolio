@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Band, Rows, Section, Box, MetricRows } from '../../parts'
+import { Band, Section, Box, MetricRows, SnapshotTable } from '../../parts'
 import LightboxImage from '../../LightboxImage'
 
 export const metadata: Metadata = {
@@ -9,13 +9,6 @@ export const metadata: Metadata = {
 }
 
 const TAGS = ['Product Design', 'AI Platform', 'Prompt Engineering', 'FutureAGI']
-
-const HIGHLIGHTS = [
-  '2× faster prompt iterations',
-  'Better cross-functional collaboration',
-  'Centralized prompt management and reuse across the platform',
-  '↑ Adopted by ML engineering',
-]
 
 const HEADLINE_STATS = [
   { v: '70%↑', d: 'of beta users adopted version history', t: 'Adoption' },
@@ -92,6 +85,7 @@ const DECISIONS = [
       'Multimodal: image and audio output types can be generated and previewed',
     ],
     img: '/images/projects/workbench-editor.jpg',
+    extraImg: '/images/projects/workbench-decision1-extra.webp',
     rounds: [
       {
         img: '/images/projects/workbench-iteration1-b.png',
@@ -194,16 +188,22 @@ const LESSONS = [
 export default function WorkbenchCase() {
   return (
     <>
-      <Link href="/work" className="cs-back">← All work</Link>
+      <Link href="/work" className="cs-back">
+        <span className="arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 6l-6 6l6 6" />
+          </svg>
+        </span>
+        All work
+      </Link>
 
       <div className="cs-date">June 2025</div>
 
       <div className="cs-titlerow">
         <h2>Workbench: version control for prompt engineering</h2>
-        <div className="cs-byline"><b>Sanjana Londhe</b>Sole product designer · FutureAGI</div>
       </div>
 
-      <Band id="overview" className="cs-hero" pad={false}>
+      <Band id="overview" className="cs-hero" pad={false} ticks={false}>
         <div className="cs-tags">
           {TAGS.map(t => <span key={t} className="pill">{t}</span>)}
         </div>
@@ -214,29 +214,20 @@ export default function WorkbenchCase() {
           could experiment with prompts without losing what was working.
         </p>
 
-        <ul className="cs-points lg">
-          {HIGHLIGHTS.map(h => <li key={h}>{h}</li>)}
-        </ul>
-
         <div className="cta">
           <a href="https://docs.futureagi.com/docs/prompt" target="_blank" rel="noopener noreferrer" className="btn solid brk">
-            View docs <kbd>↗</kbd>
+            See Prototype <kbd>↗</kbd>
           </a>
         </div>
       </Band>
 
       <div className="media">
-        <LightboxImage src="/images/projects/workbench-cover-figma.svg" alt="Prompt Workbench interface" />
-        <span className="tagline">◆ Prompt Workbench — full interface</span>
+        <LightboxImage src="/images/projects/workbench-cover-figma.webp" alt="Prompt Workbench interface" />
       </div>
 
       <MetricRows items={HEADLINE_STATS.map(s => ({ v: s.v, label: s.t, note: s.d }))} />
 
-      <div className="band-head">
-        <h2>Snapshot</h2>
-        <span className="count mono">June 2025 · FutureAGI</span>
-      </div>
-      <Rows rows={SNAPSHOT} />
+      <SnapshotTable heading="Case snapshot" rows={SNAPSHOT} />
 
       <Section id="context" kicker="01 · Context" title="Prompt engineering without guardrails" ticks={false}>
         <ul className="cs-points lg">
@@ -248,7 +239,7 @@ export default function WorkbenchCase() {
         id="discovery"
         kicker="02 · Discovery and the competitive landscape"
         title="What user sessions revealed, and where four tools stopped"
-        count="4 patterns · 4 tools"
+        ticks={false}
       >
         <p>
           Through interviews with AI engineers and tech teams actively using the platform, four
@@ -309,7 +300,7 @@ export default function WorkbenchCase() {
         </Box>
       </Section>
 
-      <Section id="goals" kicker="03 · Design goals" title="Four principles to design toward">
+      <Section id="goals" kicker="03 · Design goals" title="Four principles to design toward" ticks={false}>
         <div className="cs-grid-2">
           {GOALS.map(g => (
             <Box key={g.n}>
@@ -325,7 +316,7 @@ export default function WorkbenchCase() {
         id="iterations"
         kicker="04 · Iterations and design"
         title="Four decisions, one unified workspace"
-        count="4 decisions"
+        ticks={false}
       >
         <p>
           This is where the four rounds landed. Each decision maps to a pain point from research.
@@ -375,6 +366,12 @@ export default function WorkbenchCase() {
               <LightboxImage src={d.img} alt={d.title} />
             </div>
 
+            {d.extraImg && (
+              <div className="cs-hero-img">
+                <LightboxImage src={d.extraImg} alt={`${d.title} — additional detail`} />
+              </div>
+            )}
+
             {d.sub && (
               <div className="cs-grid-3">
                 {d.sub.map(sub => (
@@ -396,7 +393,7 @@ export default function WorkbenchCase() {
         id="platform"
         kicker="05 · Platform"
         title="Workbench as a platform primitive"
-        count="6 surfaces"
+        ticks={false}
       >
         <p>
           The Workbench wasn’t designed as a standalone tool. Every prompt becomes a reusable asset
@@ -413,11 +410,11 @@ export default function WorkbenchCase() {
         </div>
       </Section>
 
-      <Section id="impact" kicker="06 · Impact" title="Beta results across ~150 users">
+      <Section id="impact" kicker="06 · Impact" title="Beta results across ~150 users" ticks={false}>
         <MetricRows items={IMPACT.map(st => ({ v: st.v, label: st.t, note: st.l }))} />
       </Section>
 
-      <Section id="reflection" kicker="07 · Reflection" title="What this taught me about abstraction">
+      <Section id="reflection" kicker="07 · Reflection" title="What this taught me about abstraction" ticks={false}>
         {LESSONS.map(l => (
           <Box key={l} className="is-tint"><p>{l}</p></Box>
         ))}
@@ -425,7 +422,11 @@ export default function WorkbenchCase() {
 
       <div className="cs-prevnext">
         <Link href="/work" className="cs-pn brk htch">
-          <span className="arrow">←</span>
+          <span className="arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 6l-6 6l6 6" />
+            </svg>
+          </span>
           <span><span className="dir">Previous</span><b>All work</b></span>
         </Link>
         <a
@@ -435,7 +436,11 @@ export default function WorkbenchCase() {
           className="cs-pn is-next brk htch"
         >
           <span><span className="dir">Next</span><b>Simulation for chat and voice agents</b></span>
-          <span className="arrow">→</span>
+          <span className="arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 6l6 6l-6 6" />
+            </svg>
+          </span>
         </a>
       </div>
 
