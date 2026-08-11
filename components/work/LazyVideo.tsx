@@ -46,8 +46,9 @@ export default function LazyVideo({
         muted
         loop
         playsInline
+        autoPlay={!reducedMotion}
         controls={reducedMotion}
-        preload="metadata"
+        preload="auto"
         style={{ maxWidth, width: '100%', height: 'auto', display: 'block', margin: maxWidth ? '0 auto' : undefined, background: '#f5f5f3', borderRadius: 8 }}
       />
       {caption && (
